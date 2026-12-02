@@ -57,12 +57,27 @@ test = [
 experiments = [
     "tsml_eval>=0.6",
 ]
+# neuroverse.classification: the 16 bake-off classifiers. Versions are those of the
+# published runs; newer versions may change results.
+classification = [
+    "scikit-learn==1.8.0",
+    "scipy>=1.11",
+    "mne==1.12.1",
+    "pyriemann==0.11",
+    "torch>=2.4",
+    "braindecode==2.0.0",
+    "huggingface_hub",
+    "safetensors",
+]
 
 [project.scripts]
 neuroverse-results = "neuroverse.results:main"
 
 [tool.setuptools.packages.find]
 include = ["neuroverse*"]
+
+[tool.setuptools.package-data]
+"neuroverse.classification" = ["eeg_info.csv"]
 
 [project.urls]
 Homepage = "https://github.com/TonyBagnall/Neuroverse"
