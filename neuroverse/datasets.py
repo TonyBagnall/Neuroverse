@@ -60,6 +60,7 @@ __all__ = [
 
 import os
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 import pandas as pd
@@ -910,8 +911,6 @@ def load_eeg_classification(name: str, location: str | Path = ""):
     FileNotFoundError
         A split is missing and the problem has no source converter.
     """
-    from aeon.datasets import load_from_ts_file
-
     from neuroverse.loading import available_problems, load_problem
 
     if not name or name in {".", ".."} or any(char in name for char in "/\\:"):
@@ -958,13 +957,34 @@ def load_eeg_classification(name: str, location: str | Path = ""):
                         if not destination.is_file():
                             raise
 
-    splits = []
-    for path in (train, test):
-        X, y, meta = load_from_ts_file(path, return_meta_data=True)
-        if not meta["classlabel"]:
-            raise ValueError(f"Expected a classification .ts file: {path}")
-        splits.extend((X, y))
-    return tuple(splits)
+    if folder.name == stem:
+        return _load_aeon_splits(stem, folder.parent)
+
+    # aeon expects <extract_path>/<name>/<name>_TRAIN.ts and the matching TEST file.
+    # Adapt a flat directory without moving or rewriting its existing files.
+    with TemporaryDirectory() as temporary:
+        aeon_root = Path(temporary)
+        aeon_folder = aeon_root / stem
+        aeon_folder.mkdir()
+        for path in (train, test):
+            destination = aeon_folder / path.name
+            try:
+                os.link(path, destination)
+            except OSError:
+                copyfile(path, destination)
+        return _load_aeon_splits(stem, aeon_root)
+
+
+def _load_aeon_splits(name: str, root: Path):
+    from aeon.datasets import load_classification
+
+    trainx, trainy = load_classification(
+        name, split="train", extract_path=root, load_equal_length=False, load_no_missing=False
+    )
+    testx, testy = load_classification(
+        name, split="test", extract_path=root, load_equal_length=False, load_no_missing=False
+    )
+    return trainx, trainy, testx, testy
 
 
 def metadata() -> pd.DataFrame:

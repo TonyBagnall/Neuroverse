@@ -45,7 +45,8 @@ trainx, trainy, testx, testy = load_eeg_classification(
 ```
 
 The wrapper checks for both .ts files in the specified directory and in its
-problem subdirectory. It uses aeon to read local files. If a split is missing
+problem subdirectory. It reads each split with `aeon.datasets.load_classification`.
+If a split is missing
 and a source converter is available, it stages the verified source files
 under `location/.sources` and saves the missing outputs. An empty location uses
 `NEUROVERSE_DATA_PATH`, then `D:/Data/EEG` on Windows if present, and otherwise

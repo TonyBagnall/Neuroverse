@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from aeon import datasets as aeon_datasets
 from aeon.datasets import load_from_ts_file
 
 from neuroverse import load_eeg_classification, loading
@@ -37,12 +38,22 @@ def test_load_eeg_classification_caches_missing_splits(tmp_path, monkeypatch, ke
         local_train = root / f"{name}_TRAIN.ts"
         local_train.write_bytes((source / local_train.name).read_bytes().replace(b"1.0,2.0", b"5.0,6.0"))
     calls = []
+    aeon_calls = []
+    aeon_load = aeon_datasets.load_classification
 
     def rebuild(requested, *, cache_dir):
         calls.append((requested, cache_dir))
         return problem
 
+    def load_saved(requested, *, split, extract_path, **kwargs):
+        folder = extract_path / requested
+        assert (folder / f"{requested}_TRAIN.ts").is_file()
+        assert (folder / f"{requested}_TEST.ts").is_file()
+        aeon_calls.append(split)
+        return aeon_load(requested, split=split, extract_path=extract_path, **kwargs)
+
     monkeypatch.setattr(loading, "load_problem", rebuild)
+    monkeypatch.setattr(aeon_datasets, "load_classification", load_saved)
     for _ in range(2):
         trainx, trainy, testx, testy = load_eeg_classification(name, location)
         np.testing.assert_array_equal(trainx, [[[5.0, 6.0]]] if keep_train else train.X)
@@ -50,6 +61,7 @@ def test_load_eeg_classification_caches_missing_splits(tmp_path, monkeypatch, ke
         np.testing.assert_array_equal(testx, test.X)
         np.testing.assert_array_equal(testy, test.y)
     assert calls == [(name, root / ".sources")]
+    assert aeon_calls == ["train", "test", "train", "test"]
     folder = root if keep_train else root / name
     assert (folder / f"{name}_id_TEST.txt").read_text().splitlines() == ["002"]
 
