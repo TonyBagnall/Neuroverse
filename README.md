@@ -231,6 +231,9 @@ RestingEyeState, ArithmeticDifficulty and NBackDifficulty can be rebuilt from
 pinned public releases, saved in the Neuroverse archive format, or passed
 directly to a classifier in memory.
 See [source loading](docs/source-loading.md) for the commands and hash checks.
+The [EEG classification notebook](examples/eeg_classification_pipeline.ipynb)
+runs offline with a bundled 20-case sample, then shows how to rebuild and
+evaluate the full RestingEyeState problem.
 
 ### Train and test a classifier
 

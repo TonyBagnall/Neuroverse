@@ -78,6 +78,7 @@ neuroverse-results = "neuroverse.results:main"
 include = ["neuroverse*"]
 
 [tool.setuptools.package-data]
+"neuroverse" = ["data/RestingEyeStateDemo/*"]
 "neuroverse.classification" = ["eeg_info.csv"]
 "neuroverse.loading" = ["*.json"]
 

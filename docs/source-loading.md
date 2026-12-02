@@ -2,6 +2,10 @@
 
 Three Core90 problems can be built from source.
 
+The [EEG classification notebook](../examples/eeg_classification_pipeline.ipynb)
+uses a bundled sample to run the load, fit and score steps offline and includes
+an optional full RestingEyeState rebuild.
+
 | Problems | Source and conversion |
 | --- | --- |
 | RestingEyeState | [Alpha Waves on Zenodo][Zenodo record] (CC BY 4.0), using the pinned MAT header and 19 participant recordings. [Conversion recipe] and [original download receipt]. |
