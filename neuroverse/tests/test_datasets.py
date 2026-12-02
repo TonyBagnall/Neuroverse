@@ -489,7 +489,7 @@ def test_bakeoff_estimators_metadata_contract():
         "HC2",
         "Arsenal",
         "STC",
-        "DrCIF",
+        "MRHydra",
         "CoSpectraLR-NB",
         "XdawnTSLR-NB",
         "TSLR-NB",

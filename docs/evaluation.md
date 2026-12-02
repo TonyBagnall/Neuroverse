@@ -2,7 +2,7 @@
 
 ## Protocol
 
-- **Fixed split (`resample 0`)**: Every classifier is fitted once on the supplied `TRAIN` partition and evaluated once on the supplied `TEST` partition (`testResample0.csv` in `tsml-eval`). Because EEG trials from a single recording or subject correlate strongly, random stratified resamples across `TRAIN + TEST` would leak subject/session identity.
+- **Fixed split (`resample 0`)**: Every classifier is fitted once on the supplied `TRAIN` partition and evaluated once on the supplied `TEST` partition (`testResample0.csv` in `tsml-eval`). The Core90 splits separate subjects on 86 problems. ImaginedGrasps, ImaginedHandSides, ImaginedHandsOnline and ImaginedHandsRobot retain their original session splits. Randomly resampling trials across `TRAIN + TEST` can put the same participants on both sides.
 - **Default hyperparameters & clean canonical names**: Classifiers run with their standard benchmark configurations and fixed preprocessing tags (for example `-BP830` for 8-30 Hz motor-rhythm band-pass, `-BP140` for 1-40 Hz broadband pass, `-BP640` for 6-40 Hz SSVEP pass, `-MOABB` for canonical MOABB pipelines, and `-NB` for NeuralBench protocol baselines and Braindecode wrappers in `aeon-neuro`). In exported summary tables, raw cluster directory tags for the primary TSML estimators are mapped to clean canonical names (`HC2-noTDE-500-pc` &rarr; `HC2`, `DrCIF-500` &rarr; `DrCIF` with 200-tree `DrCIF` retained as variant `DrCIF-200`, `STC-aeon` &rarr; `STC`, and `IT` &rarr; `InceptionTime`).
 - **Explicit foundation controls**: Pretrained EEG foundation models (`LaBraM-FT`, `CBraMod-FT`, `REVE-FT`, `LUNA-FT`, `EEGPT-FT`, `BIOT-FT`, and frozen linear probes) are accompanied by random-weight architectural controls (`*-random`) to separate pretraining transfer from backbone inductive bias.
 
@@ -14,8 +14,8 @@ Primary benchmark ranking uses **test balanced accuracy** (`balacc`) so class-im
 |---|---|---|---|
 | `balacc` | Balanced accuracy | Higher is better | Unweighted mean recall across classes (primary ranking metric) |
 | `accuracy` | Accuracy | Higher is better | Proportion of exact test matches |
-| `auroc` | AUROC | Higher is better | Binary ROC AUC or macro one-vs-rest multi-class ROC AUC |
-| `logloss` | Log loss | Lower is better | Cross-entropy with probabilities clipped to $[10^{-15}, 1]$ |
+| `auroc` | AUROC | Higher is better | Binary ROC AUC or one-vs-rest multiclass ROC AUC weighted by test class support |
+| `logloss` | Log loss | Lower is better | scikit-learn log loss with its floating-point probability bounds |
 
 *(In the archived 2026 DMLR Multiverse layout under `results/neuroverse_paper_2026/`, `f1`, `sensitivity`, and `specificity` are also stored.)*
 
@@ -23,17 +23,16 @@ Estimators that emit hard $0/1$ vote proportions (such as `Arsenal` or `MRHydra`
 
 ## The Default Baseline
 
-`Default` predicts the most frequent class in the **test** split for every test instance, using empirical test class proportions as probability estimates:
-- `balacc` equals $1 / C$ for $C$ present classes;
-- `auroc` equals $0.5$;
-- `accuracy` equals the largest class proportion;
-- `logloss` equals the empirical Shannon entropy of the test label distribution.
-
-It serves on `datasets.html` and `matrix.html` as a strict no-skill floor (`Gain over Floor`).
+`Default` predicts the most frequent **training** class for every test case.
+Training class proportions supply the probabilities for test log loss. The
+constant score gives AUROC of 0.5. The dashboard uses this baseline to show the
+gain or loss relative to a classifier that ignores the signal.
 
 ## Where the Classifiers Live
 
-Neuroverse stores metadata and benchmark scores only (never classifier code):
+The sixteen paper classifiers are available through `neuroverse.classification`.
+The expanded benchmark also contains methods from the upstream projects below.
+[Paper classifier factory and reproduction commands](classifiers.md)
 
 | Paradigm | Home Repository |
 |---|---|
@@ -48,7 +47,8 @@ Neuroverse stores metadata and benchmark scores only (never classifier code):
 1. **Wide summary CSVs** (active benchmark in `results/neuroverse/`):
    - `accuracy.csv`, `balacc.csv`, `auroc.csv`, `logloss.csv` (`115` active scalp-EEG dataset rows, with the `90` Core `30/30/30` tasks flagged in `datasets.csv`, &times; `118` configuration columns; note `LaBraM-FT` merges `LaBraM-FT-mid16` on the three `> 16 s` Core problems)
    - `datasets.csv` (`dataset,family,bci_type,core_90,recording_type,eyes_condition,shared_cohort`) and `classifiers.csv` (`classifier,family,source_classifier`)
-   - `Default/Default_<metric>.csv` for the constant test-majority floor
+   - `Default/Default_<metric>.csv` for the training-majority baseline
+   - [`paper-core90.csv`](../results/neuroverse/paper-core90.csv) contains the manuscript table with mean scores and tie-averaged ranks over the 16 headline methods and majority baseline. Dashboard league ranks are computed over the selected methods. The paper export requires all 90 scores for each method and metric.
 2. **Multiverse per-estimator CSVs** (archived 2026 paper results in `results/neuroverse_paper_2026/` and `aeon-toolkit/multiverse`):
    - `<results_dir>/<estimator>/<estimator>_<metric>.csv` with `Resamples:` index header.
 
@@ -56,7 +56,7 @@ End users can interactively query or export any slice in Python (`nv.load_result
 
 ```bash
 # Export wide summary CSVs directly from a tsml-eval category tree
-python -m neuroverse.experiments.ingest --wide-from D:/Results/EEG --out results/neuroverse
+python -m neuroverse.experiments.ingest --wide-from D:/Results/EEG --out results/neuroverse --paper-summary
 
 # Sync from a dated wide snapshot directory
 python -m neuroverse.experiments.ingest --sync-from results/tsml-eval-20261111 --out results/neuroverse
@@ -102,7 +102,7 @@ python -m neuroverse.experiments.tables
 | `DE-SVM` | Expanded (86) | EEG Classical | FeatureBased | aeon-neuro | Canonical sub-band Differential Entropy spectral features + RBF SVM |
 | `Deep4Net-NB` | Expanded (86) | EEG Supervised DL | DeepLearning | aeon-neuro (Braindecode) | Schirrmeister et al. 4-block spatio-temporal ConvNet (DeepConvNet) |
 | `DLCSP-shLDA-MOABB` | Expanded (86) | EEG Classical | FeatureBased | aeon-neuro (MOABB) | Diagonal-Loading regularised CSP + shrinkage LDA |
-| `DrCIF` | Headline (16) | General TSML | IntervalBased | aeon | Diverse Representation Canonical Interval Forest (500 trees) |
+| `DrCIF` | Expanded (86) | General TSML | IntervalBased | aeon | Diverse Representation Canonical Interval Forest (500 trees) |
 | `DrCIF-200` | Preprocessing / Probe Variant | General TSML | IntervalBased | aeon | Diverse Representation Canonical Interval Forest (default 200 trees) |
 | `EEGConformer-NB` | Expanded (86) | EEG Supervised DL | DeepLearning | aeon-neuro (Braindecode) | Compact spatio-temporal CNN + self-attention Transformer (Song et al.) |
 | `EEGInceptionERP-NB` | Expanded (86) | EEG Supervised DL | DeepLearning | aeon-neuro (Braindecode) | Multi-scale Inception CNN tailored to event-related potentials |
@@ -140,7 +140,7 @@ python -m neuroverse.experiments.tables
 | `LUNA-FT-random` | Ablation / Control | EEG Foundation | DeepLearning | aeon-neuro (Foundation) | LUNA Base fine-tuned from random weights (no pretraining control) |
 | `MDM-MOABB` | Expanded (86) | EEG Classical | DistanceBased | aeon-neuro (MOABB) | MOABB Riemannian Minimum Distance to Mean over SPD covariances |
 | `MiniROCKET` | Expanded (86) | General TSML | ConvolutionBased | aeon | Deterministic MiniROCKET convolutional kernel transform with Ridge classifier |
-| `MRHydra` | Expanded (86) | General TSML | ConvolutionBased | aeon | MultiROCKET combined with Hydra competing convolutional dictionary |
+| `MRHydra` | Headline (16) | General TSML | ConvolutionBased | aeon | MultiROCKET combined with Hydra competing convolutional dictionary |
 | `MSCFormer-NB` | Expanded (86) | EEG Supervised DL | DeepLearning | aeon-neuro (Braindecode) | Multi-scale convolutional Transformer for EEG classification |
 | `MSVTNet-NB` | Expanded (86) | EEG Supervised DL | DeepLearning | aeon-neuro (Braindecode) | Multi-Scale Vision Transformer network for spatio-temporal EEG |
 | `QUANT` | Expanded (86) | General TSML | IntervalBased | aeon | Dyadic interval quantile features with ExtraTrees |

@@ -11,7 +11,7 @@ interactive browser-side Result Downloader modal, and a clean visual design:
 - ``matrix.html``: interactive problem-by-classifier score heatmap grouped by
   problem type and algorithm paradigm, with metric switching, row-normalised or
   baseline-gain shading, and per-cell multi-metric tooltips.
-- ``datasets.html``: interactive problem explorer showing test-majority floor,
+- ``datasets.html``: interactive problem explorer showing the training-majority baseline,
   median, ceiling, winning algorithm, gain over baseline, and completion count.
 """
 

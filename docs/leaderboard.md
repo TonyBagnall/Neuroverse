@@ -18,7 +18,7 @@ The primary benchmark scope is **`Core 90`** (`neuroverse_study` / `neuroverse_9
 The result CSVs contain **118 classifier configurations** organised into three explicit pools (see [`docs/primary-16-classifiers.md`](primary-16-classifiers.md)):
 
 1. **Headline Leaderboard (`HEADLINE_ESTIMATORS`, 16 primary-study classifiers, primary default)**:
-   - **General TSML (`4`)**: `HC2`, `Arsenal`, `STC`, `DrCIF`
+   - **General TSML (`4`)**: `HC2`, `Arsenal`, `STC`, `MRHydra`
    - **EEG Classical (`4`)**: `CoSpectraLR-NB`, `XdawnTSLR-NB`, `TSLR-NB`, `DE-LR`
    - **EEG Supervised DL (`4`)**: `EEGNeX-NB`, `TMSANet-NB`, `TCFormer-NB`, `GCNsNet-NB`
    - **EEG Foundation (`4`, end-to-end fine-tuned)**: `LaBraM-FT`, `CBraMod-FT`, `REVE-FT`, `LUNA-FT`
@@ -28,6 +28,9 @@ The result CSVs contain **118 classifier configurations** organised into three e
    - Adds **32 preprocessing, probe, tree-count, and random-weight ablation controls** (`VARIANT_ESTIMATORS`, such as `-BP140`/`-BP830` band-pass variants, `HC2-500-pc`, `DrCIF-200`, frozen linear probes `CBraMod`/`LaBraM`, and `*-random` architectural controls).
 
 Because extended cluster experiments include computationally intensive hybrids (`HC2`, `FreshPRINCE`) as well as structurally restricted EEG methods (such as `TRCSP-LDA-MOABB` on binary tasks and `LaBraM-FT` on standard 10-20 channel labels), requiring 100% completion across all problems would exclude key methods while newly assimilated datasets finish running.
+
+The [paper results](../results/neuroverse/paper-core90.csv) use all 90 problems
+and rank the 16 headline classifiers with the training-majority baseline.
 
 The leaderboard therefore provides two explicit ranking modes in the UI and Python API:
 
@@ -90,233 +93,235 @@ leaderboard(
 <!-- LEADERBOARD_BY_TYPE:START -->
 ### Headline Classifiers on Core 90 & 30/30/30 Domains
 
-#### Core 90 (30/30/30) - Headline Pool (90 problems; 83 shared completed)
+#### Core 90 (30/30/30) - Headline Pool (90 problems; 90 shared completed)
 
 | # | Classifier | Family | Coverage | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | Hybrid | 89/90 | 5.66 | 53.71% | 51.64% | 0.6579 | 0.924 | 11 | 49 |
-| 2 | `Arsenal` | ConvolutionBased | 90/90 | 6.02 | 53.56% | 50.50% | 0.6412 | 4.290 | 4 | 42 |
-| 3 | `REVE-FT` | DeepLearning | 90/90 | 6.07 | 51.90% | 51.75% | 0.6480 | 1.145 | 18 | 45 |
-| 4 | `STC` | ShapeletBased | 89/90 | 6.84 | 52.68% | 49.46% | 0.6395 | 0.954 | 6 | 34 |
-| 5 | `DrCIF` | IntervalBased | 89/90 | 7.14 | 51.04% | 47.92% | 0.6235 | 0.987 | 8 | 37 |
-| 6 | `EEGNeX-NB` | DeepLearning | 90/90 | 7.69 | 49.86% | 49.94% | 0.6317 | 0.957 | 9 | 31 |
-| 7 | `LaBraM-FT` | DeepLearning | 90/90 | 8.46 | 49.05% | 49.60% | 0.6309 | 1.104 | 4 | 25 |
-| 8 | `CoSpectraLR-NB` | FeatureBased | 90/90 | 8.83 | 49.29% | 47.54% | 0.5912 | 2.226 | 4 | 20 |
-| 9 | `LUNA-FT` | DeepLearning | 84/90 | 9.27 | 47.18% | 47.26% | 0.6078 | 1.006 | 2 | 20 |
-| 10 | `DE-LR` | FeatureBased | 90/90 | 9.34 | 49.10% | 46.99% | 0.6034 | 1.592 | 8 | 17 |
-| 11 | `TCFormer-NB` | DeepLearning | 90/90 | 9.39 | 47.53% | 47.78% | 0.6144 | 0.963 | 3 | 21 |
-| 12 | `TSLR-NB` | FeatureBased | 90/90 | 9.42 | 48.38% | 47.20% | 0.6039 | 1.271 | 6 | 20 |
-| 13 | `XdawnTSLR-NB` | FeatureBased | 90/90 | 9.62 | 47.81% | 47.35% | 0.5989 | 1.036 | 3 | 15 |
-| 14 | `TMSANet-NB` | DeepLearning | 90/90 | 10.14 | 46.38% | 47.42% | 0.6113 | 1.014 | 1 | 10 |
-| 15 | `CBraMod-FT` | DeepLearning | 90/90 | 10.37 | 46.04% | 46.42% | 0.5889 | 1.024 | 0 | 10 |
-| 16 | `GCNsNet-NB` | DeepLearning | 90/90 | 11.73 | 42.83% | 43.26% | 0.5520 | 1.063 | 3 | 13 |
+| 1 | `HC2` | Hybrid | 90/90 | 5.38 | 54.95% | 52.55% | 0.6604 | 0.897 | 12 | 58 |
+| 2 | `Arsenal` | ConvolutionBased | 90/90 | 5.79 | 54.69% | 51.30% | 0.6443 | 4.321 | 5 | 48 |
+| 3 | `REVE-FT` | DeepLearning | 90/90 | 6.18 | 52.83% | 52.32% | 0.6470 | 1.124 | 20 | 49 |
+| 4 | `STC` | ShapeletBased | 90/90 | 6.81 | 53.63% | 50.09% | 0.6374 | 0.934 | 8 | 36 |
+| 5 | `EEGNeX-NB` | DeepLearning | 90/90 | 7.95 | 50.60% | 50.78% | 0.6332 | 0.933 | 10 | 30 |
+| 6 | `MRHydra` | ConvolutionBased | 90/90 | 8.11 | 52.14% | 49.69% | 0.5821 | 17.249 | 8 | 29 |
+| 7 | `LaBraM-FT` | DeepLearning | 90/90 | 8.20 | 50.41% | 50.64% | 0.6355 | 1.076 | 4 | 29 |
+| 8 | `CoSpectraLR-NB` | FeatureBased | 90/90 | 8.81 | 50.37% | 48.45% | 0.5949 | 2.205 | 4 | 24 |
+| 9 | `LUNA-FT` | DeepLearning | 90/90 | 9.28 | 48.08% | 48.23% | 0.6116 | 0.982 | 1 | 23 |
+| 10 | `TCFormer-NB` | DeepLearning | 90/90 | 9.40 | 48.41% | 48.58% | 0.6133 | 0.939 | 2 | 23 |
+| 11 | `TSLR-NB` | FeatureBased | 90/90 | 9.41 | 49.41% | 47.85% | 0.6025 | 1.254 | 6 | 21 |
+| 12 | `DE-LR` | FeatureBased | 90/90 | 9.42 | 50.04% | 47.73% | 0.6035 | 1.584 | 7 | 20 |
+| 13 | `XdawnTSLR-NB` | FeatureBased | 90/90 | 9.56 | 48.83% | 48.27% | 0.6011 | 1.007 | 3 | 15 |
+| 14 | `TMSANet-NB` | DeepLearning | 90/90 | 9.88 | 47.68% | 48.55% | 0.6141 | 0.985 | 2 | 12 |
+| 15 | `CBraMod-FT` | DeepLearning | 90/90 | 10.18 | 47.29% | 47.37% | 0.5931 | 1.004 | 1 | 14 |
+| 16 | `GCNsNet-NB` | DeepLearning | 90/90 | 11.65 | 44.14% | 44.39% | 0.5575 | 1.034 | 2 | 13 |
 
-#### Motor Imagery - Headline Pool (30 problems; 28 shared completed)
-
-| # | Classifier | Family | Coverage | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins | Top-5 |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `REVE-FT` | DeepLearning | 30/30 | 3.75 | 56.43% | 56.21% | 0.7005 | 1.035 | 11 | 21 |
-| 2 | `HC2` | Hybrid | 29/30 | 4.98 | 55.75% | 53.55% | 0.6989 | 0.919 | 2 | 19 |
-| 3 | `DrCIF` | IntervalBased | 29/30 | 5.80 | 55.02% | 51.89% | 0.6852 | 0.938 | 3 | 13 |
-| 4 | `Arsenal` | ConvolutionBased | 30/30 | 6.16 | 54.83% | 52.60% | 0.6796 | 3.841 | 0 | 14 |
-| 5 | `EEGNeX-NB` | DeepLearning | 30/30 | 7.16 | 52.08% | 51.16% | 0.6545 | 0.962 | 4 | 11 |
-| 6 | `STC` | ShapeletBased | 29/30 | 8.00 | 53.38% | 50.48% | 0.6637 | 0.942 | 1 | 8 |
-| 7 | `LaBraM-FT` | DeepLearning | 30/30 | 8.29 | 50.77% | 50.75% | 0.6466 | 1.057 | 2 | 8 |
-| 8 | `CoSpectraLR-NB` | FeatureBased | 30/30 | 8.88 | 49.55% | 48.58% | 0.6209 | 2.658 | 2 | 6 |
-| 9 | `XdawnTSLR-NB` | FeatureBased | 30/30 | 9.23 | 49.60% | 49.33% | 0.6365 | 1.055 | 1 | 6 |
-| 10 | `LUNA-FT` | DeepLearning | 29/30 | 9.46 | 48.62% | 47.83% | 0.6145 | 0.979 | 0 | 7 |
-| 11 | `TCFormer-NB` | DeepLearning | 30/30 | 9.54 | 48.74% | 48.50% | 0.6190 | 0.973 | 1 | 9 |
-| 12 | `TMSANet-NB` | DeepLearning | 30/30 | 9.61 | 49.07% | 49.39% | 0.6352 | 1.008 | 0 | 2 |
-| 13 | `DE-LR` | FeatureBased | 30/30 | 10.12 | 49.10% | 47.33% | 0.6256 | 1.339 | 2 | 5 |
-| 14 | `TSLR-NB` | FeatureBased | 30/30 | 10.52 | 46.64% | 46.06% | 0.5971 | 1.282 | 1 | 5 |
-| 15 | `CBraMod-FT` | DeepLearning | 30/30 | 11.25 | 45.61% | 46.69% | 0.5987 | 1.009 | 0 | 3 |
-| 16 | `GCNsNet-NB` | DeepLearning | 30/30 | 13.25 | 41.84% | 42.65% | 0.5382 | 1.080 | 0 | 2 |
-
-#### Clinical - Headline Pool (30 problems; 25 shared completed)
+#### Motor Imagery - Headline Pool (30 problems; 30 shared completed)
 
 | # | Classifier | Family | Coverage | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `STC` | ShapeletBased | 30/30 | 6.06 | 59.21% | 55.35% | 0.6206 | 0.815 | 4 | 13 |
-| 2 | `TSLR-NB` | FeatureBased | 30/30 | 6.26 | 59.46% | 57.49% | 0.6422 | 1.094 | 5 | 11 |
-| 3 | `Arsenal` | ConvolutionBased | 30/30 | 6.60 | 58.33% | 53.97% | 0.5964 | 5.369 | 2 | 12 |
-| 4 | `CoSpectraLR-NB` | FeatureBased | 30/30 | 7.52 | 56.36% | 53.00% | 0.5654 | 2.142 | 0 | 7 |
-| 5 | `EEGNeX-NB` | DeepLearning | 30/30 | 7.82 | 55.59% | 56.49% | 0.6217 | 0.763 | 1 | 9 |
-| 6 | `DE-LR` | FeatureBased | 30/30 | 8.16 | 56.52% | 54.51% | 0.6048 | 2.009 | 2 | 6 |
-| 7 | `HC2` | Hybrid | 30/30 | 8.22 | 56.66% | 54.80% | 0.6034 | 0.779 | 1 | 8 |
-| 8 | `TCFormer-NB` | DeepLearning | 30/30 | 8.62 | 52.89% | 54.37% | 0.6249 | 0.752 | 1 | 8 |
-| 9 | `LUNA-FT` | DeepLearning | 25/30 | 8.86 | 51.04% | 51.94% | 0.5963 | 0.892 | 1 | 7 |
-| 10 | `LaBraM-FT` | DeepLearning | 30/30 | 9.02 | 52.89% | 54.06% | 0.6081 | 0.972 | 2 | 6 |
-| 11 | `REVE-FT` | DeepLearning | 30/30 | 9.26 | 52.51% | 52.65% | 0.5861 | 1.079 | 2 | 10 |
-| 12 | `CBraMod-FT` | DeepLearning | 30/30 | 9.66 | 50.65% | 50.79% | 0.5527 | 0.886 | 0 | 3 |
-| 13 | `GCNsNet-NB` | DeepLearning | 30/30 | 9.66 | 48.18% | 49.74% | 0.5629 | 0.876 | 3 | 9 |
-| 14 | `XdawnTSLR-NB` | FeatureBased | 30/30 | 9.72 | 53.97% | 53.23% | 0.5741 | 0.825 | 1 | 4 |
-| 15 | `DrCIF` | IntervalBased | 30/30 | 10.12 | 50.78% | 48.40% | 0.5338 | 0.927 | 2 | 7 |
-| 16 | `TMSANet-NB` | DeepLearning | 30/30 | 10.44 | 48.74% | 51.27% | 0.5852 | 0.859 | 0 | 4 |
+| 1 | `REVE-FT` | DeepLearning | 30/30 | 3.48 | 57.70% | 57.49% | 0.7096 | 1.006 | 13 | 24 |
+| 2 | `HC2` | Hybrid | 30/30 | 4.73 | 56.72% | 54.67% | 0.7065 | 0.894 | 2 | 22 |
+| 3 | `Arsenal` | ConvolutionBased | 30/30 | 5.85 | 55.67% | 53.60% | 0.6860 | 3.823 | 0 | 16 |
+| 4 | `EEGNeX-NB` | DeepLearning | 30/30 | 7.12 | 52.73% | 51.87% | 0.6552 | 0.936 | 4 | 12 |
+| 5 | `STC` | ShapeletBased | 30/30 | 7.73 | 54.12% | 51.41% | 0.6673 | 0.918 | 2 | 8 |
+| 6 | `LaBraM-FT` | DeepLearning | 30/30 | 8.00 | 51.82% | 51.80% | 0.6519 | 1.030 | 2 | 9 |
+| 7 | `MRHydra` | ConvolutionBased | 30/30 | 8.35 | 53.01% | 51.30% | 0.6076 | 16.937 | 2 | 8 |
+| 8 | `CoSpectraLR-NB` | FeatureBased | 30/30 | 8.95 | 50.43% | 49.52% | 0.6231 | 2.552 | 2 | 6 |
+| 9 | `XdawnTSLR-NB` | FeatureBased | 30/30 | 9.08 | 50.42% | 50.16% | 0.6404 | 1.026 | 2 | 6 |
+| 10 | `TMSANet-NB` | DeepLearning | 30/30 | 9.25 | 50.14% | 50.44% | 0.6387 | 0.981 | 0 | 3 |
+| 11 | `TCFormer-NB` | DeepLearning | 30/30 | 9.32 | 49.68% | 49.43% | 0.6220 | 0.947 | 0 | 9 |
+| 12 | `LUNA-FT` | DeepLearning | 30/30 | 9.40 | 49.41% | 48.70% | 0.6167 | 0.954 | 0 | 8 |
+| 13 | `DE-LR` | FeatureBased | 30/30 | 10.05 | 50.04% | 48.37% | 0.6288 | 1.296 | 1 | 6 |
+| 14 | `TSLR-NB` | FeatureBased | 30/30 | 10.42 | 47.55% | 47.02% | 0.6016 | 1.239 | 1 | 5 |
+| 15 | `CBraMod-FT` | DeepLearning | 30/30 | 11.15 | 46.35% | 47.34% | 0.6010 | 0.986 | 0 | 3 |
+| 16 | `GCNsNet-NB` | DeepLearning | 30/30 | 13.12 | 42.91% | 43.69% | 0.5444 | 1.050 | 0 | 1 |
+
+#### Clinical - Headline Pool (30 problems; 30 shared completed)
+
+| # | Classifier | Family | Coverage | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins | Top-5 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `Arsenal` | ConvolutionBased | 30/30 | 6.42 | 59.99% | 54.67% | 0.6044 | 5.207 | 3 | 15 |
+| 2 | `STC` | ShapeletBased | 30/30 | 6.57 | 60.20% | 55.25% | 0.6147 | 0.802 | 4 | 13 |
+| 3 | `TSLR-NB` | FeatureBased | 30/30 | 7.00 | 59.91% | 56.84% | 0.6302 | 1.113 | 5 | 12 |
+| 4 | `MRHydra` | ConvolutionBased | 30/30 | 7.17 | 58.83% | 54.93% | 0.5695 | 14.838 | 5 | 15 |
+| 5 | `HC2` | Hybrid | 30/30 | 7.42 | 58.77% | 55.77% | 0.6121 | 0.749 | 1 | 13 |
+| 6 | `CoSpectraLR-NB` | FeatureBased | 30/30 | 7.75 | 57.51% | 53.80% | 0.5777 | 2.168 | 0 | 9 |
+| 7 | `LaBraM-FT` | DeepLearning | 30/30 | 8.58 | 55.15% | 55.32% | 0.6206 | 0.940 | 2 | 8 |
+| 8 | `DE-LR` | FeatureBased | 30/30 | 8.78 | 57.18% | 54.39% | 0.5983 | 1.974 | 2 | 6 |
+| 9 | `EEGNeX-NB` | DeepLearning | 30/30 | 8.78 | 56.04% | 57.13% | 0.6265 | 0.747 | 2 | 7 |
+| 10 | `LUNA-FT` | DeepLearning | 30/30 | 9.15 | 52.22% | 53.17% | 0.6087 | 0.864 | 0 | 9 |
+| 11 | `TCFormer-NB` | DeepLearning | 30/30 | 9.27 | 53.62% | 54.68% | 0.6176 | 0.742 | 1 | 10 |
+| 12 | `CBraMod-FT` | DeepLearning | 30/30 | 9.35 | 52.94% | 52.25% | 0.5681 | 0.875 | 1 | 7 |
+| 13 | `REVE-FT` | DeepLearning | 30/30 | 9.72 | 53.63% | 52.65% | 0.5827 | 1.062 | 2 | 9 |
+| 14 | `GCNsNet-NB` | DeepLearning | 30/30 | 9.87 | 50.22% | 51.04% | 0.5731 | 0.849 | 2 | 8 |
+| 15 | `XdawnTSLR-NB` | FeatureBased | 30/30 | 9.92 | 55.06% | 54.05% | 0.5803 | 0.800 | 0 | 4 |
+| 16 | `TMSANet-NB` | DeepLearning | 30/30 | 10.27 | 50.99% | 52.86% | 0.5947 | 0.825 | 1 | 5 |
 
 #### Cognitive - Headline Pool (30 problems; 30 shared completed)
 
 | # | Classifier | Family | Coverage | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | Hybrid | 30/30 | 4.15 | 49.35% | 47.22% | 0.6650 | 1.050 | 8 | 22 |
-| 2 | `Arsenal` | ConvolutionBased | 30/30 | 5.42 | 48.39% | 45.65% | 0.6428 | 3.809 | 2 | 16 |
-| 3 | `REVE-FT` | DeepLearning | 30/30 | 5.57 | 47.16% | 46.83% | 0.6506 | 1.303 | 5 | 14 |
-| 4 | `DrCIF` | IntervalBased | 30/30 | 5.90 | 47.55% | 43.80% | 0.6407 | 1.083 | 3 | 17 |
-| 5 | `STC` | ShapeletBased | 30/30 | 6.42 | 46.57% | 43.61% | 0.6327 | 1.083 | 1 | 13 |
-| 6 | `EEGNeX-NB` | DeepLearning | 30/30 | 8.08 | 43.02% | 43.34% | 0.6187 | 1.115 | 4 | 11 |
-| 7 | `LaBraM-FT` | DeepLearning | 30/30 | 8.15 | 44.25% | 44.82% | 0.6352 | 1.259 | 0 | 11 |
-| 8 | `LUNA-FT` | DeepLearning | 30/30 | 9.43 | 42.60% | 42.83% | 0.6113 | 1.126 | 1 | 6 |
-| 9 | `DE-LR` | FeatureBased | 30/30 | 9.60 | 42.90% | 40.41% | 0.5815 | 1.482 | 4 | 6 |
-| 10 | `CoSpectraLR-NB` | FeatureBased | 30/30 | 9.88 | 43.16% | 42.02% | 0.5849 | 1.893 | 2 | 7 |
-| 11 | `TCFormer-NB` | DeepLearning | 30/30 | 9.88 | 41.94% | 41.61% | 0.6015 | 1.129 | 1 | 4 |
-| 12 | `XdawnTSLR-NB` | FeatureBased | 30/30 | 9.90 | 41.00% | 40.60% | 0.5844 | 1.193 | 1 | 5 |
-| 13 | `CBraMod-FT` | DeepLearning | 30/30 | 10.15 | 42.59% | 42.52% | 0.6099 | 1.153 | 0 | 4 |
-| 14 | `TMSANet-NB` | DeepLearning | 30/30 | 10.40 | 41.92% | 42.37% | 0.6108 | 1.148 | 1 | 4 |
-| 15 | `TSLR-NB` | FeatureBased | 30/30 | 11.03 | 40.77% | 39.70% | 0.5782 | 1.409 | 0 | 4 |
-| 16 | `GCNsNet-NB` | DeepLearning | 30/30 | 12.03 | 39.30% | 38.43% | 0.5557 | 1.202 | 0 | 2 |
+| 1 | `HC2` | Hybrid | 30/30 | 3.98 | 49.35% | 47.22% | 0.6625 | 1.050 | 9 | 23 |
+| 2 | `Arsenal` | ConvolutionBased | 30/30 | 5.10 | 48.39% | 45.65% | 0.6426 | 3.934 | 2 | 17 |
+| 3 | `REVE-FT` | DeepLearning | 30/30 | 5.33 | 47.16% | 46.83% | 0.6487 | 1.303 | 5 | 16 |
+| 4 | `STC` | ShapeletBased | 30/30 | 6.13 | 46.57% | 43.61% | 0.6302 | 1.083 | 2 | 15 |
+| 5 | `EEGNeX-NB` | DeepLearning | 30/30 | 7.95 | 43.02% | 43.34% | 0.6178 | 1.115 | 4 | 11 |
+| 6 | `LaBraM-FT` | DeepLearning | 30/30 | 8.02 | 44.25% | 44.82% | 0.6341 | 1.259 | 0 | 12 |
+| 7 | `MRHydra` | ConvolutionBased | 30/30 | 8.80 | 44.59% | 42.83% | 0.5691 | 19.973 | 1 | 6 |
+| 8 | `LUNA-FT` | DeepLearning | 30/30 | 9.30 | 42.60% | 42.83% | 0.6093 | 1.126 | 1 | 6 |
+| 9 | `DE-LR` | FeatureBased | 30/30 | 9.42 | 42.90% | 40.41% | 0.5834 | 1.482 | 4 | 8 |
+| 10 | `TCFormer-NB` | DeepLearning | 30/30 | 9.62 | 41.94% | 41.61% | 0.6004 | 1.129 | 1 | 4 |
+| 11 | `XdawnTSLR-NB` | FeatureBased | 30/30 | 9.68 | 41.00% | 40.60% | 0.5827 | 1.193 | 1 | 5 |
+| 12 | `CoSpectraLR-NB` | FeatureBased | 30/30 | 9.72 | 43.16% | 42.02% | 0.5837 | 1.895 | 2 | 9 |
+| 13 | `CBraMod-FT` | DeepLearning | 30/30 | 10.05 | 42.59% | 42.52% | 0.6103 | 1.153 | 0 | 4 |
+| 14 | `TMSANet-NB` | DeepLearning | 30/30 | 10.13 | 41.92% | 42.37% | 0.6089 | 1.148 | 1 | 4 |
+| 15 | `TSLR-NB` | FeatureBased | 30/30 | 10.80 | 40.77% | 39.70% | 0.5757 | 1.409 | 0 | 4 |
+| 16 | `GCNsNet-NB` | DeepLearning | 30/30 | 11.97 | 39.30% | 38.43% | 0.5551 | 1.202 | 0 | 4 |
 
 *See [`docs/cognitive-30-results.md`](cognitive-30-results.md) for the multi-metric rank comparison and the full `30 x 16` per-problem accuracy matrix.*
 
 ### Expanded 86-Classifier Leaderboards (Top 15 per Scope)
 
-#### Core 90 (30/30/30) (90 problems; 43 common; 66 classifiers &ge;72/90)
+#### Core 90 (30/30/30) (90 problems; 46 common; 68 classifiers &ge;72/90)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | 89/90 | 14.59 | 54.97% | 52.88% | 4 | 17 |
-| 2 | `REVE-FT` | EEG Foundation | 90/90 | 14.88 | 55.44% | 54.76% | 9 | 15 |
-| 3 | `Arsenal` | General TSML | 90/90 | 16.30 | 54.76% | 52.15% | 1 | 13 |
-| 4 | `DrCIF` | General TSML | 89/90 | 20.15 | 52.68% | 49.36% | 1 | 8 |
-| 5 | `STC` | General TSML | 89/90 | 20.53 | 53.06% | 50.18% | 1 | 8 |
-| 6 | `RDST` | General TSML | 90/90 | 22.40 | 52.27% | 49.53% | 2 | 5 |
-| 7 | `QUANT` | General TSML | 90/90 | 22.91 | 52.30% | 49.00% | 1 | 5 |
-| 8 | `EEGNeX-NB` | EEG Supervised DL | 90/90 | 24.74 | 50.62% | 50.78% | 4 | 8 |
-| 9 | `RotationForest` | Tabular | 80/90 | 25.15 | 50.59% | 47.22% | 3 | 5 |
-| 10 | `MRHydra` | General TSML | 90/90 | 25.38 | 51.43% | 49.51% | 3 | 4 |
-| 11 | `TSSVM-MOABB` | EEG Classical | 90/90 | 26.36 | 51.24% | 48.13% | 1 | 2 |
-| 12 | `DE-LR` | EEG Classical | 90/90 | 26.81 | 50.56% | 48.51% | 0 | 6 |
-| 13 | `EEGInceptionMI-NB` | EEG Supervised DL | 90/90 | 27.27 | 50.15% | 49.97% | 1 | 3 |
-| 14 | `LaBraM-FT` | EEG Foundation | 90/90 | 27.30 | 50.52% | 50.29% | 0 | 6 |
-| 15 | `XdawnTSLR-NB` | EEG Classical | 90/90 | 27.50 | 49.30% | 48.51% | 0 | 6 |
-| 16 | `TSception-NB` | EEG Supervised DL | 90/90 | 27.92 | 49.57% | 49.47% | 1 | 4 |
-| 17 | `TSLR-MOABB` | EEG Classical | 86/90 | 28.22 | 50.57% | 48.68% | 1 | 4 |
-| 18 | `DLCSP-shLDA-MOABB` | EEG Classical | 90/90 | 28.48 | 50.64% | 47.04% | 1 | 2 |
-| 19 | `DE-SVM` | EEG Classical | 90/90 | 28.87 | 49.69% | 46.57% | 1 | 2 |
-| 20 | `TSEN-MOABB` | EEG Classical | 90/90 | 29.14 | 50.36% | 48.43% | 1 | 4 |
-| 21 | `CoSpectraLR-NB` | EEG Classical | 90/90 | 29.45 | 50.01% | 48.84% | 1 | 4 |
-| 22 | `TMSANet-NB` | EEG Supervised DL | 90/90 | 30.05 | 49.26% | 49.60% | 0 | 2 |
-| 23 | `CSP-SVM-MOABB` | EEG Classical | 90/90 | 30.22 | 51.14% | 47.80% | 2 | 6 |
-| 24 | `CSP-LDA-MOABB` | EEG Classical | 86/90 | 30.29 | 50.19% | 46.75% | 1 | 4 |
-| 25 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | 84/90 | 30.31 | 48.52% | 45.70% | 0 | 2 |
-| 26 | `Deep4Net-NB` | EEG Supervised DL | 88/90 | 30.49 | 48.70% | 48.37% | 0 | 4 |
-| 27 | `LUNA-FT` | EEG Foundation | 84/90 | 30.78 | 49.03% | 48.37% | 0 | 3 |
-| 28 | `FgMDM-MOABB` | EEG Classical | 90/90 | 31.53 | 48.94% | 47.59% | 0 | 2 |
-| 29 | `TSLR-NB` | EEG Classical | 90/90 | 31.67 | 48.50% | 47.04% | 0 | 2 |
-| 30 | `TCFormer-NB` | EEG Supervised DL | 90/90 | 32.19 | 48.88% | 48.01% | 0 | 4 |
-| 31 | `SPARCNet-NB` | EEG Supervised DL | 88/90 | 32.72 | 47.60% | 47.45% | 0 | 2 |
-| 32 | `TRACE` | EEG Classical | 75/90 | 32.79 | 48.64% | 47.35% | 0 | 1 |
-| 33 | `EEGSimpleConv-NB` | EEG Supervised DL | 77/90 | 32.92 | 48.58% | 47.30% | 1 | 1 |
-| 34 | `FBCSP-SVM-MOABB` | EEG Classical | 90/90 | 33.16 | 48.98% | 46.03% | 0 | 5 |
-| 35 | `EEGConformer-NB` | EEG Supervised DL | 87/90 | 33.52 | 47.73% | 48.65% | 1 | 2 |
-| 36 | `LogVar-LDA-MOABB` | EEG Classical | 90/90 | 33.60 | 47.92% | 45.58% | 0 | 1 |
-| 37 | `Catch22` | General TSML | 88/90 | 33.88 | 47.49% | 43.94% | 0 | 3 |
-| 38 | `LogVar-SVM-MOABB` | EEG Classical | 89/90 | 34.40 | 48.10% | 44.83% | 0 | 0 |
-| 39 | `ShallowFBCSPNet-NB` | EEG Supervised DL | 88/90 | 34.41 | 46.81% | 46.37% | 0 | 1 |
-| 40 | `CTNet-NB` | EEG Supervised DL | 88/90 | 34.95 | 48.07% | 47.65% | 0 | 0 |
-| 41 | `EEGInceptionERP-NB` | EEG Supervised DL | 90/90 | 35.94 | 47.29% | 47.33% | 0 | 2 |
-| 42 | `EEGNet-NB` | EEG Supervised DL | 87/90 | 36.33 | 46.71% | 47.22% | 0 | 0 |
-| 43 | `CNN` | General TSML | 83/90 | 36.63 | 46.78% | 43.94% | 0 | 2 |
-| 44 | `MDM-MOABB` | EEG Classical | 86/90 | 36.88 | 47.78% | 46.56% | 1 | 3 |
-| 45 | `CBraMod-FT` | EEG Foundation | 90/90 | 37.01 | 46.55% | 46.89% | 0 | 1 |
-| 46 | `InceptionTime` | General TSML | 90/90 | 37.83 | 46.12% | 44.39% | 1 | 3 |
-| 47 | `SVM` | Tabular | 86/90 | 37.92 | 45.32% | 41.79% | 0 | 2 |
-| 48 | `LITETime-MV` | General TSML | 73/90 | 38.14 | 46.58% | 44.85% | 1 | 4 |
-| 49 | `ERPCov-MDM-MOABB` | EEG Classical | 86/90 | 38.78 | 47.06% | 45.93% | 0 | 2 |
-| 50 | `AttentionBaseNet-NB` | EEG Supervised DL | 90/90 | 39.56 | 46.17% | 45.93% | 0 | 0 |
-| 51 | `ATCNet-NB` | EEG Supervised DL | 90/90 | 40.40 | 46.35% | 45.77% | 0 | 0 |
-| 52 | `XdawnCov-MDM-MOABB` | EEG Classical | 85/90 | 40.47 | 46.53% | 45.57% | 1 | 1 |
-| 53 | `EEGITNet-NB` | EEG Supervised DL | 90/90 | 40.48 | 44.86% | 46.05% | 0 | 1 |
-| 54 | `RandomForest` | Tabular | 86/90 | 40.48 | 44.84% | 41.89% | 0 | 1 |
-| 55 | `LogisticRegression` | Tabular | 86/90 | 40.64 | 44.19% | 43.14% | 1 | 1 |
-| 56 | `MSCFormer-NB` | EEG Supervised DL | 90/90 | 41.95 | 44.03% | 45.05% | 0 | 0 |
-| 57 | `BDTCN-NB` | EEG Supervised DL | 90/90 | 42.08 | 43.96% | 43.83% | 0 | 2 |
-| 58 | `RiemannianKNN-OAS-BP140` | EEG Classical | 89/90 | 42.72 | 44.69% | 44.02% | 1 | 2 |
-| 59 | `GCNsNet-NB` | EEG Supervised DL | 90/90 | 43.91 | 43.96% | 44.04% | 0 | 0 |
-| 60 | `EEGMiner-NB` | EEG Supervised DL | 86/90 | 44.87 | 43.40% | 43.99% | 0 | 0 |
-| 61 | `xDAWN-LDA-MOABB` | EEG Classical | 86/90 | 45.59 | 43.10% | 41.36% | 0 | 1 |
-| 62 | `MSVTNet-NB` | EEG Supervised DL | 90/90 | 46.60 | 43.16% | 43.49% | 0 | 0 |
-| 63 | `TRCA-BP640` | EEG Classical | 85/90 | 48.03 | 41.06% | 41.24% | 0 | 0 |
-| 64 | `SyncNet-NB` | EEG Supervised DL | 90/90 | 48.37 | 42.05% | 40.85% | 0 | 0 |
-| 65 | `FBTRCA` | EEG Classical | 90/90 | 50.03 | 41.04% | 41.10% | 2 | 2 |
-| 66 | `TemplateCCA-BP640` | EEG Classical | 85/90 | 51.09 | 40.93% | 41.10% | 0 | 0 |
+| 1 | `HC2` | General TSML | 90/90 | 14.41 | 56.28% | 53.38% | 4 | 18 |
+| 2 | `Arsenal` | General TSML | 90/90 | 16.52 | 55.96% | 52.40% | 1 | 13 |
+| 3 | `REVE-FT` | EEG Foundation | 90/90 | 16.99 | 55.89% | 54.54% | 9 | 15 |
+| 4 | `DrCIF` | General TSML | 90/90 | 19.76 | 54.14% | 49.93% | 1 | 9 |
+| 5 | `STC` | General TSML | 90/90 | 21.16 | 54.19% | 50.37% | 1 | 8 |
+| 6 | `QUANT` | General TSML | 90/90 | 22.07 | 53.88% | 49.74% | 1 | 7 |
+| 7 | `RDST` | General TSML | 90/90 | 22.91 | 53.48% | 49.79% | 2 | 5 |
+| 8 | `RotationForest` | Tabular | 80/90 | 25.01 | 52.14% | 48.07% | 4 | 6 |
+| 9 | `MRHydra` | General TSML | 90/90 | 25.20 | 52.81% | 50.03% | 3 | 5 |
+| 10 | `EEGNeX-NB` | EEG Supervised DL | 90/90 | 26.33 | 51.35% | 51.73% | 4 | 8 |
+| 11 | `TSSVM-MOABB` | EEG Classical | 90/90 | 26.47 | 52.63% | 48.65% | 1 | 3 |
+| 12 | `EEGInceptionMI-NB` | EEG Supervised DL | 90/90 | 27.38 | 51.50% | 50.60% | 1 | 3 |
+| 13 | `LaBraM-FT` | EEG Foundation | 90/90 | 27.75 | 51.78% | 51.05% | 0 | 6 |
+| 14 | `DE-LR` | EEG Classical | 90/90 | 27.98 | 51.49% | 48.85% | 0 | 6 |
+| 15 | `DLCSP-shLDA-MOABB` | EEG Classical | 90/90 | 28.36 | 52.07% | 47.54% | 1 | 2 |
+| 16 | `DE-SVM` | EEG Classical | 90/90 | 28.72 | 51.13% | 47.35% | 1 | 4 |
+| 17 | `TSception-NB` | EEG Supervised DL | 90/90 | 28.76 | 50.69% | 50.32% | 1 | 4 |
+| 18 | `TSLR-MOABB` | EEG Classical | 86/90 | 29.07 | 51.68% | 49.04% | 1 | 3 |
+| 19 | `XdawnTSLR-NB` | EEG Classical | 90/90 | 29.11 | 50.18% | 49.18% | 0 | 6 |
+| 20 | `TSEN-MOABB` | EEG Classical | 90/90 | 30.01 | 51.46% | 48.86% | 1 | 3 |
+| 21 | `CSP-LDA-MOABB` | EEG Classical | 86/90 | 30.10 | 51.67% | 47.30% | 1 | 4 |
+| 22 | `CSP-SVM-MOABB` | EEG Classical | 90/90 | 30.13 | 52.51% | 48.48% | 2 | 5 |
+| 23 | `TMSANet-NB` | EEG Supervised DL | 90/90 | 30.17 | 50.54% | 50.70% | 0 | 3 |
+| 24 | `CoSpectraLR-NB` | EEG Classical | 90/90 | 30.33 | 50.94% | 49.26% | 1 | 4 |
+| 25 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | 84/90 | 30.70 | 49.91% | 46.58% | 0 | 2 |
+| 26 | `LUNA-FT` | EEG Foundation | 90/90 | 31.20 | 49.80% | 49.29% | 0 | 4 |
+| 27 | `EEGSimpleConv-NB` | EEG Supervised DL | 77/90 | 32.48 | 50.09% | 48.58% | 1 | 1 |
+| 28 | `TSLR-NB` | EEG Classical | 90/90 | 32.54 | 49.67% | 47.37% | 0 | 2 |
+| 29 | `FBCSP-SVM-MOABB` | EEG Classical | 90/90 | 32.70 | 50.53% | 46.71% | 0 | 5 |
+| 30 | `Deep4Net-NB` | EEG Supervised DL | 88/90 | 32.75 | 49.08% | 49.02% | 0 | 4 |
+| 31 | `FgMDM-MOABB` | EEG Classical | 90/90 | 33.20 | 49.78% | 47.64% | 0 | 2 |
+| 32 | `Catch22` | General TSML | 88/90 | 33.33 | 49.15% | 44.70% | 0 | 3 |
+| 33 | `EEGConformer-NB` | EEG Supervised DL | 87/90 | 33.47 | 49.26% | 49.47% | 1 | 2 |
+| 34 | `TCFormer-NB` | EEG Supervised DL | 90/90 | 33.76 | 49.55% | 48.64% | 0 | 2 |
+| 35 | `SPARCNet-NB` | EEG Supervised DL | 88/90 | 33.77 | 48.75% | 48.27% | 0 | 2 |
+| 36 | `TRACE` | EEG Classical | 75/90 | 34.10 | 49.64% | 47.37% | 0 | 1 |
+| 37 | `CTNet-NB` | EEG Supervised DL | 88/90 | 34.77 | 49.47% | 48.91% | 0 | 0 |
+| 38 | `ShallowFBCSPNet-NB` | EEG Supervised DL | 88/90 | 35.47 | 47.74% | 47.10% | 0 | 1 |
+| 39 | `LogVar-LDA-MOABB` | EEG Classical | 90/90 | 35.58 | 48.34% | 45.54% | 0 | 0 |
+| 40 | `LogVar-SVM-MOABB` | EEG Classical | 89/90 | 36.63 | 48.38% | 44.66% | 0 | 0 |
+| 41 | `CBraMod-FT` | EEG Foundation | 90/90 | 36.85 | 48.06% | 47.83% | 1 | 2 |
+| 42 | `LITETime-MV` | General TSML | 73/90 | 37.99 | 48.15% | 45.92% | 1 | 4 |
+| 43 | `EEGNet-NB` | EEG Supervised DL | 87/90 | 38.04 | 47.42% | 48.04% | 0 | 0 |
+| 44 | `CNN` | General TSML | 83/90 | 38.25 | 47.52% | 44.28% | 0 | 2 |
+| 45 | `SVM` | Tabular | 86/90 | 38.62 | 46.57% | 42.41% | 0 | 2 |
+| 46 | `MDM-MOABB` | EEG Classical | 86/90 | 38.63 | 48.47% | 46.85% | 1 | 3 |
+| 47 | `EEGInceptionERP-NB` | EEG Supervised DL | 90/90 | 38.67 | 47.10% | 47.79% | 0 | 2 |
+| 48 | `EEGPT-FT` | EEG Foundation | 90/90 | 39.18 | 46.66% | 45.62% | 1 | 4 |
+| 49 | `InceptionTime` | General TSML | 90/90 | 39.61 | 46.72% | 45.03% | 1 | 3 |
+| 50 | `BIOT-FT` | EEG Foundation | 90/90 | 39.78 | 47.53% | 46.73% | 1 | 3 |
+| 51 | `ERPCov-MDM-MOABB` | EEG Classical | 86/90 | 40.28 | 47.83% | 46.45% | 0 | 2 |
+| 52 | `RandomForest` | Tabular | 86/90 | 40.80 | 46.30% | 42.36% | 0 | 1 |
+| 53 | `XdawnCov-MDM-MOABB` | EEG Classical | 85/90 | 40.98 | 47.90% | 46.82% | 2 | 2 |
+| 54 | `AttentionBaseNet-NB` | EEG Supervised DL | 90/90 | 41.11 | 47.06% | 47.09% | 0 | 0 |
+| 55 | `ATCNet-NB` | EEG Supervised DL | 90/90 | 41.15 | 47.52% | 47.04% | 0 | 0 |
+| 56 | `LogisticRegression` | Tabular | 86/90 | 41.62 | 45.46% | 44.28% | 1 | 1 |
+| 57 | `MSCFormer-NB` | EEG Supervised DL | 90/90 | 42.17 | 45.64% | 46.13% | 0 | 0 |
+| 58 | `EEGITNet-NB` | EEG Supervised DL | 90/90 | 43.14 | 44.76% | 46.47% | 0 | 1 |
+| 59 | `BDTCN-NB` | EEG Supervised DL | 90/90 | 43.54 | 44.68% | 44.55% | 0 | 2 |
+| 60 | `RiemannianKNN-OAS-BP140` | EEG Classical | 89/90 | 43.92 | 45.69% | 44.42% | 1 | 2 |
+| 61 | `GCNsNet-NB` | EEG Supervised DL | 90/90 | 44.65 | 45.28% | 45.02% | 0 | 0 |
+| 62 | `MSVTNet-NB` | EEG Supervised DL | 90/90 | 46.76 | 44.71% | 45.34% | 0 | 0 |
+| 63 | `EEGMiner-NB` | EEG Supervised DL | 86/90 | 46.90 | 44.05% | 44.50% | 0 | 0 |
+| 64 | `xDAWN-LDA-MOABB` | EEG Classical | 86/90 | 47.49 | 43.85% | 41.77% | 0 | 1 |
+| 65 | `SyncNet-NB` | EEG Supervised DL | 90/90 | 49.89 | 42.86% | 42.09% | 0 | 0 |
+| 66 | `TRCA-BP640` | EEG Classical | 85/90 | 49.98 | 41.65% | 41.83% | 0 | 0 |
+| 67 | `FBTRCA` | EEG Classical | 90/90 | 51.72 | 41.76% | 41.88% | 2 | 2 |
+| 68 | `TemplateCCA-BP640` | EEG Classical | 85/90 | 53.14 | 41.08% | 41.72% | 0 | 0 |
 
-#### Motor Imagery (30 problems; 21 common; 80 classifiers &ge;24/30)
-
-| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
-|---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `REVE-FT` | EEG Foundation | 30/30 | 14.26 | 62.06% | 62.06% | 7 | 11 |
-| 2 | `HC2` | General TSML | 29/30 | 14.93 | 60.73% | 59.57% | 0 | 7 |
-| 3 | `Arsenal` | General TSML | 30/30 | 18.74 | 59.57% | 58.37% | 0 | 4 |
-| 4 | `DrCIF` | General TSML | 29/30 | 18.79 | 59.96% | 57.57% | 1 | 6 |
-| 5 | `QUANT` | General TSML | 30/30 | 24.52 | 58.80% | 56.52% | 0 | 2 |
-| 6 | `STC` | General TSML | 29/30 | 24.52 | 58.39% | 56.31% | 0 | 2 |
-| 7 | `RDST` | General TSML | 30/30 | 24.83 | 57.61% | 55.71% | 2 | 3 |
-| 8 | `MRHydra` | General TSML | 30/30 | 26.10 | 57.04% | 56.02% | 1 | 2 |
-| 9 | `RotationForest` | Tabular | 26/30 | 26.64 | 57.34% | 55.10% | 2 | 3 |
-| 10 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 27.10 | 56.70% | 56.40% | 2 | 5 |
-| 11 | `TSLR-MOABB` | EEG Classical | 28/30 | 28.12 | 56.29% | 55.19% | 0 | 3 |
-| 12 | `TSEN-MOABB` | EEG Classical | 30/30 | 29.12 | 56.22% | 55.04% | 0 | 3 |
-| 13 | `LaBraM-FT` | EEG Foundation | 30/30 | 29.36 | 56.54% | 56.19% | 0 | 2 |
-| 14 | `AUG-TANG-SVM-MOABB` | EEG Classical | 24/30 | 29.86 | 56.80% | 54.71% | 2 | 5 |
-| 15 | `TSSVM-MOABB` | EEG Classical | 30/30 | 30.10 | 56.15% | 53.92% | 1 | 2 |
-
-#### Clinical (30 problems; 11 common; 64 classifiers &ge;24/30)
+#### Motor Imagery (30 problems; 21 common; 82 classifiers &ge;24/30)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `TSLR-NB` | EEG Classical | 30/30 | 17.05 | 57.07% | 54.95% | 0 | 2 |
-| 2 | `ERPCov-MDM-MOABB` | EEG Classical | 28/30 | 19.55 | 56.62% | 56.17% | 0 | 3 |
-| 3 | `TSSVM-MOABB` | EEG Classical | 30/30 | 19.55 | 54.40% | 50.92% | 0 | 1 |
-| 4 | `DE-SVM` | EEG Classical | 30/30 | 19.95 | 55.93% | 53.69% | 0 | 2 |
-| 5 | `FgMDM-MOABB` | EEG Classical | 30/30 | 22.36 | 53.96% | 51.89% | 0 | 3 |
-| 6 | `Arsenal` | General TSML | 30/30 | 22.95 | 54.96% | 52.43% | 1 | 4 |
-| 7 | `TRACE` | EEG Classical | 26/30 | 23.64 | 52.39% | 51.35% | 0 | 1 |
-| 8 | `MDM-MOABB` | EEG Classical | 28/30 | 24.27 | 53.78% | 52.84% | 0 | 0 |
-| 9 | `TSLR-MOABB` | EEG Classical | 28/30 | 25.09 | 52.04% | 50.49% | 1 | 1 |
-| 10 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 25.95 | 53.60% | 54.63% | 0 | 1 |
-| 11 | `MRHydra` | General TSML | 30/30 | 26.50 | 52.99% | 50.70% | 1 | 1 |
-| 12 | `HC2` | General TSML | 30/30 | 26.91 | 52.29% | 51.15% | 0 | 2 |
-| 13 | `EEGInceptionMI-NB` | EEG Supervised DL | 30/30 | 27.05 | 53.33% | 51.64% | 0 | 0 |
-| 14 | `DLCSP-shLDA-MOABB` | EEG Classical | 30/30 | 27.05 | 51.79% | 49.02% | 2 | 2 |
-| 15 | `CSP-LDA-MOABB` | EEG Classical | 28/30 | 27.18 | 51.90% | 49.19% | 1 | 3 |
+| 1 | `REVE-FT` | EEG Foundation | 30/30 | 14.55 | 62.06% | 62.06% | 7 | 11 |
+| 2 | `HC2` | General TSML | 30/30 | 15.17 | 60.73% | 59.57% | 0 | 7 |
+| 3 | `DrCIF` | General TSML | 30/30 | 19.12 | 59.96% | 57.57% | 1 | 6 |
+| 4 | `Arsenal` | General TSML | 30/30 | 19.17 | 59.57% | 58.37% | 0 | 4 |
+| 5 | `QUANT` | General TSML | 30/30 | 24.88 | 58.80% | 56.52% | 0 | 2 |
+| 6 | `STC` | General TSML | 30/30 | 24.88 | 58.39% | 56.31% | 0 | 2 |
+| 7 | `RDST` | General TSML | 30/30 | 25.14 | 57.61% | 55.71% | 2 | 3 |
+| 8 | `MRHydra` | General TSML | 30/30 | 26.45 | 57.04% | 56.02% | 1 | 2 |
+| 9 | `RotationForest` | Tabular | 26/30 | 27.12 | 57.34% | 55.10% | 2 | 3 |
+| 10 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 27.90 | 56.70% | 56.40% | 2 | 5 |
+| 11 | `TSLR-MOABB` | EEG Classical | 28/30 | 28.52 | 56.29% | 55.19% | 0 | 1 |
+| 12 | `TSEN-MOABB` | EEG Classical | 30/30 | 29.50 | 56.22% | 55.04% | 0 | 2 |
+| 13 | `LaBraM-FT` | EEG Foundation | 30/30 | 29.93 | 56.54% | 56.19% | 0 | 2 |
+| 14 | `AUG-TANG-SVM-MOABB` | EEG Classical | 24/30 | 30.29 | 56.80% | 54.71% | 2 | 5 |
+| 15 | `TSSVM-MOABB` | EEG Classical | 30/30 | 30.57 | 56.15% | 53.92% | 1 | 2 |
 
-#### Cognitive (30 problems; 22 common; 73 classifiers &ge;24/30)
+#### Clinical (30 problems; 14 common; 66 classifiers &ge;24/30)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | 30/30 | 13.23 | 50.84% | 48.06% | 4 | 9 |
-| 2 | `DrCIF` | General TSML | 30/30 | 13.52 | 50.25% | 45.42% | 1 | 4 |
-| 3 | `REVE-FT` | EEG Foundation | 30/30 | 17.20 | 49.31% | 48.91% | 3 | 7 |
-| 4 | `Arsenal` | General TSML | 30/30 | 17.43 | 49.73% | 46.13% | 1 | 6 |
-| 5 | `STC` | General TSML | 30/30 | 17.95 | 48.91% | 45.05% | 0 | 5 |
-| 6 | `RDST` | General TSML | 30/30 | 18.95 | 49.09% | 46.00% | 0 | 4 |
-| 7 | `RotationForest` | Tabular | 29/30 | 21.45 | 47.59% | 42.96% | 1 | 3 |
-| 8 | `QUANT` | General TSML | 30/30 | 23.93 | 48.28% | 43.79% | 1 | 2 |
-| 9 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 24.50 | 46.18% | 46.53% | 3 | 6 |
-| 10 | `LaBraM-FT` | EEG Foundation | 30/30 | 25.73 | 47.18% | 47.96% | 0 | 6 |
-| 11 | `TSception-NB` | EEG Supervised DL | 30/30 | 26.41 | 46.00% | 46.51% | 0 | 2 |
-| 12 | `TCFormer-NB` | EEG Supervised DL | 30/30 | 27.16 | 45.86% | 45.15% | 0 | 0 |
-| 13 | `Catch22` | General TSML | 30/30 | 27.84 | 47.09% | 41.76% | 1 | 4 |
-| 14 | `TIDNet-NB` | EEG Supervised DL | 27/30 | 28.20 | 45.59% | 45.81% | 0 | 0 |
-| 15 | `LUNA-FT` | EEG Foundation | 30/30 | 29.05 | 45.12% | 45.39% | 0 | 2 |
+| 1 | `TSSVM-MOABB` | EEG Classical | 30/30 | 19.50 | 58.28% | 52.02% | 0 | 2 |
+| 2 | `DE-SVM` | EEG Classical | 30/30 | 19.57 | 59.33% | 54.73% | 0 | 4 |
+| 3 | `TSLR-NB` | EEG Classical | 30/30 | 20.96 | 59.07% | 54.35% | 0 | 2 |
+| 4 | `Arsenal` | General TSML | 30/30 | 21.25 | 58.85% | 53.19% | 1 | 4 |
+| 5 | `HC2` | General TSML | 30/30 | 23.11 | 57.19% | 53.19% | 0 | 3 |
+| 6 | `MRHydra` | General TSML | 30/30 | 24.61 | 57.18% | 52.17% | 1 | 2 |
+| 7 | `DLCSP-shLDA-MOABB` | EEG Classical | 30/30 | 25.14 | 56.25% | 50.27% | 2 | 2 |
+| 8 | `CSP-LDA-MOABB` | EEG Classical | 28/30 | 25.29 | 56.37% | 50.47% | 1 | 3 |
+| 9 | `ERPCov-MDM-MOABB` | EEG Classical | 28/30 | 25.75 | 57.09% | 55.69% | 0 | 3 |
+| 10 | `EEGInceptionMI-NB` | EEG Supervised DL | 30/30 | 25.89 | 57.10% | 53.34% | 0 | 0 |
+| 11 | `TSLR-MOABB` | EEG Classical | 28/30 | 26.57 | 55.37% | 51.30% | 1 | 1 |
+| 12 | `CSP-SVM-MOABB` | EEG Classical | 30/30 | 27.54 | 55.80% | 51.69% | 0 | 2 |
+| 13 | `TRACE` | EEG Classical | 26/30 | 27.61 | 54.87% | 50.55% | 0 | 1 |
+| 14 | `FgMDM-MOABB` | EEG Classical | 30/30 | 27.71 | 55.64% | 51.15% | 0 | 3 |
+| 15 | `STC` | General TSML | 30/30 | 28.46 | 56.50% | 52.26% | 2 | 3 |
+
+#### Cognitive (30 problems; 22 common; 75 classifiers &ge;24/30)
+
+| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | `HC2` | General TSML | 30/30 | 13.55 | 50.84% | 48.06% | 4 | 9 |
+| 2 | `DrCIF` | General TSML | 30/30 | 13.75 | 50.25% | 45.42% | 1 | 4 |
+| 3 | `REVE-FT` | EEG Foundation | 30/30 | 17.61 | 49.31% | 48.91% | 3 | 7 |
+| 4 | `Arsenal` | General TSML | 30/30 | 17.75 | 49.73% | 46.13% | 1 | 6 |
+| 5 | `STC` | General TSML | 30/30 | 18.25 | 48.91% | 45.05% | 0 | 5 |
+| 6 | `RDST` | General TSML | 30/30 | 19.25 | 49.09% | 46.00% | 0 | 4 |
+| 7 | `RotationForest` | Tabular | 29/30 | 22.00 | 47.59% | 42.96% | 1 | 3 |
+| 8 | `QUANT` | General TSML | 30/30 | 24.30 | 48.28% | 43.79% | 1 | 2 |
+| 9 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 25.00 | 46.18% | 46.53% | 3 | 6 |
+| 10 | `LaBraM-FT` | EEG Foundation | 30/30 | 26.18 | 47.18% | 47.96% | 0 | 6 |
+| 11 | `TSception-NB` | EEG Supervised DL | 30/30 | 26.82 | 46.00% | 46.51% | 0 | 2 |
+| 12 | `TCFormer-NB` | EEG Supervised DL | 30/30 | 27.59 | 45.86% | 45.15% | 0 | 0 |
+| 13 | `Catch22` | General TSML | 30/30 | 28.32 | 47.09% | 41.76% | 1 | 4 |
+| 14 | `TIDNet-NB` | EEG Supervised DL | 27/30 | 28.70 | 45.59% | 45.81% | 0 | 0 |
+| 15 | `LUNA-FT` | EEG Foundation | 30/30 | 29.64 | 45.12% | 45.39% | 0 | 2 |
 
 #### All Scalp EEG (115 problems; 53 common; 73 classifiers &ge;92/114 evaluated)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | 111/115 | 13.06 | 58.54% | 54.71% | 6 | 24 |
+| 1 | `HC2` | General TSML | 112/115 | 13.06 | 58.54% | 54.71% | 6 | 24 |
 | 2 | `Arsenal` | General TSML | 114/115 | 14.69 | 58.00% | 53.59% | 2 | 20 |
-| 3 | `DrCIF` | General TSML | 112/115 | 19.52 | 56.18% | 51.10% | 1 | 8 |
-| 4 | `STC` | General TSML | 111/115 | 20.23 | 56.77% | 52.12% | 1 | 10 |
+| 3 | `DrCIF` | General TSML | 113/115 | 19.52 | 56.18% | 51.10% | 1 | 8 |
+| 4 | `STC` | General TSML | 112/115 | 20.23 | 56.77% | 52.12% | 1 | 10 |
 | 5 | `QUANT` | General TSML | 114/115 | 22.92 | 55.78% | 50.78% | 0 | 7 |
 | 6 | `RDST` | General TSML | 113/115 | 23.94 | 55.56% | 51.03% | 2 | 6 |
 | 7 | `RotationForest` | Tabular | 100/115 | 24.38 | 55.16% | 50.00% | 3 | 6 |
@@ -333,10 +338,10 @@ leaderboard(
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | 50/54 | 12.15 | 57.82% | 56.93% | 2 | 13 |
+| 1 | `HC2` | General TSML | 51/54 | 12.15 | 57.82% | 56.93% | 2 | 13 |
 | 2 | `Arsenal` | General TSML | 53/54 | 15.40 | 56.35% | 55.45% | 1 | 8 |
-| 3 | `DrCIF` | General TSML | 51/54 | 16.98 | 56.35% | 54.57% | 1 | 6 |
-| 4 | `STC` | General TSML | 50/54 | 19.58 | 56.14% | 54.61% | 0 | 4 |
+| 3 | `DrCIF` | General TSML | 52/54 | 16.98 | 56.35% | 54.57% | 1 | 6 |
+| 4 | `STC` | General TSML | 51/54 | 19.58 | 56.14% | 54.61% | 0 | 4 |
 | 5 | `QUANT` | General TSML | 53/54 | 21.60 | 55.25% | 53.56% | 0 | 4 |
 | 6 | `RotationForest` | Tabular | 45/54 | 22.07 | 55.90% | 54.25% | 2 | 4 |
 | 7 | `RDST` | General TSML | 52/54 | 22.85 | 54.38% | 53.00% | 2 | 5 |

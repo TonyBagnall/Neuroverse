@@ -4,6 +4,7 @@ ATCNet-NB,DeepLearning,ATCNet-NB
 AttentionBaseNet-NB,DeepLearning,AttentionBaseNet-NB
 AUG-TANG-SVM-MOABB,FeatureBased,AUG-TANG-SVM-MOABB
 BDTCN-NB,DeepLearning,BDTCN-NB
+BIOT-FT,DeepLearning,BIOT-FT
 BrainModule-NB,DeepLearning,BrainModule-NB
 Catch22,FeatureBased,Catch22
 CBraMod,DeepLearning,CBraMod
@@ -35,6 +36,7 @@ EEGITNet-NB,DeepLearning,EEGITNet-NB
 EEGMiner-NB,DeepLearning,EEGMiner-NB
 EEGNet-NB,DeepLearning,EEGNet-NB
 EEGNeX-NB,DeepLearning,EEGNeX-NB
+EEGPT-FT,DeepLearning,EEGPT-FT
 EEGSimpleConv-NB,DeepLearning,EEGSimpleConv-NB
 EEGTCNet-NB,DeepLearning,EEGTCNet-NB
 ERPCov-MDM-MOABB,DistanceBased,ERPCov-MDM-MOABB
@@ -58,6 +60,7 @@ LogisticRegression,Tabular,LogisticRegression
 LogVar-LDA-MOABB,FeatureBased,LogVar-LDA-MOABB
 LogVar-SVM-MOABB,FeatureBased,LogVar-SVM-MOABB
 LUNA-FT,DeepLearning,LUNA-FT
+LUNA-FT-random,DeepLearning,LUNA-FT-random
 MDM-MOABB,DistanceBased,MDM-MOABB
 MiniROCKET,ConvolutionBased,MiniROCKET
 MRHydra,ConvolutionBased,MRHydra
@@ -67,6 +70,7 @@ QUANT,IntervalBased,QUANT
 RandomForest,Tabular,RandomForest
 RDST,ShapeletBased,RDST
 REVE-FT,DeepLearning,REVE-FT
+REVE-FT-random,DeepLearning,REVE-FT-random
 RiemannianKNN,DistanceBased,RiemannianKNN
 RiemannianKNN-LWF,DistanceBased,RiemannianKNN-LWF
 RiemannianKNN-LWF-BP140,DistanceBased,RiemannianKNN-LWF-BP140

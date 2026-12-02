@@ -10,7 +10,7 @@ organise the active benchmark classifiers:
 
 1. :data:`HEADLINE_ESTIMATORS` (16 classifiers): primary study selection
    grouped evenly across four paradigms (4 General TSML: ``HC2``, ``Arsenal``,
-   ``STC``, ``DrCIF``; 4 EEG Classical: ``CoSpectraLR-NB``, ``XdawnTSLR-NB``,
+   ``STC``, ``MRHydra``; 4 EEG Classical: ``CoSpectraLR-NB``, ``XdawnTSLR-NB``,
    ``TSLR-NB``, ``DE-LR``; 4 EEG Supervised DL: ``EEGNeX-NB``, ``TMSANet-NB``,
    ``TCFormer-NB``, ``GCNsNet-NB``; 4 EEG Foundation: ``LaBraM-FT``,
    ``CBraMod-FT``, ``REVE-FT``, ``LUNA-FT``).
@@ -84,7 +84,7 @@ HEADLINE_ESTIMATORS: list[str] = [
     "HC2",
     "Arsenal",
     "STC",
-    "DrCIF",
+    "MRHydra",
     "CoSpectraLR-NB",
     "XdawnTSLR-NB",
     "TSLR-NB",
