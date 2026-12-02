@@ -8,9 +8,69 @@ import numpy as np
 import pytest
 from aeon.datasets import load_from_ts_file
 
+from neuroverse import load_eeg_classification, loading
 from neuroverse.classification import eeg_info, get_classifier
-from neuroverse.loading import available_problems, load_problem, verify_archive
-from neuroverse.loading import _openneuro, _source
+from neuroverse.loading import (
+    ProblemSplit,
+    SourceProblem,
+    _openneuro,
+    _source,
+    available_problems,
+    load_problem,
+    verify_archive,
+)
+
+
+@pytest.mark.parametrize("keep_train", [False, True])
+def test_load_eeg_classification_caches_missing_splits(tmp_path, monkeypatch, keep_train):
+    name = "ArithmeticDifficulty"
+    root = tmp_path / "archive"
+    train = ProblemSplit(np.array([[[1.0, 2.0]]]), np.array(["1"]), ("001",))
+    test = ProblemSplit(np.array([[[3.0, 4.0]]]), np.array(["2"]), ("002",))
+    problem = SourceProblem(
+        name, train, test, 250, "uV", ("Cz",), 2, None, "", ("1", "2"), "test"
+    )
+    source = problem.save(tmp_path / "fixture")
+    location = root
+    if keep_train:
+        root.mkdir()
+        local_train = root / f"{name}_TRAIN.ts"
+        local_train.write_bytes((source / local_train.name).read_bytes().replace(b"1.0,2.0", b"5.0,6.0"))
+    calls = []
+
+    def rebuild(requested, *, cache_dir):
+        calls.append((requested, cache_dir))
+        return problem
+
+    monkeypatch.setattr(loading, "load_problem", rebuild)
+    for _ in range(2):
+        trainx, trainy, testx, testy = load_eeg_classification(name, location)
+        np.testing.assert_array_equal(trainx, [[[5.0, 6.0]]] if keep_train else train.X)
+        np.testing.assert_array_equal(trainy, train.y)
+        np.testing.assert_array_equal(testx, test.X)
+        np.testing.assert_array_equal(testy, test.y)
+    assert calls == [(name, root / ".sources")]
+    folder = root if keep_train else root / name
+    assert (folder / f"{name}_id_TEST.txt").read_text().splitlines() == ["002"]
+
+
+def test_load_eeg_classification_checks_local_files_before_source_registry(tmp_path, monkeypatch):
+    name = "LocalOnly"
+    folder = tmp_path / name
+    folder.mkdir()
+    contents = (
+        f"@problemName {name}\n@timestamps false\n@univariate true\n"
+        "@equalLength true\n@classLabel true 1\n@data\n1,2:1\n"
+    )
+    train = folder / f"{name}_TRAIN.ts"
+    train.write_text(contents)
+    with pytest.raises(FileNotFoundError, match="no source converter"):
+        load_eeg_classification(name, tmp_path)
+    (folder / f"{name}_TEST.ts").write_text(contents)
+    monkeypatch.setenv("NEUROVERSE_DATA_PATH", str(tmp_path))
+    trainx, _, testx, _ = load_eeg_classification(name, location="")
+    np.testing.assert_array_equal(trainx, testx)
+    assert not (tmp_path / ".sources").exists()
 
 
 def test_source_download_checks_cached_and_new_bytes(tmp_path, monkeypatch):

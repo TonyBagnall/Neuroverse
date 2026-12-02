@@ -3,7 +3,7 @@
 from functools import partial
 from pathlib import Path
 
-from neuroverse.datasets import LEGACY_DATASET_NAMES
+from neuroverse.datasets import LEGACY_DATASET_NAMES, load_eeg_classification
 from neuroverse.loading._openneuro import hull_lock, load_hull_problem
 from neuroverse.loading._problem import ProblemSplit, SourceProblem, _sha256
 from neuroverse.loading._zenodo import load_resting_eye_state, resting_eye_state_lock
@@ -16,6 +16,7 @@ __all__ = [
     "ProblemSplit",
     "SourceProblem",
     "available_problems",
+    "load_eeg_classification",
     "load_problem",
     "verify_archive",
 ]

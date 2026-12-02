@@ -49,6 +49,7 @@ __all__ = [
     "DATASET_SOURCES",
     "DATASET_RECORDING_METADATA",
     "LEGACY_DATASET_NAMES",
+    "load_eeg_classification",
     "metadata",
     "by_domain",
     "by_type",
@@ -56,6 +57,10 @@ __all__ = [
     "core_90_markdown",
     "core_90_latex",
 ]
+
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 
@@ -880,6 +885,86 @@ SHARED_COHORT_DESCRIPTIONS: dict[str, str] = {
         "inner-speech, overt-speech, and visual-imagery experimental conditions."
     ),
 }
+
+
+def load_eeg_classification(name: str, location: str | Path = ""):
+    """Load the fixed EEG classification splits, rebuilding missing files when possible.
+
+    Parameters
+    ----------
+    name : str
+        Problem name, e.g. "ArithmeticDifficulty".
+    location : str or Path, default=""
+        Archive root containing a subdirectory per problem, or a directory holding
+        the .ts files directly. An empty location uses NEUROVERSE_DATA_PATH, or
+        D:/Data/EEG on Windows when present, or ~/.cache/neuroverse.
+
+    Returns
+    -------
+    trainx, trainy, testx, testy
+        The two fixed partitions, in aeon's .ts representation. Equal-length
+        signals have shape (cases, channels, time points).
+
+    Raises
+    ------
+    FileNotFoundError
+        A split is missing and the problem has no source converter.
+    """
+    from aeon.datasets import load_from_ts_file
+
+    from neuroverse.loading import available_problems, load_problem
+
+    if not name or name in {".", ".."} or any(char in name for char in "/\\:"):
+        raise ValueError(f"Invalid problem name: {name!r}")
+    default_archive = Path("D:/Data/EEG")
+    if not (os.name == "nt" and default_archive.is_dir()):
+        default_archive = Path.home() / ".cache" / "neuroverse"
+    root = Path(location or os.environ.get("NEUROVERSE_DATA_PATH") or default_archive).expanduser()
+    canonical = LEGACY_DATASET_NAMES.get(name, name)
+
+    # Accept the aeon archive layout and a directory already holding the splits.
+    candidates = [
+        (folder, stem)
+        for stem in dict.fromkeys((canonical, name))
+        for folder in (root / stem, root)
+    ]
+    target = None
+    for folder, stem in candidates:
+        train = folder / f"{stem}_TRAIN.ts"
+        test = folder / f"{stem}_TEST.ts"
+        if train.is_file() and test.is_file():
+            break
+        if target is None and (train.is_file() or test.is_file()):
+            target = (folder, stem)
+    else:
+        folder, stem = target or (root if root.name == canonical else root / canonical, canonical)
+        train = folder / f"{stem}_TRAIN.ts"
+        test = folder / f"{stem}_TEST.ts"
+        if canonical not in available_problems():
+            missing = ", ".join(str(path) for path in (train, test) if not path.is_file())
+            raise FileNotFoundError(f"Missing {missing}. There is no source converter for {canonical!r}.")
+
+        problem = load_problem(canonical, cache_dir=root / ".sources")
+        root.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=root) as staging:
+            rebuilt = problem.save(staging)
+            folder.mkdir(parents=True, exist_ok=True)
+            for path in rebuilt.iterdir():
+                destination = folder / (stem + path.name[len(canonical) :])
+                if not destination.exists():
+                    try:
+                        path.rename(destination)
+                    except FileExistsError:
+                        if not destination.is_file():
+                            raise
+
+    splits = []
+    for path in (train, test):
+        X, y, meta = load_from_ts_file(path, return_meta_data=True)
+        if not meta["classlabel"]:
+            raise ValueError(f"Expected a classification .ts file: {path}")
+        splits.extend((X, y))
+    return tuple(splits)
 
 
 def metadata() -> pd.DataFrame:

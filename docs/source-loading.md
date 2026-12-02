@@ -34,6 +34,23 @@ any mismatch. To check an existing export, run
 For the desktop reference, use `D:/Data/EEG/<problem>` as the verification
 directory. Building from source uses only the pinned source cache.
 
+Use the aeon-style wrapper when you only need the train/test arrays and labels.
+
+```python
+from neuroverse.datasets import load_eeg_classification
+
+trainx, trainy, testx, testy = load_eeg_classification(
+    name="ArithmeticDifficulty", location="D:/Data/EEG"
+)
+```
+
+The wrapper checks for both .ts files in the specified directory and in its
+problem subdirectory. It uses aeon to read local files. If a split is missing
+and a source converter is available, it stages the verified source files
+under `location/.sources` and saves the missing outputs. An empty location uses
+`NEUROVERSE_DATA_PATH`, then `D:/Data/EEG` on Windows if present, and otherwise
+`~/.cache/neuroverse`.
+
 For an in-memory classification run, install the classifier dependencies with
 `pip install ".[data-import,classification]"` and pass the loaded problem to the
 factory.
