@@ -227,8 +227,9 @@ For local preparations (across `D:/Data/EEG/` and overflow storage `C:/Data/EEG/
 
 ### Rebuild a problem from public source
 
-RestingEyeState can be rebuilt from its pinned Zenodo release, saved in the
-Neuroverse archive format, or passed directly to a classifier in memory.
+RestingEyeState, ArithmeticDifficulty and NBackDifficulty can be rebuilt from
+pinned public releases, saved in the Neuroverse archive format, or passed
+directly to a classifier in memory.
 See [source loading](docs/source-loading.md) for the commands and hash checks.
 
 ### Train and test a classifier

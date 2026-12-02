@@ -1,12 +1,16 @@
 """Build Neuroverse problems from pinned public sources."""
 
+from functools import partial
 from pathlib import Path
 
 from neuroverse.datasets import LEGACY_DATASET_NAMES
+from neuroverse.loading._openneuro import hull_lock, load_hull_problem
 from neuroverse.loading._problem import ProblemSplit, SourceProblem, _sha256
 from neuroverse.loading._zenodo import load_resting_eye_state, resting_eye_state_lock
 
 _LOADERS = {"RestingEyeState": (load_resting_eye_state, resting_eye_state_lock)}
+for _name in ("ArithmeticDifficulty", "NBackDifficulty"):
+    _LOADERS[_name] = (partial(load_hull_problem, _name), partial(hull_lock, _name))
 
 __all__ = [
     "ProblemSplit",

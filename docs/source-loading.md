@@ -1,14 +1,21 @@
 # Rebuild a Neuroverse problem from source
 
-The first supported problem is **RestingEyeState**, from the Alpha Waves dataset
-by Cattan, Rodrigues and Congedo, released under CC BY 4.0. Its [Zenodo record],
-[conversion recipe] and [original download receipt] identify the inputs.
-The loader needs only the pinned `header.mat` and 19 participant recordings.
-It verifies the size and SHA-256 of each file on download and on cache reuse.
+Three Core90 problems can be built from source.
+
+| Problems | Source and conversion |
+| --- | --- |
+| RestingEyeState | [Alpha Waves on Zenodo][Zenodo record] (CC BY 4.0), using the pinned MAT header and 19 participant recordings. [Conversion recipe] and [original download receipt]. |
+| ArithmeticDifficulty, NBackDifficulty | OpenNeuro [ds007262 v1.1.0] and [ds007169 v1.0.5] (CC0). One BrainVision/BIDS loader handles both tasks. The event selection, epoch length and amplitude correction follow each problem's archived recipe. |
+
+The same download and cache code checks the size and SHA-256 of every required
+source file. For OpenNeuro, the hashes bind the downloaded files to the locked
+release, including signal files served outside Git.
 
 [Zenodo record]: https://doi.org/10.5281/zenodo.2605110
 [conversion recipe]: ../tools/prepare_open_moabb.py
 [original download receipt]: open-moabb-download-results.json
+[ds007262 v1.1.0]: ds007262-cognitive-source-lock.json
+[ds007169 v1.0.5]: ds007169-cognitive-source-lock.json
 
 Run downloads on the desktop. Use a verified source cache with `--offline`
 where network access is unavailable.
@@ -24,6 +31,8 @@ python -m neuroverse.loading build RestingEyeState --cache-dir ./sources --outpu
 files against the archive hashes and reports the filename and actual hash for
 any mismatch. To check an existing export, run
 `python -m neuroverse.loading verify RestingEyeState ./problems/RestingEyeState`.
+For the desktop reference, use `D:/Data/EEG/<problem>` as the verification
+directory. Building from source uses only the pinned source cache.
 
 For an in-memory classification run, install the classifier dependencies with
 `pip install ".[data-import,classification]"` and pass the loaded problem to the
@@ -52,6 +61,11 @@ source identifiers or an established crosswalk.
   uses ten event-ordered 5,120-point windows per participant at 512 Hz. It
   excludes participant 07 and uses the first 14 retained participants for
   training and the last five for testing.
+- The two Hull problems keep the 19 EEG channels in native order at 250 Hz and
+  split 18 QC-passed participants into 13 training and five test participants,
+  in sorted source-ID order. ArithmeticDifficulty uses 1,500-point epochs
+  at question onset. NBackDifficulty uses 375-point post-stimulus epochs and
+  applies the archived `1e-6` correction to decoded values.
 - The archive stores ten Core90 problems in volts. These are Alzheimers,
   DementiaPhotic, ImaginedFeetHands, ImaginedLeftRightHand, ImaginedOpenCloseFist,
   ImaginedRightHandFeet, ImaginedSitStand, ParkinsonsShortInterval, PostCovidRest
@@ -62,6 +76,7 @@ source identifiers or an established crosswalk.
   position-aware foundation-model runs used those aliases as positions.
   [Dataset provenance](dataset-provenance.md#childhoodseizures)
 
-To run the source rebuild test against a previously downloaded cache, set
-`NEUROVERSE_SOURCE_CACHE` to the parent of `Rodrigues2017/` and run
+To run the source rebuild tests against a previously downloaded cache, set
+`NEUROVERSE_SOURCE_CACHE` to the parent of `Rodrigues2017/`, `ds007262/`
+or `ds007169/`, and run
 `python -m pytest neuroverse/tests/test_loading.py`.

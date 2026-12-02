@@ -79,7 +79,7 @@ include = ["neuroverse*"]
 
 [tool.setuptools.package-data]
 "neuroverse.classification" = ["eeg_info.csv"]
-"neuroverse.loading" = ["resting-eye-state.json"]
+"neuroverse.loading" = ["*.json"]
 
 [project.urls]
 Homepage = "https://github.com/TonyBagnall/Neuroverse"

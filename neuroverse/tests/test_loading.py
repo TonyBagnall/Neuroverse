@@ -2,6 +2,7 @@
 
 import os
 from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -9,7 +10,7 @@ from aeon.datasets import load_from_ts_file
 
 from neuroverse.classification import eeg_info, get_classifier
 from neuroverse.loading import available_problems, load_problem, verify_archive
-from neuroverse.loading import _zenodo
+from neuroverse.loading import _openneuro, _source
 
 
 def test_source_download_checks_cached_and_new_bytes(tmp_path, monkeypatch):
@@ -17,21 +18,21 @@ def test_source_download_checks_cached_and_new_bytes(tmp_path, monkeypatch):
 
     contents = b"pinned recording"
     entry = {
-        "name": "source.mat",
+        "name": "subject/eeg/source.mat",
         "url": "https://example.test/source.mat",
         "bytes": len(contents),
         "sha256": sha256(contents).hexdigest(),
     }
-    monkeypatch.setattr(_zenodo, "urlopen", lambda *args, **kwargs: BytesIO(contents))
-    original = _zenodo._verified_file(tmp_path, entry, download=True)
-    assert _zenodo._verified_file(tmp_path, entry, download=False) == original
+    monkeypatch.setattr(_source, "urlopen", lambda *args, **kwargs: BytesIO(contents))
+    original = _source._verified_file(tmp_path, entry, download=True)
+    assert _source._verified_file(tmp_path, entry, download=False) == original
     original.write_bytes(b"x" * len(contents))
     with pytest.raises(ValueError, match="checksum"):
-        _zenodo._verified_file(tmp_path, entry, download=False)
-    monkeypatch.setattr(_zenodo, "urlopen", lambda *args, **kwargs: BytesIO(b"truncated"))
+        _source._verified_file(tmp_path, entry, download=False)
+    monkeypatch.setattr(_source, "urlopen", lambda *args, **kwargs: BytesIO(b"truncated"))
     with pytest.raises(ValueError, match="checksum"):
-        _zenodo._verified_file(tmp_path, entry, download=True)
-    assert list(tmp_path.iterdir()) == [original]
+        _source._verified_file(tmp_path, entry, download=True)
+    assert list(original.parent.iterdir()) == [original]
     assert original.read_bytes() == b"x" * len(contents)
 
 
@@ -55,7 +56,7 @@ def test_rodrigues_conversion_and_archive_write(tmp_path, monkeypatch):
 
     monkeypatch.setattr(io, "loadmat", fake_loadmat)
     requested = []
-    monkeypatch.setattr(_zenodo, "_verified_file", lambda cache, entry, **kw: requested.append(entry))
+    monkeypatch.setattr(_source, "_verified_file", lambda cache, entry, **kw: requested.append(entry))
     assert "RestingEyeState" in available_problems()
     problem = load_problem("RestingEyeState", cache_dir=tmp_path)
     assert len(requested) == 20
@@ -81,9 +82,69 @@ def test_rodrigues_conversion_and_archive_write(tmp_path, monkeypatch):
         problem.save(tmp_path)
 
 
-def test_rebuild_rodrigues_from_source(tmp_path):
+@pytest.mark.parametrize(
+    ("name", "dataset"),
+    [
+        ("RestingEyeState", "Rodrigues2017"),
+        ("ArithmeticDifficulty", "ds007262"),
+        ("NBackDifficulty", "ds007169"),
+    ],
+)
+def test_rebuild_from_source(name, dataset, tmp_path):
     cache = os.environ.get("NEUROVERSE_SOURCE_CACHE")
-    if cache is None:
-        pytest.skip("Set NEUROVERSE_SOURCE_CACHE to a verified Rodrigues2017 source cache")
-    problem = load_problem("RestingEyeState", cache_dir=cache, download=False)
+    if cache is None or not (Path(cache) / dataset).is_dir():
+        pytest.skip(f"Set NEUROVERSE_SOURCE_CACHE to the parent of a complete {dataset} cache")
+    problem = load_problem(name, cache_dir=cache, download=False)
     assert verify_archive(problem.name, problem.save(tmp_path)) == {}
+
+
+@pytest.mark.parametrize(
+    ("task", "recorded_scale", "event_rows", "expected_points"),
+    [
+        (
+            "arithmetic",
+            1.0,
+            "0.4\tarithmetic-Markers\t0.6-1.5\tn/a\tn/a\tn/a\n"
+            "1.4\tarithmetic-Markers\tn/a\t0.6-1.5\tfalse\tn/a\n",
+            1500,
+        ),
+        (
+            "nback",
+            1e6,
+            "0.4\tn-backMarkers\tn/a\tn/a\tfalse\t2-back\n",
+            375,
+        ),
+    ],
+)
+def test_hull_brainvision_recording(task, recorded_scale, event_rows, expected_points, tmp_path):
+    stem = tmp_path / f"sub-001_task-{task}"
+    names = [*(f"E{i}" for i in range(19)), "D1"]
+    signal = np.arange(1600, dtype=np.float64) % 4
+    recording = np.tile(signal[:, None] * recorded_scale, (1, 20)).astype("<f4")
+    recording.tofile(tmp_path / f"{stem.name}_eeg.eeg")
+    (tmp_path / f"{stem.name}_eeg.vhdr").write_text(
+        "Brain Vision Data Exchange Header File Version 1.0\n"
+        f"[Common Infos]\nDataFile={stem.name}_eeg.eeg\n"
+        "DataFormat=BINARY\nDataOrientation=MULTIPLEXED\n"
+        "NumberOfChannels=20\nSamplingInterval=4000\n"
+        "[Binary Infos]\nBinaryFormat=IEEE_FLOAT_32\n[Channel Infos]\n"
+        + "".join(f"Ch{i}={name},,1,uV\n" for i, name in enumerate(names, 1)),
+        encoding="utf-8",
+    )
+    (tmp_path / f"{stem.name}_channels.tsv").write_text(
+        "name\ttype\n" + "".join(f"{name}\tEEG\n" for name in names[:-1]) + "D1\tECG\n",
+        encoding="utf-8",
+    )
+    (tmp_path / f"{stem.name}_events.tsv").write_text(
+        "onset\tmarker_stream\tmarker\tdifficulty_range\tistutorial\ttrial_type\n" + event_rows,
+        encoding="utf-8",
+    )
+    (tmp_path / f"{stem.name}_eeg.json").write_text('{"SamplingFrequency": 250}', encoding="utf-8")
+
+    points, scale, trials, _ = _openneuro._TASKS[task]
+    values, labels, channels = _openneuro._hull_recording(stem, points, scale, trials)
+
+    assert values.shape == (1, 19, expected_points)
+    assert channels == tuple(names[:-1])
+    assert labels == (["1"] if task == "arithmetic" else ["2"])
+    np.testing.assert_array_equal(values[0, 0], signal[100 : 100 + expected_points])

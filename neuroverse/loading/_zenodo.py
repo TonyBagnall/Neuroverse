@@ -4,46 +4,12 @@ from collections import Counter
 from importlib.resources import files
 import json
 from pathlib import Path
-from shutil import copyfileobj
-from tempfile import NamedTemporaryFile
-from urllib.request import urlopen
 
 import numpy as np
 
 from neuroverse.datasets import SHARED_COHORTS
-from neuroverse.loading._problem import ProblemSplit, SourceProblem, _sha256
-
-
-def _matches(path: Path, entry: dict) -> bool:
-    return (
-        path.is_file()
-        and path.stat().st_size == entry["bytes"]
-        and _sha256(path) == entry["sha256"]
-    )
-
-
-def _verified_file(cache: Path, entry: dict, *, download: bool) -> Path:
-    path = cache / entry["name"]
-    if _matches(path, entry):
-        return path
-    if not download:
-        if path.exists():
-            raise ValueError(f"Source checksum or size mismatch: {path}")
-        raise FileNotFoundError(path)
-    cache.mkdir(parents=True, exist_ok=True)
-    pending = None
-    try:
-        with NamedTemporaryFile(dir=cache, suffix=".part", delete=False) as temp:
-            pending = Path(temp.name)
-            with urlopen(entry["url"], timeout=60) as response:
-                copyfileobj(response, temp, length=1024 * 1024)
-        if not _matches(pending, entry):
-            raise ValueError(f"Downloaded source checksum or size mismatch: {path.name}")
-        pending.replace(path)
-    finally:
-        if pending is not None:
-            pending.unlink(missing_ok=True)
-    return path
+from neuroverse.loading._problem import ProblemSplit, SourceProblem
+from neuroverse.loading._source import stage_source
 
 
 def _convert_rodrigues(cache: Path, source_doi: str) -> SourceProblem:
@@ -97,7 +63,5 @@ def resting_eye_state_lock() -> dict:
 
 def load_resting_eye_state(cache: Path, *, download: bool) -> SourceProblem:
     lock = resting_eye_state_lock()
-    cache = cache / lock["dataset"]
-    for entry in lock["files"]:
-        _verified_file(cache, entry, download=download)
+    cache = stage_source(cache, lock, download=download)
     return _convert_rodrigues(cache, lock["source_doi"])
