@@ -225,6 +225,12 @@ X_test, y_test = load_classification("ImaginedFeetHands", split="test")
 
 For local preparations (across `D:/Data/EEG/` and overflow storage `C:/Data/EEG/`), load `.ts` files directly via `aeon.datasets.load_from_ts_file`, e.g. `load_from_ts_file("D:/Data/EEG/ImaginedLeftRightHand/ImaginedLeftRightHand_TRAIN.ts")`. Always use the supplied fixed train/test split (`resample 0`); see [`docs/datasets.md`](docs/datasets.md) and [`docs/dataset-provenance.md`](docs/dataset-provenance.md).
 
+### Rebuild a problem from public source
+
+RestingEyeState can be rebuilt from its pinned Zenodo release, saved in the
+Neuroverse archive format, or passed directly to a classifier in memory.
+See [source loading](docs/source-loading.md) for the commands and hash checks.
+
 ### Train and test a classifier
 
 ```python
