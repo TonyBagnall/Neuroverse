@@ -1,0 +1,173 @@
+{
+  "dataset": "ImaginedLimbActions",
+  "source_key": "ds004022_v1_0_0",
+  "path": "C:\\Data\\EEG\\ImaginedLimbActions",
+  "train_cases": 600,
+  "test_cases": 240,
+  "subjects": 7,
+  "channels": 18,
+  "timepoints": 2500,
+  "classes": 4,
+  "frequency": 500,
+  "size_GB": 0.644877825,
+  "licence": "CC0-1.0",
+  "validation": {
+    "partitions": {
+      "TRAIN": {
+        "cases": 600,
+        "shape": [
+          600,
+          18,
+          2500
+        ],
+        "class_counts": {
+          "1": 150,
+          "3": 150,
+          "4": 150,
+          "2": 150
+        },
+        "subjects": [
+          "sub-01",
+          "sub-02",
+          "sub-03",
+          "sub-04",
+          "sub-05"
+        ],
+        "exact_float64_roundtrip": true,
+        "metadata_rows_verified": true,
+        "finite": true,
+        "exact_constant_pairs": 0,
+        "aeon_tiny_nonconstant_pairs": 0,
+        "within_split_duplicate_cases": 0,
+        "median_channel_sd_uV": 17.004793021150437,
+        "p05_channel_sd_uV": 5.946202665129763,
+        "p95_channel_sd_uV": 81.1501086060659,
+        "max_abs_uV": 431940.25,
+        "cases_max_abs_gt_1000_uV": 600,
+        "fraction_cases_max_abs_gt_1000_uV": 1.0,
+        "amplitude_sd_bounds_uV": [
+          0.5,
+          500.0
+        ],
+        "amplitude_excursion_threshold_uV": 1000.0
+      },
+      "TEST": {
+        "cases": 240,
+        "shape": [
+          240,
+          18,
+          2500
+        ],
+        "class_counts": {
+          "1": 60,
+          "3": 60,
+          "4": 60,
+          "2": 60
+        },
+        "subjects": [
+          "sub-06",
+          "sub-07"
+        ],
+        "exact_float64_roundtrip": true,
+        "metadata_rows_verified": true,
+        "finite": true,
+        "exact_constant_pairs": 0,
+        "aeon_tiny_nonconstant_pairs": 0,
+        "within_split_duplicate_cases": 0,
+        "median_channel_sd_uV": 12.553522924327172,
+        "p05_channel_sd_uV": 5.06879367749408,
+        "p95_channel_sd_uV": 45.35753354938526,
+        "max_abs_uV": 20684.50390625,
+        "cases_max_abs_gt_1000_uV": 240,
+        "fraction_cases_max_abs_gt_1000_uV": 1.0,
+        "amplitude_sd_bounds_uV": [
+          0.5,
+          500.0
+        ],
+        "amplitude_excursion_threshold_uV": 1000.0
+      }
+    },
+    "shared_subjects": [],
+    "cross_split_duplicate_cases": 0,
+    "cross_split_overlapping_intervals": 0,
+    "aeon": {
+      "load_fit_predict": true,
+      "train_cases": 12,
+      "test_cases": 12
+    },
+    "aeon_scope": "All cases exact .ts readback; aeon load/variance/fit/predict on 3 cases per class per partition",
+    "channel_order_verified_all_recordings": true,
+    "source_sensor_identity": "Native MAT header, BIDS/EDF or SET/GDF labels; Castillos explicit named intersection"
+  },
+  "channel_quality": {
+    "threshold_std_uV": 1e-07,
+    "constant_case_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "effectively_flat_case_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_channel_names": [
+      "C3",
+      "C4",
+      "Cz",
+      "CP1",
+      "CP2",
+      "CP5",
+      "CP6",
+      "FC1",
+      "FC2",
+      "FC5",
+      "FC6",
+      "Fp2",
+      "O1",
+      "O2",
+      "Oz",
+      "P3",
+      "P4",
+      "Pz"
+    ],
+    "removed_indices": [],
+    "policy": "Remove sensor globally if any retained trial has std <= 1e-7 uV"
+  },
+  "cache_purged": true,
+  "storage": {
+    "physical_root": "C:\\Data\\EEG",
+    "free_gb_before": 113.953,
+    "free_gb_after": 113.717
+  }
+}

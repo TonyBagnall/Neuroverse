@@ -1,7 +1,7 @@
 {
-  "dataset": "StrokeMotorImagery",
+  "dataset": "StrokeHandCues",
   "source_key": "pardogarcia2026",
-  "path": "D:\\Data\\EEG\\StrokeMotorImagery",
+  "path": "D:\\Data\\EEG\\StrokeHandCues",
   "train_cases": 520,
   "test_cases": 200,
   "subjects": 18,

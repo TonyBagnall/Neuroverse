@@ -125,7 +125,7 @@ is for the broader option of standardising voltage-like EEG to a microvolt-sized
 numeric scale, not a claim that 21 additional datasets are defective.
 
 Four have explicit voltage declarations in the current preparation metadata:
-**CodedSymbols, CovidSurvivors, ImaginedLeftRightHand and ImaginedRightHandFeet**.
+**CodedSymbols, PostCovidRest, ImaginedLeftRightHand and ImaginedRightHandFeet**.
 For these, `×10^6` is the documented V-to-microvolt conversion. Seventeen others
 have similarly small EEG amplitudes but no verified unit/scaling manifest for
 the local export. Their voltage interpretation is **inferred**, not established
@@ -139,7 +139,7 @@ explicit numerical gain with unknown original physical units.
 | Alzheimers | ?10? | V-like; physical unit unverified |
 | ButtonPress | ?10? | V-like; physical unit unverified |
 | CodedSymbols | ?10? | Documented V |
-| CovidSurvivors | ?10? | Documented V |
+| PostCovidRest | ?10? | Documented V |
 | FeetHands | ?10? | V-like; physical unit unverified |
 | FibroLiverpool | ?10? | V-like; physical unit unverified |
 | FibroUEA | ?10? | V-like; physical unit unverified |
@@ -151,10 +151,10 @@ explicit numerical gain with unknown original physical units.
 | LongIntervalTask | ?10? | V-like; physical unit unverified |
 | MatchingPennies | ?10? | V-like; physical unit unverified |
 | OpenCloseFist | ?10? | V-like; physical unit unverified |
-| PhotoStimulation | ?10? | V-like; physical unit unverified |
+| DementiaPhotic | ?10? | V-like; physical unit unverified |
 | PronouncedSpeech | ?10? | V-like; physical unit unverified |
-| ShortIntervalTask | ?10? | V-like; physical unit unverified |
-| SitStand | ?10? | V-like; physical unit unverified |
+| ParkinsonsShortInterval | ?10? | V-like; physical unit unverified |
+| ImaginedSitStand | ?10? | V-like; physical unit unverified |
 | SongFamiliarity | ?10? | V-like; physical unit unverified |
 | VisualSpeech | ?10? | V-like; physical unit unverified |
 <!-- VOLTAGE-CANDIDATES:END -->
@@ -221,7 +221,7 @@ TRAIN+TEST pair counts. A small SD is not, by itself, a physical-unit declaratio
 | ChildhoodSeizures | 17 | 2000 | 35.2 | 31.8 | 0 | 0 | retain |
 | ClinicalSleepStages | 6 | 6000 | 14.8 | 13.4 | 0 | 0 | retain |
 | CodedSymbols | 8 | 16128 | 4.23e-05 | 3.35e-05 | 0 | 0 | retain |
-| CovidSurvivors | 19 | 400 | 6.64e-06 | 7e-06 | 0 | 0 | retain |
+| PostCovidRest | 19 | 400 | 6.64e-06 | 7e-06 | 0 | 0 | retain |
 | EpilepticSeizures | 1 | 178 | 0.0523 | 0.0471 | 0 | 0 | retire |
 | EyesOpenShut | 14 | 128 | 8.68 | 8.72 | 0 | 0 | retain |
 | FaceDetection | 144 | 62 | 0.867 | 0.871 | 0 | 0 | retain |
@@ -241,7 +241,7 @@ TRAIN+TEST pair counts. A small SD is not, by itself, a physical-unit declaratio
 | ImaginedRightHandFeet | 16 | 1536 | 6.29e-06 | 5.19e-06 | 0 | 0 | retain |
 | InnerSpeech | 128 | 3584 | 9.97e-06 | 1.22e-05 | 0 | 0 | retain |
 | LongIntervalTask | 63 | 4750 | 1.6e-05 | 1.43e-05 | 0 | 0 | retain |
-| LowCost | 15 | 375 | 26.8 | 37 | 0 | 0 | retain |
+| ImaginedDominantHandRest | 15 | 375 | 26.8 | 37 | 0 | 0 | retain |
 | MatchWords | 157 | 1500 | 1.35e-13 | 1.32e-13 | 720 | 112320 | retain |
 | MatchingPennies | 10 | 10000 | 1e-05 | 1.06e-05 | 0 | 0 | retain |
 | MentalArithmetic | 19 | 1000 | 9.8 | 9.72 | 0 | 0 | retain |
@@ -249,12 +249,12 @@ TRAIN+TEST pair counts. A small SD is not, by itself, a physical-unit declaratio
 | MotorImagery | 64 | 3000 | 6.42 | 10.8 | 0 | 0 | retain |
 | NBackAudioCondition | 16 | 600 | 8.72 | 10.4 | 0 | 0 | retain |
 | OpenCloseFist | 64 | 640 | 4.4e-05 | 3.51e-05 | 0 | 0 | retain |
-| PhotoStimulation | 19 | 9000 | 6.47e-05 | 5.87e-05 | 0 | 0 | retain |
+| DementiaPhotic | 19 | 9000 | 6.47e-05 | 5.87e-05 | 0 | 0 | retain |
 | PronouncedSpeech | 128 | 3584 | 1.18e-05 | 1.46e-05 | 0 | 0 | retain |
 | SelfRegulationSCP1 | 6 | 896 | 9.75 | 9.71 | 0 | 0 | retain |
 | SelfRegulationSCP2 | 7 | 1152 | 7.9 | 7.53 | 0 | 0 | retain |
-| ShortIntervalTask | 63 | 2750 | 1.36e-05 | 1.39e-05 | 0 | 0 | retain |
-| SitStand | 17 | 1250 | 1.55e-05 | 1.52e-05 | 0 | 0 | retain |
+| ParkinsonsShortInterval | 63 | 2750 | 1.36e-05 | 1.39e-05 | 0 | 0 | retain |
+| ImaginedSitStand | 17 | 1250 | 1.55e-05 | 1.52e-05 | 0 | 0 | retain |
 | Sleep | 1 | 178 | 12.6 | 10.8 | 0 | 0 | retire |
 | SongFamiliarity | 32 | 3000 | 9.84e-06 | 9.94e-06 | 0 | 0 | retain |
 | VideoEmotions | 26 | 2000 | 12.4 | 11.4 | 0 | 156 | retain |

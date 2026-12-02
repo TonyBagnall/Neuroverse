@@ -3,9 +3,9 @@
   "registered": 123,
   "selected": 114,
   "completed_latest": [
-    "StrokeMotorImagery",
+    "StrokeHandCues",
     "AdultSeizures",
-    "AlcoholBandit",
+    "AlcoholUseBandit",
     "SchizophreniaConflict",
     "PostCovidVigilance",
     "SchizophreniaUltimatum",
@@ -60,9 +60,9 @@
   "next_candidate": null,
   "latest_batch": {
     "problems": [
-      "StrokeMotorImagery",
+      "StrokeHandCues",
       "AdultSeizures",
-      "AlcoholBandit",
+      "AlcoholUseBandit",
       "SchizophreniaConflict",
       "PostCovidVigilance",
       "SchizophreniaUltimatum",
@@ -72,9 +72,9 @@
       "AcuteTBIVisualMemory"
     ],
     "locations": {
-      "StrokeMotorImagery": "D:\\Data\\EEG\\StrokeMotorImagery",
+      "StrokeHandCues": "D:\\Data\\EEG\\StrokeHandCues",
       "AdultSeizures": "D:\\Data\\EEG\\AdultSeizures",
-      "AlcoholBandit": "D:\\Data\\EEG\\AlcoholBandit",
+      "AlcoholUseBandit": "D:\\Data\\EEG\\AlcoholUseBandit",
       "SchizophreniaConflict": "D:\\Data\\EEG\\SchizophreniaConflict",
       "PostCovidVigilance": "D:\\Data\\EEG\\PostCovidVigilance",
       "SchizophreniaUltimatum": "D:\\Data\\EEG\\SchizophreniaUltimatum",

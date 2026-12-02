@@ -16,7 +16,7 @@ Cross-benchmark source checks are now available for
 [AdaBrain-Bench](../AdaBrain-Bench.md) and
 [ETH-DISCO EEG-Bench](../EEG-Bench.md). In particular, the latter's Singh2021
 mirror shares 116 original recording IDs with OpenNeuro ds004579, the source of
-ShortIntervalTask/LongIntervalTask. This is strong evidence of shared cohort/task
+ParkinsonsShortInterval/LongIntervalTask. This is strong evidence of shared cohort/task
 origin; identical numerical recordings have not been established across its
 BrainVision and OpenNeuro EEGLAB representations. See the
 [ID audit and source revisions](singh2021-source-overlap.json).
@@ -117,21 +117,21 @@ fibromyalgia identifiers are labels for this page only, not public accessions.
 | [FibroUEA](#fibrouea) | Local label: UEA FMS/VR study | FMS/control; distinct Liverpool cohort | Institution only |
 | [FingerMovements](#fingermovements) | BCI Competition II `IV` (Berlin) | Upcoming left/right keypress | Identified; local 50-point, 100 Hz version verified |
 | [HandMovementDirection](#handmovementdirection) | BCI Competition IV `3`, subject 1 | Four wrist/joystick directions; MEG | Identified |
-| [ImaginedFeetHands](#imaginedfeethands) | PhysioNet `eegmmidb`; OpenNeuro `ds004362` | Imagined bilateral fists/feet | Identified; case count query |
+| [ImaginedFeetHands](#imaginedfeethands) | PhysioNet `eegmmidb`; OpenNeuro `ds004362` | Imagined bilateral fists/feet | Identified |
 | [ImaginedOpenCloseFist](#imaginedopenclosefist) | PhysioNet `eegmmidb`; OpenNeuro `ds004362` | Imagined left/right fist | Identified |
 | [InnerSpeech](#innerspeech) | OpenNeuro `ds003626` | Inner speech; four directions | Identified; selection unresolved |
 | [LongIntervalTask](#longintervaltask) | OpenNeuro `ds004579` | 7 s timing condition; PD/control | Identified |
-| [LowCost](#lowcost) | OpenNeuro `ds003810` | Dominant-hand imagery/rest | Identified |
+| [ImaginedDominantHandRest](#imagineddominanthandrest) | OpenNeuro `ds003810` | Dominant-hand imagery/rest (published in `eeg2026` as `LowCost`) | Identified |
 | [MatchingPennies](#matchingpennies) | GIN `sappelhoff/eeg_matchingpennies` | Left/right hand; opposite-hand imagery | Paper source link; endpoint unavailable |
 | [MindReading](#mindreading) | ICANN/PASCAL2 MEG Mind Reading 2011 | Five silent-video categories; one subject | Identified |
 | [MotorImagery](#motorimagery) | BCI Competition III `I` | Little-finger/tongue imagery; ECoG | Identified |
 | [OpenCloseFist](#openclosefist) | PhysioNet `eegmmidb`; OpenNeuro `ds004362` | Executed left/right fist | Identified |
-| [PhotoStimulation](#photostimulation) | OpenNeuro `ds006036` | 10 Hz photic stimulation; AD/FTD/control | Identified |
+| [DementiaPhotic](#dementiaphotic) | OpenNeuro `ds006036` | 10 Hz photic stimulation; AD/FTD/control (published in `eeg2026` as `PhotoStimulation`) | Identified |
 | [PronouncedSpeech](#pronouncedspeech) | OpenNeuro `ds003626` | Overt speech; four directions | Identified; selection unresolved |
 | [SelfRegulationSCP1](#selfregulationscp1) | BCI Competition II `Ia` | Healthy subject; cortical positivity/negativity | Identified |
 | [SelfRegulationSCP2](#selfregulationscp2) | BCI Competition II `Ib` | ALS patient; cortical positivity/negativity | Identified |
-| [ShortIntervalTask](#shortintervaltask) | OpenNeuro `ds004579` | 3 s timing condition; PD/control | Identified |
-| [SitStand](#sitstand) | OpenNeuro `ds005342` | Two postures x imagery/idle | Identified; phase selection unresolved |
+| [ParkinsonsShortInterval](#parkinsonsshortinterval) | OpenNeuro `ds004579` | 3 s timing condition; PD/control | Identified |
+| [ImaginedSitStand](#imaginedsitstand) | OpenNeuro `ds005342` | Two postures x imagery/idle (published in `eeg2026` as `SitStand`) | Identified; phase selection unresolved |
 | [Sleep](#sleep) | PhysioNet `sleep-edfx`; TF-C `SleepEEG` | Five sleep stages; benchmark subset | Identified; conversion unresolved |
 | [SongFamiliarity](#songfamiliarity) | OpenNeuro `ds005876` | Correct/incorrect song identification | Identified |
 | [VisualSpeech](#visualspeech) | OpenNeuro `ds003626` | Visual imagery; four directions | Identified; selection unresolved |
@@ -144,7 +144,7 @@ Use the following comparison procedure:
    or names alone do not establish different origins.
 2. Match participants, sessions/runs, conditions and acquisition details. A common
    collection means possible shared recordings; task-specific subsets may differ.
-   Alzheimers and PhotoStimulation have a shared cohort but separate recording
+   Alzheimers and DementiaPhotic have a shared cohort but separate recording
    accessions. MotorImagery and the four eegmmidb tasks are separate collections.
 3. Compare selection, channel list, epoch boundaries, filtering/resampling, labels
    and split indices. Different shapes do not rule out shared recordings; matching
@@ -171,6 +171,58 @@ A useful handoff request is:
 > unresolved version, selection and preprocessing differences. Do not infer exact
 > data identity from names, dimensions or a shared paper alone.
 
+## Known shared participant cohorts
+
+Several benchmark problems originate from shared or overlapping participant cohorts recorded in distinct experimental paradigms or physiological states. Each problem below has its own distinct EEG recordings (never duplicated waveforms), and cohort membership is exposed programmatically in `neuroverse.datasets.metadata()["shared_cohort"]` (`SHARED_COHORTS`):
+
+| Cohort (`shared_cohort`) | Neuroverse problems | Upstream accessions | Cohort & recording relationship |
+|---|---|---|---|
+| `iowa_parkinsons` | `ParkinsonsShortInterval`, `ParkinsonsRestIowa` *(plus archived `LongIntervalTask`)* | OpenNeuro `ds004579`, `ds004584` | Same underlying University of Iowa PD/control cohort (Singh et al. 2022, 2023); distinct `3 s` interval-timing task recordings (`ds004579`, `139` subjects; archived `LongIntervalTask` is the `7 s` condition of `ds004579`) and eyes-open resting-state recordings (`ds004584`, `149` subjects). |
+| `ahepa_dementia` | `Alzheimers`, `DementiaPhotic` *(published in `eeg2026` as `PhotoStimulation`)* | OpenNeuro `ds004504`, `ds006036` | Overlapping AHEPA University Hospital Thessaloniki AD/FTD/control dementia cohort (Miltiadous et al. 2023; Ntetska et al. 2025), with `73` of the `88` `ds004504` participants retained in `ds006036`; distinct eyes-closed resting-state (`ds004504`) and eyes-open `10 Hz` intermittent photic-stimulation (`ds006036`) recordings. Unrelated to Colombian kindred `FamilialAlzheimersRest` (`ds007427`) and Iranian 40 Hz `AlzheimersAuditory` (`ds005048`). |
+| `unm_tbi_cbrr` | `AcuteTBIVisualMemory`, `TBIAuditoryOddball` | OpenNeuro `ds003523`, `ds003522` | Overlapping UNM Center for Brain Recovery and Repair baseline `ses-01` participants (Cavanagh & Quinn), with `65` shared `URSI` / `Original_ID` participants across `AcuteTBIVisualMemory` (`ds003523`, `86` subjects: `54` sub-acute mTBI / `32` controls) and `TBIAuditoryOddball` (`ds003522`, `87` subjects: `40` sub-acute mTBI / `25` controls / `22` chronic TBI); distinct change-detection visual working-memory and 3-stimulus auditory-oddball tasks. |
+| `unm_parkinsons` | `ParkinsonsRest`, `ParkinsonsReinforcement` | PRED+CT `d002` (`ds003490`), OpenNeuro `ds003506` | Overlapping UNM PD/control cohort (`55` shared `Original_ID`s `801..914, 8010..8070`); distinct mixed eyes-closed/open resting recordings (`ParkinsonsRest`) and probabilistic reinforcement-learning task recordings (`ParkinsonsReinforcement`). |
+| `hull_cognitive_workload` | `ArithmeticDifficulty`, `NBackDifficulty` | OpenNeuro `ds007262`, `ds007169` | Same University of Hull 20-participant mobile EEG+pupil cohort (Barras & Booth; `17` shared QC-passed participants out of `18` per dataset); distinct mental-arithmetic Q-value workload and visual n-back working-memory task recordings. |
+| `erp_core` | `WordRelatedness`, `FaceStimuli`, `AuditoryDeviance`, `SpatialAttention` | OpenNeuro `ds003068`, `ds003061`, `ds003064`, `ds003065` | Same `40` `ERP CORE` participants (Kappenman et al. 2021, identical `001..030` TRAIN / `031..040` TEST split) recorded in four distinct experimental paradigms (`N400`, `N170`, `MMN`, `N2pc`). |
+| `eegmmidb` | `ImaginedFeetHands`, `ImaginedOpenCloseFist` *(Core MI)*; `FeetHands`, `OpenCloseFist` *(Extended ME)* | PhysioNet `eegmmidb` / `ds004362` | Same PhysioNet collection (`106` participants in `ImaginedFeetHands`; `105` in `ImaginedOpenCloseFist`, `FeetHands`, and `OpenCloseFist`) across distinct motor-imagery and motor-execution experimental runs. |
+| `ofner2017_upper_limb` | `ImaginedArmMovements` *(Core MI)*; `ArmMovements` *(Extended ME)* | Zenodo `834976` / BNCI `001-2017` | Same `15`-participant upper-limb cohort (`01..11` TRAIN / `12..15` TEST) across distinct motor-imagery and motor-execution sessions. |
+| `nieto2022_inner_speech` | `InnerSpeech`, `PronouncedSpeech`, `VisualSpeech` *(Extended Speech)* | OpenNeuro `ds003626` | Same `9`-participant study across distinct inner-speech, overt-speech, and visual-imagery experimental conditions. |
+
+## Clinical segmentation audit (fixed 4.0 s continuous-window preparations)
+
+Of the `30` registered Core `Clinical` datasets, `17` originate from continuous recordings where our deterministic conversion scripts applied a `4.0 s` non-overlapping segmentation grid (the remaining `13` comprise `3` cue-locked `4.0 s` trial crops: `AcuteTBIVisualMemory`, `ParkinsonsReinforcement`, `StrokeHandCues` *(published locally earlier as `StrokeMotorImagery`)*; `5` shorter cue/hardware-trigger-locked preparations: `TBIAuditoryOddball` `1.0 s`, `AdultADHDAttention` `1.5 s` `stimulus_no_go` targets, `SchizophreniaUltimatum` `1.5 s`, `DepressionRest` `2.0 s` native DMDX `2,000 ms` triggers, `SchizophreniaMotion` `3.0 s`; and `5` inherited releases not segmented by our scripts: `Alzheimers` `30.0 s`, `DementiaPhotic` `18.0 s`, `ParkinsonsShortInterval` `5.5 s`, `ChildhoodSeizures` `10.0 s`, `PostCovidRest` `2.0 s`):
+
+| # | Dataset | `Samples @ Hz` | Recording | Deterministic `4.0 s` Segmentation Rule |
+|---:|---|---|---|---|
+| 1 | `AdultSeizures` | `2,048 @ 512 Hz` | `other` | Non-overlapping `4.0 s` ictal windows (`>= 2.0 s` overlap with clinician seizure interval) vs `<= 35` evenly spaced `4.0 s` interictal windows (`>= 60 s` guard band) per EDF |
+| 2 | `AlcoholUseBandit` | `2,000 @ 500 Hz` | `task` | Up to `30` consecutive non-overlapping `4.0 s` windows across the 3-armed bandit recording |
+| 3 | `AlzheimersAuditory` | `1,000 @ 250 Hz` | `task` | All complete non-overlapping `4.0 s` windows inside each `40 s` `40 Hz` auditory stimulation block (`10` windows/block) |
+| 4 | `FamilialAlzheimersRest` | `4,000 @ 1,000 Hz` | `resting (closed)` | Up to `30` consecutive non-overlapping `4.0 s` windows of eyes-closed resting EEG |
+| 5 | `LearningDifficulties` | `1,024 @ 256 Hz` | `resting (open)` | Up to `30` consecutive non-overlapping `4.0 s` windows of baseline eyes-open resting EEG |
+| 6 | `MigraineRest` | `2,048 @ 512 Hz` | `resting (open)` | Consecutive non-overlapping `4.0 s` windows inside the first three `120 s` central-cross fixation blocks (`<= 90` windows/person) |
+| 7 | `ObsessiveCompulsiveSymptoms` | `2,000 @ 500 Hz` | `task` | All complete consecutive non-overlapping `4.0 s` windows across the continuous flanker `.cnt` recording |
+| 8 | `ParkinsonsPedalling` | `2,000 @ 500 Hz` | `task` | All complete consecutive non-overlapping `4.0 s` windows across the continuous pedalling recording |
+| 9 | `ParkinsonsRest` | `2,000 @ 500 Hz` | `resting (mixed)` | Consecutive non-overlapping `4.0 s` windows inside the `60 s` eyes-closed and `60 s` eyes-open marker-bounded blocks |
+| 10 | `ParkinsonsRestIowa` | `2,000 @ 500 Hz` | `resting (open)` | All complete consecutive non-overlapping `4.0 s` windows across the eyes-open resting recording |
+| 11 | `ParkinsonsRestUCSD` | `2,048 @ 512 Hz` | `resting (open)` | All complete consecutive non-overlapping `4.0 s` windows across the OFF-medication / control resting recording |
+| 12 | `ParkinsonsWalking` | `1,000 @ 250 Hz` | `task` | Consecutive non-overlapping `4.0 s` windows inside continuous treadmill-walking (`task-walk`) segments |
+| 13 | `PostCovidVigilance` | `4,000 @ 1,000 Hz` | `task` | First `25` consecutive non-overlapping `4.0 s` windows (`100 s`) from PVT `Experiment start` |
+| 14 | `PsychosisRestCohort1` | `4,000 @ 1,000 Hz` | `resting (open)` | All complete consecutive non-overlapping `4.0 s` windows across the eyes-open resting recording |
+| 15 | `PsychosisRestCohort2` | `4,000 @ 1,000 Hz` | `resting (open)` | All complete consecutive non-overlapping `4.0 s` windows across the eyes-open resting recording |
+| 16 | `SchizophreniaConflict` | `4,000 @ 1,000 Hz` | `task` | Up to `30` consecutive non-overlapping `4.0 s` windows starting at the first Simon-conflict stimulus trigger |
+| 17 | `ZosterNeuralgiaSleep` | `1,024 @ 256 Hz` | `sleep` | First `30` consecutive non-overlapping `4.0 s` windows (`120 s`) after the initial `300 s` PSG settling period |
+
+## Foundation-model Option-1 EGI and equidistant channel projections
+
+Native dataset sidecars (`channels.tsv` and `channels.txt`) always preserve exact source sensor labels (`E1..E32` for 32-channel EGI `GSN-HydroCel-32` nets in `InternalAttention` and `ImaginedArmGraspElbow`; `E1..E128` for 128-channel EGI `GSN-HydroCel-128` in `NaturalisticEmotion`; `BrainVision RDA_1..19, BrainVision RDA_21..128` for the 128-channel EasyCap equidistant `BC-128-pass` BrainCap in `PostCovidVigilance`). For foundation models requiring `10-20` labels (`eeg_fm_info.csv` in `tsml-eval`):
+
+- **`ImaginedArmGraspElbow`** (`Tavakolan2017`, `32` ch @ `1,000 Hz`, `GSN-HydroCel-32` `E1..E32`) uses the identical 3D MNE `GSN-HydroCel-32` -> trained `LaBraM` `10-20` Option-1 projection already established for `InternalAttention` (`mean = 7.9 deg` / `14.6 mm`; note raw `E1..E32` must not be passed directly to `REVE` because `reve_positions.json` defines `E1..E128` for a 128-channel net where `E1 = AF8` rather than 32-channel `E1 = AF3`):
+
+  `AF3,AF4,F3,F4,CFC3,CFC4,CP3,CP4,O1,O2,F7,F8,T7,T8,P7,P8,AFZ,FPZ,PZ,OZ,F9,F10,T9,T10,PO9,PO10,FPZ,FCZ,F9,F10,F9,F10`
+
+- **`PostCovidVigilance`** (`OpenNeuro ds007605` v1.0.0, `127` ch @ `1,000 Hz`, EasyCap `128Ch Standard BrainCap` passive equidistant `BC-128-pass` layout with nose reference; channel `20` is `Gnd` at anterior midline and excluded as `BrainVision RDA_Gnd`, while channels `31` and `32` are diagonal sub-ocular EOG leads per `s08_topoplots_beforeafter_groups.m` in [`christianneumannCAU/EPOC-Kiel`](https://github.com/christianneumannCAU/EPOC-Kiel) commit `5190e4af438a5f0c0ee40e365654f2af5a9d2ca6`) uses the exact Option-1 3D unit-sphere projection from the authors' FieldTrip sensor file `BC-128-pass-lay.mat` (SHA-256 `d1d497eae827bcab35ed064c59767f48dfab5e0019c40c4ef32d743e86238f19`, `coordsys='ctf'` ALS rotated to MNE RAS `(-y, x, z)` onto the 96 trained monopolar `LaBraM` `standard_1005` electrodes; `82` unique labels, `mean = 9.32 deg`, `median = 7.86 deg`):
+
+  `FCZ,C1,C2,FC3,CP3,P1,P2,CP4,FC4,AFZ,F5,CFC7,TP7,PO7,OZ,PO8,TP8,CFC8,F6,FP1,F9,TP9,TP10,F10,FP2,T1,P9,P10,T2,F9,F10,F1,CFC3,CP1,CP2,CFC4,FC2,F1,F3,FC5,CCP5,P5,POZ,P4,CCP6,FC6,F4,F2,FPZ,F7,T7,P9,IZ,IZ,P10,T8,F8,FPZ,T9,PO9,IZ,PO10,T10,CZ,CFC1,CPZ,CFC2,FZ,FC1,CCP1,CPZ,CCP2,FC2,F1,FC3,C3,P3,P4,C4,FC4,F2,AF3,F5,C5,CP5,PO3,PO4,CP6,C6,F6,AF4,AF3,AF7,AF4,AF8,F5,CFC7,CCP7,O1,O2,CCP8,CFC8,F6,F7,FT7,TP7,PO9,PO10,TP8,FT8,F8,F9,T1,T9,P9,IZ,IZ,P10,T10,T2,F10,F9,TP9,PO9,PO10,TP10,F10`
+
 ## Alzheimers
 
 - **Original source / other names:** Miltiadous et al., AHEPA University Hospital;
@@ -180,8 +232,11 @@ A useful handoff request is:
   3 classes, 88 subjects, 500 Hz.
 - **Current local files:** train `(45, 19, 15000)`, test `(43, 19, 15000)`, verified from both headers and every case. These are the local `Alzheimers_short` variant. The reported 500 Hz is retained but cannot be verified from the local files; cropping versus resampling is unresolved. No signal data were changed by this metadata correction. See [local corrections](local-data-corrections.md).
 - **Derivation:** one 60 s eyes-closed resting window per subject; Alzheimer's,
-  frontotemporal dementia or healthy control (36/23/29 subjects). PhotoStimulation
-  uses a related recording collection from the same cohort.
+  frontotemporal dementia or healthy control (36/23/29 subjects). Shares an
+  overlapping dementia cohort (`shared_cohort="ahepa_dementia"`) with
+  [DementiaPhotic](#dementiaphotic) (`OpenNeuro ds006036`, published in `eeg2026`
+  as `PhotoStimulation`), which records 73 of these 88 participants during
+  distinct eyes-open 10 Hz photic-stimulation segments.
 - **Paper:** Miltiadous et al. (2023), *A Dataset of Scalp EEG Recordings of
   Alzheimer's Disease, Frontotemporal Dementia and Healthy Subjects from Routine
   EEG*, Data 8(6), 95. [DOI](https://doi.org/10.3390/data8060095).
@@ -372,10 +427,13 @@ A useful handoff request is:
   [OpenNeuro ds004362](https://openneuro.org/datasets/ds004362/versions/1.0.0),
   imagined bilateral fists versus feet task.
 - **Benchmark dimensions:** train `(2835, 64, 640)`, test `(1935, 64, 640)`;
-  2 classes, 105 subjects, 160 Hz.
-- **Derivation / caveat:** 4 s windows starting 1 s before onset, four source
-  participants removed, as for FeetHands. The 4,770 cases differ from the 4,725 in
-  each sibling task; the paper does not explain the extra 45 test cases.
+  2 classes, 106 subjects, 160 Hz.
+- **Derivation / caveat:** 4 s windows starting 1 s before onset. The ID files
+  contain 63 training subjects (`0..62`, `63 x 45 = 2,835` cases) and 43 test
+  subjects (`63..105`, `43 x 45 = 1,935` cases) with zero overlap (`106` subjects
+  total, retaining all `106` `160 Hz` participants after excluding the three
+  `128 Hz` recordings; Rushbrooke et al. 2026 Table 1 reported `105`, matching the
+  three sibling tasks where `42` test subjects remain).
 - **Paper:** Schalk et al. (2004), *BCI2000*, and Schalk et al. (2022) dataset
   release; see [FeetHands](#feethands) for citations.
 
@@ -410,6 +468,8 @@ A useful handoff request is:
 
 ## LongIntervalTask
 
+- **Benchmark status:** archived outside the main comparison; replacement pending.
+
 - **Original source / other names:** Singh et al.,
   [OpenNeuro ds004579](https://openneuro.org/datasets/ds004579), *Interval Timing Task*
   (accession confirmed by the [source metadata](https://raw.githubusercontent.com/OpenNeuroDatasets/ds004579/master/dataset_description.json)).
@@ -417,16 +477,16 @@ A useful handoff request is:
   2 classes, 139 subjects, 500 Hz (9.5 s per case).
 - **Derivation:** Parkinson's disease versus control, using the 7 s self-timed
   button-hold condition; 94 patients and 45 controls. Shares the source cohort
-  with ShortIntervalTask.
+  with ParkinsonsShortInterval.
 - **Paper:** Singh et al. (2023), [Evoked mid-frontal activity predicts cognitive
   dysfunction in Parkinson's disease](https://jnnp.bmj.com/content/94/11/945),
   Journal of Neurology, Neurosurgery & Psychiatry 94, 945-953.
 
-## LowCost
+## ImaginedDominantHandRest
 
 - **Original source / other names:** Peterson et al.,
   [OpenNeuro ds003810](https://openneuro.org/datasets/ds003810),
-  *Motor Imagery vs Rest - Low-Cost EEG System*.
+  *Motor Imagery vs Rest - Low-Cost EEG System* (published in DMLR 2026 / `eeg2026` as `LowCost`).
 - **Benchmark dimensions:** train `(600, 15, 375)`, test `(600, 15, 375)`;
   2 classes, 10 subjects, 125 Hz.
 - **Derivation:** imagined dominant-hand movement versus rest; four sessions per
@@ -487,17 +547,19 @@ A useful handoff request is:
 - **Paper:** Schalk et al. (2004), *BCI2000*, and Schalk et al. (2022) dataset
   release; see [FeetHands](#feethands) for citations.
 
-## PhotoStimulation
+## DementiaPhotic
 
-- **Original source / other names:** Ntetska et al.,
+- **Original source / other names:** Ntetska et al. (published in DMLR 2026 / `eeg2026` as `PhotoStimulation`),
   [OpenNeuro ds006036 v1.0.2](https://openneuro.org/datasets/ds006036/versions/1.0.2),
   *A complementary dataset of open-eyes EEG recordings in a photo-stimulation
   setting from: Alzheimer's disease, Frontotemporal dementia and Healthy subjects*.
 - **Benchmark dimensions:** train `(37, 19, 9000)`, test `(36, 19, 9000)`;
   3 classes, 73 subjects, 500 Hz.
-- **Derivation:** an 18 s window during 10 Hz stimulation; 15 participants excluded
-  from the related Alzheimer's cohort, leaving 31 Alzheimer's, 22 frontotemporal
-  dementia and 20 controls. Same cohort does not mean the recordings are identical.
+- **Derivation:** an 18 s window during eyes-open 10 Hz intermittent photic
+  stimulation; 15 participants excluded from the overlapping [Alzheimers](#alzheimers)
+  (`OpenNeuro ds004504`) cohort (`shared_cohort="ahepa_dementia"`), leaving 31
+  Alzheimer's, 22 frontotemporal dementia and 20 controls. Different recordings
+  from the resting-state `ds004504` release, on an overlapping dementia cohort.
 - **References:** Ntetska et al. (2025) dataset citation in the benchmark paper;
   the [source metadata](https://raw.githubusercontent.com/OpenNeuroDatasets/ds006036/master/dataset_description.json)
   additionally requests the complementary Data descriptor,
@@ -546,23 +608,27 @@ A useful handoff request is:
   Completely Paralyzed*, Nature 398, 297-298, cited by the competition source;
   also Ruiz et al. (2021).
 
-## ShortIntervalTask
+## ParkinsonsShortInterval
 
-- **Original source / other names:** Singh et al.,
+- **Original source / other names:** Singh et al. (published in DMLR 2026 / `eeg2026` as `ShortIntervalTask`),
   [OpenNeuro ds004579](https://openneuro.org/datasets/ds004579), *Interval Timing Task*.
 - **Benchmark dimensions:** train `(1660, 63, 2750)`, test `(1120, 63, 2750)`;
   2 classes, 139 subjects, 500 Hz (5.5 s per case).
 - **Derivation:** Parkinson's disease versus control using the 3 s self-timed
-  button-hold condition; same source cohort as LongIntervalTask.
+  button-hold condition (`shared_cohort="iowa_parkinsons"`). Shares the underlying
+  University of Iowa PD/control cohort with [ParkinsonsRestIowa](#parkinsonsrestiowa-eegdash-diagnostic-addition)
+  (`OpenNeuro ds004584`, distinct eyes-open resting-state recordings across 149
+  subjects) and archived [LongIntervalTask](#longintervaltask) (the 7 s condition
+  from the same `ds004579` release).
 - **Paper:** Singh et al. (2023), [Evoked mid-frontal activity predicts cognitive
   dysfunction in Parkinson's disease](https://jnnp.bmj.com/content/94/11/945),
   JNNP 94, 945-953. See [LongIntervalTask](#longintervaltask) for source metadata.
 
-## SitStand
+## ImaginedSitStand
 
 - **Original source / other names:** Triana-Guzman et al.,
   [OpenNeuro ds005342](https://openneuro.org/datasets/ds005342), *EEG data offline
-  and online during motor imagery for standing and sitting*.
+  and online during motor imagery for standing and sitting* (published in DMLR 2026 / `eeg2026` as `SitStand`).
 - **Benchmark dimensions:** train `(3200, 17, 1250)`, test `(3200, 17, 1250)`;
   4 classes, 32 subjects, 250 Hz.
 - **Derivation / caveat:** seated/standing idle states and imagined sit-to-stand /
@@ -858,6 +924,8 @@ unimplicated subset would require explicit scope selection. See the
 
 ## NeuroTUM: ImaginedRightHandFeetRest / ImaginedLeftRightHandRest
 
+**Benchmark status:** moved to `excluded_archive` as single-subject (`N = 1`) protocols and replaced in `by_type("MI")` by multi-subject `ImaginedLimbActions` (`ds004022`) and `ImaginedArmGraspElbow` (`Zenodo 18967205`).
+
 Original [Zenodo18087806 v1.0.0](https://doi.org/10.5281/zenodo.18087806), aliases
 NeuroTUMBCI2025/neuroTUM-BCI Cybathlon. Original CC BY4.0 verified; software/paper
 licences are separate. Reference Tscherniak et al.,
@@ -1097,13 +1165,13 @@ Original/source aliases: **Damm2026** / **OpenNeuro ds008446**. [10.18112/openne
 
 ## Clinical cohort expansion to 20 problems
 
-### PsychosisRestFirst (Phalen2020 / OpenNeuro ds003944)
+### PsychosisRestCohort1 (Phalen2020 / OpenNeuro ds003944)
 
 Original source: [10.18112/openneuro.ds003944.v1.0.1](https://openneuro.org/datasets/ds003944/versions/1.0.1); EEGDash `on003944`. Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Phalen, Salisbury et al. (2020), *First Episode Psychosis vs. Control Resting Task 1*. Source revision: OpenNeuro `ds003944` v1.0.1, Git commit `dcee4de6ada80b018ef8fe4f75463ee4b22cdcd4`. `82` participants (`32` healthy controls, `50` first-episode psychosis; IDs `1448`..`2223`), `61 x 4000` at `1000 Hz`, 2 classes (`control`, `first_episode_psychosis`), `4657 / 1601` TRAIN/TEST cases (stratified 75/25 whole-subject split: `61` TRAIN, `21` TEST). Native `1000 Hz` EEG channels are retained in native order without filtering or rereferencing (`EOG1`, `EOG2`, `ECG` excluded); recordings acquired at `3000.00030000003 Hz` are anti-alias resampled to `1000 Hz` in `float64` microvolts prior to 4-second windowing as authorised in [clinical plan](eegdash-diagnosis-plan.md). Unlabelled multi-sample all-channel zero amplifier dropout blocks present in three native `1000 Hz` files (`sub-2124`, `sub-2135`, `sub-2176A`) are split around cleanly so zero flat or partial-dropout windows enter the dataset; zero sensors were removed under the flat-sensor policy. See [source lock](ds003944-diagnosis-source-lock.json), [conversion result](ds003944-diagnosis-conversion-result.json) and [cross-cohort audit](psychosis-cross-cohort-identity-audit.json).
 
-### PsychosisRestSecond (Phalen2020 / OpenNeuro ds003947)
+### PsychosisRestCohort2 (Phalen2020 / OpenNeuro ds003947)
 
-Original source: [10.18112/openneuro.ds003947.v1.0.1](https://openneuro.org/datasets/ds003947/versions/1.0.1); EEGDash `on003947`. Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Phalen, Salisbury et al. (2020), *First Episode Psychosis vs. Control Resting Task 2*. Source revision: OpenNeuro `ds003947` v1.0.1, Git commit `8cbb08a80ccc1be499f2c435a8b04d43678dadc6`. `61` participants (`30` healthy controls, `31` first-episode psychosis; IDs `2235A`..`2581A`, completely disjoint from `PsychosisRestFirst` in both participant IDs and 64-cap montage), `61 x 4000` at `1000 Hz`, 2 classes (`control`, `first_episode_psychosis`), `3472 / 1239` TRAIN/TEST cases (stratified 75/25 whole-subject split: `45` TRAIN, `16` TEST). Same `1000 Hz` calibration and anti-alias harmonisation protocol as `PsychosisRestFirst`, with zero flat sensors removed and zero shared case hashes across all `6,258 + 4,711` cases. See [source lock](ds003947-diagnosis-source-lock.json), [conversion result](ds003947-diagnosis-conversion-result.json) and [cross-cohort audit](psychosis-cross-cohort-identity-audit.json).
+Original source: [10.18112/openneuro.ds003947.v1.0.1](https://openneuro.org/datasets/ds003947/versions/1.0.1); EEGDash `on003947`. Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Phalen, Salisbury et al. (2020), *First Episode Psychosis vs. Control Resting Task 2*. Source revision: OpenNeuro `ds003947` v1.0.1, Git commit `8cbb08a80ccc1be499f2c435a8b04d43678dadc6`. `61` participants (`30` healthy controls, `31` first-episode psychosis; IDs `2235A`..`2581A`, completely disjoint from `PsychosisRestCohort1` in both participant IDs and 64-cap montage), `61 x 4000` at `1000 Hz`, 2 classes (`control`, `first_episode_psychosis`), `3472 / 1239` TRAIN/TEST cases (stratified 75/25 whole-subject split: `45` TRAIN, `16` TEST). Same `1000 Hz` calibration and anti-alias harmonisation protocol as `PsychosisRestCohort1`, with zero flat sensors removed and zero shared case hashes across all `6,258 + 4,711` cases. See [source lock](ds003947-diagnosis-source-lock.json), [conversion result](ds003947-diagnosis-conversion-result.json) and [cross-cohort audit](psychosis-cross-cohort-identity-audit.json).
 
 ### ParkinsonsWalking (Katzir2025 / OpenNeuro ds007526)
 
@@ -1121,7 +1189,7 @@ Original source: [10.1184/R1/12636731](https://doi.org/10.1184/R1/12636731), Car
 
 ### ArithmeticDifficulty (Barras & Booth / OpenNeuro ds007262)
 
-Original source: [10.18112/openneuro.ds007262.v1.1.0](https://openneuro.org/datasets/ds007262/versions/1.1.0). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Barras and Booth, University of Hull, *EEG and ECG recordings during a mental arithmetic task with graded difficulty* (upstream acquisition/conversion code in `LMBooth/QT-arithmetic_study`). Source revision: OpenNeuro `ds007262` v1.1.0, Git commit `b156c6185ba1704107305eb5ab049d090053ddcf`. `18` QC-passed participants (`analysis_included == true`; `sub-002` and `sub-017` excluded per author `participants.tsv`), `19 x 1500` at native `250 Hz`, 7 classes (`0.6_to_1.5`..`6.0_to_6.9` Q-value difficulty bands), `819 / 315` TRAIN/TEST cases (75/25 whole-subject split: `13` TRAIN, `5` TEST). Audit of upstream `marker_extraction.py` established that `duration = 6.0` in `events.tsv` was written onto the post-answer outcome marker (`onset_resp`, followed by a 6.5 s blank inter-trial rest), whereas the mental arithmetic question appeared at the preceding stimulus marker (`onset_stim`, median RT scaling monotonically from `1.292 s` to `4.261 s` across difficulty bands, minimum stimulus-to-next-stimulus interval `6.785 s`). Each 6.0 s (`1500`-sample) epoch is therefore locked to `onset_stim` on non-tutorial trials (`istutorial == false`) with zero inter-trial overlap (`D1` ECG and `D2`..`D5` MISC excluded; `0` flat sensors removed). Recorded from the same University of Hull 20-participant laboratory cohort as `NBackDifficulty` (`ds007169`). See [cognitive plan](cognitive-group-a-plan.md), [source lock](ds007262-cognitive-source-lock.json) and [conversion result](ds007262-cognitive-conversion-result.json).
+Original source: [10.18112/openneuro.ds007262.v1.1.0](https://openneuro.org/datasets/ds007262/versions/1.1.0). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Barras and Booth, University of Hull, *Cognitive Workload 8-level arithmetic* (`dataset_description.json`; upstream stimulus/conversion code in `LMBooth/QT-arithmetic_study` and workload pipeline in `LMBooth/Arithmetic_Workload_Estimation`). Source revision: OpenNeuro `ds007262` v1.1.0, Git commit `b156c6185ba1704107305eb5ab049d090053ddcf`. `18` QC-passed participants (`analysis_included == true`; `sub-002` and `sub-017` excluded per author `participants.tsv`), `19 x 1500` at native `250 Hz`, 7 classes (`0.6_to_1.5`..`6.0_to_6.9` Q-value difficulty bands), `819 / 315` TRAIN/TEST cases (75/25 whole-subject split: `13` TRAIN, `5` TEST). **Why 7 classes despite the upstream `"8-level"` dataset title:** in `LMBooth/QT-arithmetic_study/Arithmetic_Difficulty/MakeQuestions.py`, `for i in range(1, 8)` (`i = 1..7`) generates exactly `7` Thomas (1963) Q-value arithmetic difficulty bands of width `0.9` (`0.6-1.5`, `1.5-2.4`, `2.4-3.3`, `3.3-4.2`, `4.2-5.1`, `5.1-6.0`, `6.0-6.9`) with `10` questions per band (`70` total questions: `1` tutorial trial `istutorial == true` plus `9` main-task trials `istutorial == false` per band = `63` non-tutorial arithmetic trials per participant). The OpenNeuro `"8-level"` title counts the unmarked `60 s` pre-tutorial `"x"` fixation baseline (`[started_tutorial_artihmetic, first_tutorial_trial]`, sliced into ten `6 s` windows in the authors' workload pipeline) as workload level `0` alongside the `7` active Q-value arithmetic bands (`README.md`: *"e.g., baseline, 0.6-1.5, ..., 6.0-6.9. Baseline for 60 seconds and then 70 questions, 10 at each difficulty level"*); `task-arithmetic_events.json` and `*_events.tsv` emit no `baseline` `trial_type` marker, and `ArithmeticDifficulty` intentionally classifies strictly the `7` stimulus-locked non-tutorial arithmetic difficulty bands rather than contrasting active trials against pre-tutorial rest. Audit of upstream `marker_extraction.py` also established that `duration = 6.0` in `events.tsv` was written onto the post-answer outcome marker (`onset_resp`, followed by a 6.5 s blank inter-trial rest), whereas the mental arithmetic question appeared at the preceding stimulus marker (`onset_stim`, median RT scaling monotonically from `1.292 s` to `4.261 s` across difficulty bands, minimum stimulus-to-next-stimulus interval `6.785 s`). Each 6.0 s (`1500`-sample) epoch is therefore locked to `onset_stim` on non-tutorial trials (`istutorial == false`) with zero inter-trial overlap (`D1` ECG and `D2`..`D5` MISC excluded; `0` flat sensors removed). Recorded from the same University of Hull 20-participant laboratory cohort (`shared_cohort="hull_cognitive_workload"`, `17` shared QC-passed participants) as `NBackDifficulty` (`ds007169`). See [cognitive plan](cognitive-group-a-plan.md), [source lock](ds007262-cognitive-source-lock.json) and [conversion result](ds007262-cognitive-conversion-result.json).
 
 ### NBackDifficulty (Barras & Booth / OpenNeuro ds007169)
 
@@ -1143,7 +1211,7 @@ Original source: [10.18112/openneuro.ds004117.v1.0.1](https://openneuro.org/data
 
 Original source: [10.18112/openneuro.ds003751.v1.0.6](https://openneuro.org/datasets/ds003751/versions/1.0.6). Data licence: CC0-1.0 in `dataset_description.json` (`ODbL-1.0` / `DBCL-1.0` text in root `LICENSE`; both archived in `source_metadata`). Mishra, Asif, Tiwary and Srinivasan (2023), *Dataset on Emotion with Naturalistic Stimuli (DENS)*, IIIT Allahabad; Asif et al. (2023), IEEE Access. Source revision: OpenNeuro `ds003751` v1.0.6, Git commit `5bca1418a5be2daa3fb5fdc5fc5c5556d1659b1c`. Exact byte-length verification across all OpenNeuro release tags (`v1.0.0`..`v1.0.6`) established two upstream release defects: `6` of `40` `.set` subjects (`sub-mit074`, `sub-mit079`, `sub-mit080`, `sub-mit104`, `sub-mit106`, `sub-mit107`) lack `beh/*_beh.tsv` self-assessment files, and `25` of the remaining `34` subjects have upstream byte-truncated `.fdt` binaries (`actual_bytes < EEG.nbchan * EEG.pnts * 4`, several cut off mid-float32 or mid-frame), leaving `9` byte-intact rated participants (`sub-mit003`, `sub-mit004`, `sub-mit061`, `sub-mit076`, `sub-mit108`, `sub-mit117`, `sub-mit121`, `sub-mit123`, `sub-mitb2017007`), `128 x 1000` active EGI HydroCel scalp channels (`E1`..`E128`; zero-valued vertex reference `E129` and peripheral `ECG`, `EMG`, `EMG_2` excluded) at native `250 Hz`, 4 circumplex emotion classes (`HVHA`, `HVLA`, `LVHA`, `LVLA` computed from numeric participant ratings `valence >= 5.0` and `arousal >= 5.0`), `780 / 405` TRAIN/TEST cases (75/25 whole-subject split: `6` TRAIN, `3` TEST; `0` flat sensors removed). Duplicate `sub-mit081` row in `participants.tsv` is deduplicated and all 31 excluded recordings are logged in `excluded_participants`. See [cognitive plan](cognitive-group-a-plan.md), [source lock](ds003751-cognitive-source-lock.json) and [conversion result](ds003751-cognitive-conversion-result.json).
 
-### SleepDeprivation (Xiang2024 / OpenNeuro ds004902)
+### SleepDeprivationRest (Xiang2024 / OpenNeuro ds004902)
 
 Original source: [10.18112/openneuro.ds004902.v1.0.8](https://openneuro.org/datasets/ds004902/versions/1.0.8). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Xiang, Fan, Bai, Lv and Lei (2024), *A resting-state EEG dataset for sleep deprivation*, Scientific Data 11:427, [DOI 10.1038/s41597-024-03268-2](https://doi.org/10.1038/s41597-024-03268-2) (Southwest University). Source revision: OpenNeuro `ds004902` v1.0.8, Git commit `fd8c444dc1c1945b2d5add4d858e68df1c925854`. `68` byte-intact paired participants with both `ses-1` (`normal_sleep`) and `ses-2` (`sleep_deprived`) `task-eyesopen` recordings (`sub-01`, `sub-28`, and `sub-44` excluded and logged due to upstream byte-truncated `ses-2` `.fdt` binaries on OpenNeuro; chronological visit order counterbalanced in `SessionOrder`), `61 x 2000` scalp EEG channels harmonised to `500 Hz` (`sub-39_ses-2` and `sub-43_ses-2` sampled at `5000 Hz` are anti-alias decimated 10x before windowing), 2 classes (`normal_sleep`, `sleep_deprived`), `3060 / 1020` TRAIN/TEST cases (75/25 whole-subject split: `51` TRAIN, `17` TEST). Extracts the first 30 consecutive non-overlapping 4.0 s (`2000`-sample) windows (`120 s`) per session (`0` flat sensors removed). See [cognitive plan](cognitive-group-a-plan.md), [source lock](ds004902-cognitive-source-lock.json) and [conversion result](ds004902-cognitive-conversion-result.json).
 
@@ -1153,9 +1221,9 @@ Original source: [10.18112/openneuro.ds004902.v1.0.8](https://openneuro.org/data
 
 Original source: [10.18112/openneuro.ds004771.v1.0.0](https://openneuro.org/datasets/ds004771/versions/1.0.0). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Kuo and Prat (2024), *Programmers show distinct, language-like brain responses to violations in form and meaning when reading code*, University of Washington. Source revision: OpenNeuro `ds004771` v1.0.0, Git commit `472d2c04f91e65f103927aa123e334eed93d148e`. `61` participants (`sub-001`..`sub-061`), `32 x 334` scalp EEG channels at native `256 Hz` (`LIO` and `ROC` ocular channels excluded), 4 classes (`well_formed`, `semantically_implausible`, `structurally_invalid`, `doubly_anomalous` critical Python code tokens), `7177 / 2560` TRAIN/TEST cases (75/25 whole-subject split: `45` TRAIN, `16` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/PythonCodeReading`. See [cognitive Group B plan](cognitive-group-b-plan.md), [source lock](ds004771-cognitive-source-lock.json) and [conversion result](ds004771-cognitive-conversion-result.json).
 
-### FuzzySemantics (TMNRED / OpenNeuro ds005383)
+### SemanticTargets (TMNRED / OpenNeuro ds005383)
 
-Original source: [10.18112/openneuro.ds005383.v1.0.0](https://openneuro.org/datasets/ds005383/versions/1.0.0). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). *TMNRED: A Chinese Language EEG Dataset for Fuzzy Semantic Target Identification in Natural Reading Environments*. Source revision: OpenNeuro `ds005383` v1.0.0, Git commit `ad78f3db430e636595b1b1c08417492f3067a25e`. `30` participants (`sub-01`..`sub-30`), `30 x 200` scalp EEG channels at native `200 Hz` (`Status` trigger channel excluded), 2 classes (`semantic_target`, `non_target`), `8780 / 3191` TRAIN/TEST cases (75/25 whole-subject split: `22` TRAIN, `8` TEST; `[-0.2, 0.8) s` epochs; `0` flat sensors removed). Stored in `D:/Data/EEG/FuzzySemantics`. See [cognitive Group B plan](cognitive-group-b-plan.md), [source lock](ds005383-cognitive-source-lock.json) and [conversion result](ds005383-cognitive-conversion-result.json).
+Original source: [10.18112/openneuro.ds005383.v1.0.0](https://openneuro.org/datasets/ds005383/versions/1.0.0). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). *TMNRED: A Chinese Language EEG Dataset for Fuzzy Semantic Target Identification in Natural Reading Environments*. Source revision: OpenNeuro `ds005383` v1.0.0, Git commit `ad78f3db430e636595b1b1c08417492f3067a25e`. `30` participants (`sub-01`..`sub-30`), `30 x 200` scalp EEG channels at native `200 Hz` (`Status` trigger channel excluded), 2 classes (`semantic_target`, `non_target`), `8780 / 3191` TRAIN/TEST cases (75/25 whole-subject split: `22` TRAIN, `8` TEST; `[-0.2, 0.8) s` epochs; `0` flat sensors removed). Stored in `D:/Data/EEG/SemanticTargets`. See [cognitive Group B plan](cognitive-group-b-plan.md), [source lock](ds005383-cognitive-source-lock.json) and [conversion result](ds005383-cognitive-conversion-result.json).
 
 ### InternalAttention (Delorme et al. / OpenNeuro ds002691)
 
@@ -1206,17 +1274,17 @@ Original sources: [OSF/Zenodo ERP CORE 10.18115/D5JW4R](https://doi.org/10.18115
 
 ## Clinical cohort expansion to 30 problems (20 to 30 Clinical)
 
-### StrokeMotorImagery (Pardo-Garcia 2026 / Zenodo 19599466)
+### StrokeHandCues (formerly StrokeMotorImagery; Pardo-Garcia 2026 / Zenodo 19599466)
 
-Original source: [10.5281/zenodo.19599466](https://doi.org/10.5281/zenodo.19599466), Zenodo record `19599466` (v1; EEGDash `nm000309`). Data licence: CC-BY-4.0. Pardo-Garcia et al. (2026), post-stroke and healthy control BrainVision scalp EEG during hand motor imagery. `18` participants (`8` post-stroke patients, `10` healthy controls), `58 x 4000` shared 10-10 scalp EEG channels at native `1,000 Hz`, 2 classes (`post_stroke`, `healthy_control`), `520 / 200` TRAIN/TEST cases across `4.0 s` (`4,000`-sample) motor-imagery task trials (stratified 75/25 whole-subject split: `13` TRAIN, `5` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/StrokeMotorImagery`. See [diagnostic plan](diagnostic-to-30-plan.md), [source lock](pardogarcia2026-diagnosis-source-lock.json) and [conversion result](pardogarcia2026-diagnosis-conversion-result.json).
+Original source: [10.5281/zenodo.19599466](https://doi.org/10.5281/zenodo.19599466), Zenodo record `19599466` (v1; EEGDash `nm000309`). Data licence: CC-BY-4.0. Pardo-Garcia et al. (2026), chronic MCA post-stroke and healthy control BrainVision scalp EEG during baseline pinch (`S1`) and closed-fist (`S2`) hand cues (`LEGACY_DATASET_NAMES["StrokeMotorImagery"] = "StrokeHandCues"`). `18` participants (`10` chronic MCA stroke patients, `8` healthy controls), `58 x 4000` shared 10-10 scalp EEG channels at native `1,000 Hz`, 2 classes (`chronic_mca_stroke`, `healthy_control`), `520 / 200` TRAIN/TEST cases across `4.0 s` (`4,000`-sample) cue-locked trials (stratified 75/25 whole-subject split: `13` TRAIN, `5` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/StrokeHandCues`. See [diagnostic plan](diagnostic-to-30-plan.md), [source lock](pardogarcia2026-diagnosis-source-lock.json) and [conversion result](pardogarcia2026-diagnosis-conversion-result.json).
 
 ### AdultSeizures (Detti2020 / PhysioNet Siena Scalp EEG v1.0.0)
 
 Original source: [10.13026/5d4a-j060](https://doi.org/10.13026/5d4a-j060), PhysioNet `siena-scalp-eeg` v1.0.0. Data licence: CC-BY-4.0 (`LICENSE.txt`). Detti, Vatti and Zabalo Manrique de Lara (2020), *EEG Synchronization Analysis for Seizure Prediction: A Study on Data of Noninvasive Recordings*, Processes 8(7):846 (University of Siena Department of Neurological and Neurosensory Sciences). Activated as the pre-approved fallback after `PRED+CT d009` (`Cavanagh2019`) was verified to duplicate the cohort and 3-stimulus auditory oddball recordings of `TBIAuditoryOddball` (`ds003522`; see [exclusion receipt](cavanagh2019-diagnosis-excluded.json)). `14` adult focal epilepsy patients (`PN00`..`PN17`), `29 x 2048` shared 10-20 scalp EEG channels aligned in canonical order at native `512 Hz` (`ECG`/`EKG`, `SPO2`, `HR`, `MK` excluded), 2 classes (`ictal_seizure` vs matched `interictal_nonseizure` windows separated by >=`300 s` guard bands around neurologist-annotated ictal intervals in `Seizures-list-PN*.txt`), `1572 / 591` TRAIN/TEST cases across non-overlapping `4.0 s` (`2,048`-sample) windows (whole-patient split: `10` TRAIN, `4` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/AdultSeizures`. See [diagnostic plan](diagnostic-to-30-plan.md), [source lock](siena-diagnosis-source-lock.json) and [conversion result](siena-diagnosis-conversion-result.json).
 
-### AlcoholBandit (Cavanagh / OpenNeuro ds004595)
+### AlcoholUseBandit (Cavanagh / OpenNeuro ds004595)
 
-Original source: [10.18112/openneuro.ds004595.v1.0.0](https://openneuro.org/datasets/ds004595/versions/1.0.0) (EEGDash `on004595`). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Cavanagh et al., University of New Mexico, alcohol use disorder (`AUD`) and control scalp EEG during a three-armed bandit task. Source revision: OpenNeuro `ds004595` v1.0.0, Git commit `3417f020ebe1f4ca1f62d3e54d88e89826e8bcec`. `53` participants (`26` AUD, `27` non-AUD controls), `59 x 2000` shared scalp EEG channels at native `500 Hz` (`VEOG`, `HEOG`, `EKG` excluded), 2 classes (`alcohol_use_disorder`, `healthy_control`), `1170 / 420` TRAIN/TEST cases across `30` non-overlapping `4.0 s` (`2,000`-sample) task windows per participant (stratified 75/25 whole-subject split: `39` TRAIN, `14` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/AlcoholBandit`. See [diagnostic plan](diagnostic-to-30-plan.md), [source lock](ds004595-diagnosis-source-lock.json) and [conversion result](ds004595-diagnosis-conversion-result.json).
+(Formerly `AlcoholBandit` in earlier local assimilation scripts.) Original source: [10.18112/openneuro.ds004595.v1.0.0](https://openneuro.org/datasets/ds004595/versions/1.0.0) (EEGDash `on004595`). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Cavanagh et al., University of New Mexico, alcohol use disorder (`AUD`) and control scalp EEG during a three-armed bandit task. Source revision: OpenNeuro `ds004595` v1.0.0, Git commit `3417f020ebe1f4ca1f62d3e54d88e89826e8bcec`. `53` participants (`26` AUD, `27` non-AUD controls), `59 x 2000` shared scalp EEG channels at native `500 Hz` (`VEOG`, `HEOG`, `EKG` excluded), 2 classes (`alcohol_use_disorder`, `healthy_control`), `1170 / 420` TRAIN/TEST cases across `30` non-overlapping `4.0 s` (`2,000`-sample) task windows per participant (stratified 75/25 whole-subject split: `39` TRAIN, `14` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/AlcoholUseBandit`. See [diagnostic plan](diagnostic-to-30-plan.md), [source lock](ds004595-diagnosis-source-lock.json) and [conversion result](ds004595-diagnosis-conversion-result.json).
 
 ### SchizophreniaConflict (Albrecht2019 / PRED+CT d004)
 
@@ -1224,7 +1292,7 @@ Original source: [PRED+CT d004](https://predict.cs.unm.edu/downloads.php) and SH
 
 ### PostCovidVigilance (OpenNeuro ds007605)
 
-Original source: [10.18112/openneuro.ds007605.v1.0.0](https://openneuro.org/datasets/ds007605/versions/1.0.0) (EEGDash `on007605`). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). High-density BrainVision scalp EEG during psychomotor vigilance testing (`task-pvt`) in post-COVID neurological fatigue and healthy control cohorts. Source revision: OpenNeuro `ds007605` v1.0.0, Git commit `361bc7a3898f8199559e857a887eaf48353101df`. `97` participants (`60` post-COVID cohort, `37` healthy controls), `127 x 4000` active scalp EEG channels at native `1,000 Hz` (auxiliary/ocular channels excluded), 2 classes (`post_covid`, `healthy_control`), `1800 / 625` TRAIN/TEST cases across `25` non-overlapping `4.0 s` (`4,000`-sample) task windows per participant (stratified 75/25 whole-subject split: `72` TRAIN, `25` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/PostCovidVigilance`. See [diagnostic plan](diagnostic-to-30-plan.md), [source lock](ds007605-diagnosis-source-lock.json) and [conversion result](ds007605-diagnosis-conversion-result.json).
+Original source: [10.18112/openneuro.ds007605.v1.0.0](https://openneuro.org/datasets/ds007605/versions/1.0.0) (EEGDash `on007605`). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Neumann, Geritz, Keil, Maetzler and Welzel (2026, UKSH Kiel `EPOC`), high-density BrainVision actiCHamp Plus EEG during psychomotor vigilance testing (`task-pvt`) in post-COVID neurological fatigue and healthy control cohorts. Source revision: OpenNeuro `ds007605` v1.0.0, Git commit `361bc7a3898f8199559e857a887eaf48353101df`. `97` participants (`60` post-COVID cohort, `37` healthy controls), `127 x 4000` active channels (`BrainVision RDA_1`..`19`, `21`..`128` on an EasyCap `128Ch Standard BrainCap` passive equidistant `BC-128-pass` layout with nose reference; channel `20` = anterior midline `Gnd` excluded as `BrainVision RDA_Gnd`; channels `31` and `32` are diagonal sub-ocular EOG leads per `BC-128-pass-lay.mat` and `s08_topoplots_beforeafter_groups.m` in [`christianneumannCAU/EPOC-Kiel`](https://github.com/christianneumannCAU/EPOC-Kiel); see Option-1 `10-20` projection above) at native `1,000 Hz`, 2 classes (`post_covid`, `healthy_control`), `1800 / 625` TRAIN/TEST cases across `25` non-overlapping `4.0 s` (`4,000`-sample) task windows per participant (stratified 75/25 whole-subject split: `72` TRAIN, `25` TEST; `0` flat sensors removed). Stored in `D:/Data/EEG/PostCovidVigilance`. See [diagnostic plan](diagnostic-to-30-plan.md), [source lock](ds007605-diagnosis-source-lock.json) and [conversion result](ds007605-diagnosis-conversion-result.json).
 
 ### SchizophreniaUltimatum (OpenNeuro ds004000)
 
@@ -1252,6 +1320,50 @@ Original source: [10.18112/openneuro.ds006260.v1.0.1](https://openneuro.org/data
 
 ### FamilialAlzheimersRest (OpenNeuro ds007427)
 
-Original source: [10.18112/openneuro.ds007427.v1.0.2](https://openneuro.org/datasets/ds007427/versions/1.0.2). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Resting-state BrainVision scalp EEG in the Antioquia autosomal-dominant familial Alzheimer's disease (`PSEN1-E280A`) kindred (University of Antioquia Neurosciences Group). Source revision: OpenNeuro `ds007427` v1.0.2, Git commit `27e92df664fa9517545abe592c6a23f02cb1ff22`. `43` raw kindred participants (`27` asymptomatic `PSEN1-E280A` mutation carriers `sub-G1*`, `16` matched non-carrier family controls `sub-G2*`; `94` derivatives-only sporadic sub-study rows `sub-CTR*`/`sub-DCL*`/`sub-DTA*` and lone raw sporadic `sub-CTR011` excluded and logged in `excluded_participants` for protocol and cohort homogeneity), `58 x 4000` Neuroscan scalp EEG channels at native `1,000 Hz` (`HEO` and `VEO` ocular channels excluded), 2 classes (`psen1_e280a_carrier`, `non_carrier_control`), `960 / 330` TRAIN/TEST cases across `30` non-overlapping `4.0 s` (`4,000`-sample) eyes-closed resting windows (`task-rest`) per participant (stratified 75/25 whole-subject split: `32` TRAIN, `11` TEST; `0` flat sensors removed). Completely independent cohort, institution, country, and genetic aetiology from Greek hospital sporadic `Alzheimers` (`ds004504`) / `PhotoStimulation` (`ds006036`) and `AlzheimersAuditory`. Replaces restricted `FibroUEA` in the open-access `Clinical` benchmark. Stored in `C:/Data/EEG/FamilialAlzheimersRest`. See [source lock](ds007427-diagnosis-source-lock.json) and [conversion result](ds007427-diagnosis-conversion-result.json).
+Original source: [10.18112/openneuro.ds007427.v1.0.2](https://openneuro.org/datasets/ds007427/versions/1.0.2). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Resting-state BrainVision scalp EEG in the Antioquia autosomal-dominant familial Alzheimer's disease (`PSEN1-E280A`) kindred (University of Antioquia Neurosciences Group). Source revision: OpenNeuro `ds007427` v1.0.2, Git commit `27e92df664fa9517545abe592c6a23f02cb1ff22`. `43` raw kindred participants (`27` asymptomatic `PSEN1-E280A` mutation carriers `sub-G1*`, `16` matched non-carrier family controls `sub-G2*`; `94` derivatives-only sporadic sub-study rows `sub-CTR*`/`sub-DCL*`/`sub-DTA*` and lone raw sporadic `sub-CTR011` excluded and logged in `excluded_participants` for protocol and cohort homogeneity), `58 x 4000` Neuroscan scalp EEG channels at native `1,000 Hz` (`HEO` and `VEO` ocular channels excluded), 2 classes (`psen1_e280a_carrier`, `non_carrier_control`), `960 / 330` TRAIN/TEST cases across `30` non-overlapping `4.0 s` (`4,000`-sample) eyes-closed resting windows (`task-rest`) per participant (stratified 75/25 whole-subject split: `32` TRAIN, `11` TEST; `0` flat sensors removed). Completely independent cohort, institution, country, and genetic aetiology from Greek hospital sporadic `Alzheimers` (`ds004504`) / `DementiaPhotic` (`ds006036`) and `AlzheimersAuditory`. Replaces restricted `FibroUEA` in the open-access `Clinical` benchmark. Stored in `C:/Data/EEG/FamilialAlzheimersRest`. See [source lock](ds007427-diagnosis-source-lock.json) and [conversion result](ds007427-diagnosis-conversion-result.json).
 
+## Multi-subject Cognitive replacements for EyesOpenShut and FeedbackButton
 
+`EyesOpenShut` (single-subject UCI `264` 14.9-second continuous Emotiv recording sliced into 1-second windows) and `FeedbackButton` (unresolved original acquisition provenance and missing subject-to-trial ID mapping) are excluded from the active 90/114 scalp EEG study lists (`excluded_archive`) while retained in `_TABLE`, `neuroverse`, `neuroverse_open`, and `neuroverse_paper` for Rushbrooke et al. (2026) DMLR reproduction. They are replaced in `by_type("Cognitive")` by two fully independent, `CC0-1.0`, multi-subject, multi-trial `500 Hz` OpenNeuro scalp EEG datasets with exact per-trial `participant_id` files (`_id_TRAIN.txt` and `_id_TEST.txt`):
+
+### IllusoryMovement (Schneider et al. 2021 / OpenNeuro ds003343)
+
+Original source: [10.18112/openneuro.ds003343.v2.0.1](https://openneuro.org/datasets/ds003343/versions/2.0.1) (EEGDash `on003343`). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Schneider, Marquis, Johr, Lopes da Silva, Ryvlin, Serino, De Lucia and Diserens (2021), *Disentangling the percepts of illusory movement and sensory stimulation during tendon vibration in the EEG*, NeuroImage 241:118431, [DOI 10.1016/j.neuroimage.2021.118431](https://doi.org/10.1016/j.neuroimage.2021.118431) (CHUV & University of Lausanne). Source revision: OpenNeuro `ds003343` v2.0.1, Git commit `699d281347c1b8c49352e3a08c64fcd1b2736c51`. `20` healthy participants (`sub-13`..`sub-34`, `59` runs), `16 x 1500` g.tec 10-10 sensorimotor scalp EEG channels (`Fz`..`CP4`, referenced to right earlobe; `TRIG1`..`TRIG3` and `STATUS` excluded) decoded from 24-bit BDF at native `500 Hz` (resolving the upstream BDF header-offset bug where `header_bytes=4608` precedes the end of the `5376`-byte 20-channel ASCII header, overwriting only the first `0.512 s` of Record 0 `Fz`, `>= 20 s` before any task trial), 2 classes (`illusory_movement` tendon vibration vs `sham_vibration` bone vibration across `3.0 s` stimulation epochs locked to 1-based BIDS `onset` and 100% cross-verified against hardware `STATUS` triggers `82` and `62`), `3168 / 1080` TRAIN/TEST cases (75/25 whole-subject split: `15` TRAIN, `5` TEST; `0` flat sensors removed; exact 50/50 class balance in both splits). Replaces `FeedbackButton` in `by_type("Cognitive")`. Stored in `C:/Data/EEG/IllusoryMovement`. See [cognitive replacements plan](cognitive-replacements-plan.md), [source lock](ds003343-cognitive-source-lock.json) and [conversion result](ds003343-cognitive-conversion-result.json).
+
+### StylisedFaceEmotion (Barradas Chacon, Brunner & Wriessnegger 2023 / OpenNeuro ds004324)
+
+Original source: [10.18112/openneuro.ds004324.v1.0.0](https://openneuro.org/datasets/ds004324/versions/1.0.0) (EEGDash `on004324`). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Barradas Chacon, Brunner and Wriessnegger (2023), *Stylized faces enhance ERP features used for the detection of emotional responses*, Frontiers in Human Neuroscience 17:1160800, [DOI 10.3389/fnhum.2023.1160800](https://doi.org/10.3389/fnhum.2023.1160800) (Institute of Neural Engineering, Graz University of Technology). Source revision: OpenNeuro `ds004324` v1.0.0, Git commit `84f272c4ef5d0db8e8ff6aaf72b7423420828d27`. `26` healthy participants (`sub-01`..`sub-26`), `28 x 450` Brain Products LiveAmp extended 10-20 scalp EEG channels (`Fp1`..`Fp2`; `EOGR`, `EOGU`, `EOGD`, `EOGL`, `ECG`, `GSR`, `x_dir`, `y_dir`, `z_dir`, and `MkIdx` excluded) decoded from 16-bit EDF at native `500 Hz` with per-trial per-channel `float64` demeaning (removing standing DC-coupled LiveAmp electrode half-cell offsets up to `33,174 uV` without temporal filtering or rereferencing), 3 classes (`original_face` `img/*` AffectNet emotional photographs vs `scrambled_face` `sf/*` 3x3 grid-scrambled controls vs `stylised_toon_face` `toon/*` neural style-transfer exaggerated emotional faces on `[0, 0.90) s` non-overlapping stimulus-locked epochs during active SAM affective-rating `block1`, excluding passive image repetitions in `block2`/`block3`; raw `affect_quadrant_code` retained in `cases_{train,test}.tsv`), `5700 / 2100` TRAIN/TEST cases (75/25 whole-subject split: `19` TRAIN `sub-01`..`sub-19`, `7` TEST `sub-20`..`sub-26`; `0` flat sensors removed; exact 1/3 class balance in both splits). Replaces `EyesOpenShut` in `by_type("Cognitive")`. Stored in `C:/Data/EEG/StylisedFaceEmotion`. See [cognitive replacements plan](cognitive-replacements-plan.md), [source lock](ds004324-cognitive-source-lock.json) and [conversion result](ds004324-cognitive-conversion-result.json).
+
+## Compact open-access Clinical sleep-staging replacement for ClinicalSleepStages
+
+`ClinicalSleepStages` (`ISRUC-Sleep`, `64,889 TRAIN + 8,803 TEST = 73,692` cases of `6 x 6000` samples, `30.49 GB`, unverified upstream redistribution terms) is moved to `excluded_archive` (keeping its local `D:/Data/EEG/ClinicalSleepStages` directory and `_TABLE` registry entry intact) and replaced in `by_type("Clinical")` by **`HaaglandenSleepStages`**:
+
+### HaaglandenSleepStages (Alvarez-Estevez & Rijsman 2021 / PhysioNet hmc-sleep-staging v1.1)
+
+Original source: [10.13026/t79q-fr32](https://doi.org/10.13026/t79q-fr32), PhysioNet `hmc-sleep-staging` v1.1. Data licence: CC-BY-4.0 (`LICENSE.txt`, SHA-256 `9a78e7f22742dde9f66ae235ec793ba2212019dc4d0ced75c4da09ced0b35fb2`). Alvarez-Estevez and Rijsman (2021), *Inter-database validation of a deep learning approach for automatic sleep scoring*, PLOS ONE 16(8):e0256111, [DOI 10.1371/journal.pone.0256111](https://doi.org/10.1371/journal.pone.0256111) (Sleep Center, Haaglanden Medisch Centrum, The Hague). `151` unique adult clinical sleep-disorder patients (`SN001`..`SN154`), `4 x 2560` uniform mastoid-referenced scalp EEG derivations (`F4-M1`, `C4-M1`, `O2-M1`, `C3-M2`; native EDF labels `EEG F4-M1`..`EEG C3-M2`; `EMG chin`, `EOG E1-M2`, `EOG E2-M2`, and `ECG` excluded) decoded from 16-bit EDF in native `float64` microvolts at `256 Hz` without added filtering, demeaning, resampling, or rereferencing, 5 AASM sleep classes (`Wake`, `N1`, `N2`, `N3`, `REM` on central `10.0 s` = `2,560`-sample `[onset + 10 s, onset + 20 s)` sub-epochs strictly inside expert-scored `30 s` epochs), `2260 / 760` TRAIN/TEST cases (`20` deterministically stratified night-quantile epochs per patient across a 75/25 whole-patient split: `113` TRAIN `SN001`..`SN115`, `38` TEST `SN116`..`SN154`; `0` flat sensors removed; `0` cases above `1,000 uV`). Replaces `ClinicalSleepStages` in `by_type("Clinical")`. Stored in `C:/Data/EEG/HaaglandenSleepStages`. See [Haaglanden sleep plan](haaglanden-sleep-plan.md), [source lock](hmc-sleep-source-lock.json) and [conversion result](hmc-sleep-conversion-result.json).
+
+## Multi-subject Motor Imagery replacements and PostCovidRest rename
+
+### PostCovidRest (formerly CovidSurvivors / OpenNeuro ds007823 & ds008082)
+
+Original source: [OpenNeuro ds008082 v1.0.0](https://openneuro.org/datasets/ds008082) (related release `ds007823`, Git commit `c6f603a6e9c7117715dce56ba48836c4515e7dd3`). Data licence: CC0-1.0 (`license=CC0`). Renamed from `CovidSurvivors` to `PostCovidRest` (`LEGACY_DATASET_NAMES["CovidSurvivors"] = "PostCovidRest"`). `172` retained participants (`COVID-19` survivors vs close-contact controls), `19 x 400` 10-20 scalp EEG channels at `200 Hz`, 2 classes (`covid` vs `close_contact`), `25319 / 11216` TRAIN/TEST cases across non-overlapping `2.0 s` windows strictly within `65/eyes_closed` resting segments (`3,512` non-eyes-closed windows excluded; `recording_type="resting"`, `eyes_condition="closed"`).
+
+### ImaginedLimbActions (Lee et al. 2022 / OpenNeuro ds004022 v1.0.0)
+
+Original source: [10.18112/openneuro.ds004022.v1.0.0](https://openneuro.org/datasets/ds004022/versions/1.0.0), Korea University. Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Lee, Jung, Wang, Jung, Kim and Kim (2022), *Multimodal EEG and fNIRS Biosignal Acquisition during Motor Imagery Tasks in Patients with Orthopedic Impairment*. `7` orthopaedic-impairment patients (`sub-01`..`sub-07`, ages 48-83, 3 runs x 40 trials each), `18 x 2500` standard 10-20 BrainVision actiCHamp scalp EEG channels (`C3`..`Pz`, `FCz` reference, `Fpz` ground; co-registered `/fnirs/` excluded) at native `500 Hz` in unmodified `float64` microvolts, 4 right-arm functional motor-imagery classes (`reaching` `S  3`, `grasping` `S  4`, `lifting` `S  5`, `twisting` `S  6`, extracted as `5.0 s` windows `[0, 2500)` from each trial's `S  8` imagery-onset marker), `600 / 240` TRAIN/TEST cases (`sub-01`..`sub-05` TRAIN, `sub-06`..`sub-07` TEST; `0` flat sensors removed; `0` duplicates). Replaces single-subject `ImaginedLeftRightHandRest` in `by_type("MI")`. Stored in `C:/Data/EEG/ImaginedLimbActions`. See [source lock](ds004022-source-lock.json) and [conversion result](ds004022-conversion-result.json).
+
+### ImaginedArmGraspElbow (Tavakolan et al. 2017 / Dryad 6qs86 & Zenodo 18967205)
+
+Original source: [10.5061/dryad.6qs86](https://doi.org/10.5061/dryad.6qs86) (verbatim per-subject archive mirror [Zenodo 18967205](https://zenodo.org/records/18967205)), Simon Fraser University. Data licence: CC0-1.0 (`cc-zero`). Tavakolan, Frehlick, Yong and Menon (2017), *Classifying three imaginary states of the same upper extremity using time-domain features*, PLOS ONE 12(3):e0174161, [DOI 10.1371/journal.pone.0174161](https://doi.org/10.1371/journal.pone.0174161). `12` healthy participants (`P01`..`P12`, 4 separate-day sessions each = 48 native BCI2000 v1.1 `.DAT` recordings), `32 x 2960` EGI Geodesic Sensor Net scalp EEG channels (`E1`..`E32` on `GSN-HydroCel-32`, `Cz` online reference, `0.1-100 Hz` hardware bandpass; first 32 of 280 source channels calibrated in `float64` microvolts via native `SourceChGain=0.0238419 uV`) at native `1,000 Hz`, 3 published right-arm classes (`rest` `StimulusCode 1`, `right_hand` grasp `2`, `right_elbow_flexion` `3`; unpublished `StimulusCode 4` `Reach-Hold the Glass` excluded following Tavakolan et al. 2017; consistent `2,960`-sample = `2.96 s` crop strictly inside all 2,880 native cue intervals because 2 cues in `P03_Se01` and `P09_Se02` span 74 BCI2000 40-sample blocks = `2,960` samples while 2,878 span `3,000` samples; one `40`-sample left-censored boundary fragment `[0:40]` in `P08_Se01` excluded), `2160 / 720` TRAIN/TEST cases (`P01`..`P09` TRAIN, `P10`..`P12` TEST; `0` flat sensors removed; `0` duplicates). Replaces single-subject `ImaginedRightHandFeetRest` in `by_type("MI")`. Stored in `C:/Data/EEG/ImaginedArmGraspElbow`. See [source lock](tavakolan2017-source-lock.json) and [conversion result](tavakolan2017-conversion-result.json).
+
+## Final two Clinical diagnosis additions completing Core 90 (`28 -> 30` Clinical)
+
+Following the archiving of sibling 7 s `LongIntervalTask` (`excluded_archive`) and the move of physiological sleep-stage scoring `HaaglandenSleepStages` into Extended `Sleep` (`STUDY_TAXONOMY["HaaglandenSleepStages"] = ("Sleep", "")`), two independent-cohort clinical benchmarks with upstream-provided hardware/stimulus epoch triggers complete the 30-problem `Clinical` pillar:
+
+### DepressionRest (Cavanagh et al. 2019 / OpenNeuro ds003478 v1.1.0)
+
+Original source: [10.18112/openneuro.ds003478.v1.1.0](https://openneuro.org/datasets/ds003478/versions/1.1.0), University of Arizona (`Original_ID` `507..629`, Git commit `b783d4bbe18399fbf18b2cbc9637a446010f9f49`). Data licence: CC0-1.0 (`dataset_description.json` `License=CC0`). Cavanagh, Bismark, Frank and Allen (2019), *Multiple dissociations between comorbid depression and anxiety on reward and punishment processing: Evidence from computationally informed EEG*, Computational Psychiatry 3:1-17, [DOI 10.1162/cpsy_a_00024](https://doi.org/10.1162/cpsy_a_00024) (PMID `31149639`). `121` valid college-age participants (`75` consistently low `BDI <= 7` controls vs `46` consistently high `BDI >= 13` depression group, including `32` DSM `SCID`-interviewed participants; `sub-038` / `Original_ID=544` excluded per upstream `INVALID PARTICIPANT` annotation), `63 x 1000` Neuroscan SynAmps2 scalp EEG channels (`FP1`..`CB2`, online reference between `Cz` and `CPz`, `AFz` ground; `HEOG` and `VEOG` excluded, and right mastoid `M2` globally flat-removed) at native `500 Hz` in certified baseline `run-01`, 2 classes (`low_bdi_control`, `high_bdi_depression`), `2700 / 930` TRAIN/TEST cases across `30` strictly non-overlapping `2.0 s` (`1,000`-sample) epochs per participant starting at the authors' native DMDX `2,000 ms` hardware triggers (`15` Eyes-Closed `11/13/15` + `15` Eyes-Open `12/14/16`, ordered chronologically; stratified 75/25 whole-participant split: `90` TRAIN, `31` TEST). Stored in `C:/Data/EEG/DepressionRest`. See [source lock](ds003478-source-lock.json) and [conversion result](ds003478-conversion-result.json).
+
+### AdultADHDAttention (Horakova et al. 2026 / ATTLAPSE Zenodo 21472774)
+
+Original source: [10.5281/zenodo.21472774](https://doi.org/10.5281/zenodo.21472774) (concept DOI `10.5281/zenodo.17314289`), University Hospitals of Strasbourg & INSERM U1114. Data licence: CC-BY-4.0 (`cc-by-4.0` / `sourcedata/dataset_description.json` `License=CC BY`). Horakova, Weibel, Tissot, Pham, Costache and Bonnefond (2026), *Effects of mind-wandering on cognitive and neural processes: Identifying specific impairments in adults with attention-deficit/hyperactivity disorder*, Cortex, [DOI 10.1016/j.cortex.2026.07.005](https://doi.org/10.1016/j.cortex.2026.07.005) (preprint bioRxiv `10.1101/2025.09.19.677328`). `56` adults (`28` medication-naive clinically diagnosed ADHD patients `sub-P01`..`sub-P61` vs `28` healthy controls `sub-T07`..`sub-T63`, ages 18-59), `64 x 768` BioSemi ActiveTwo extended 10-20 scalp EEG channels (`Fp1`..`O2`, `CMS/DRL` reference, calibrated in `float64` microvolts via native `0.1 uV` BrainVision channel resolutions; earlobe, EOG, EMG, and Status channels excluded) at `512 Hz` from raw `BIDS/sourcedata/`, 2 classes (`healthy_control`, `adhd_medication_naive`), `3780 / 1260` TRAIN/TEST cases across all `90` complete, strictly non-overlapping `1.5 s` (`768`-sample) `stimulus_no_go` (`value=2`, digit `3`) response-inhibition target trials per participant (`0` dropped trials; `0` flat sensors removed; stratified 75/25 whole-participant split: `42` TRAIN `21/21`, `14` TEST `7/7`). Stored in `C:/Data/EEG/AdultADHDAttention`. See [source lock](attlapse2026-source-lock.json) and [conversion result](attlapse2026-conversion-result.json).

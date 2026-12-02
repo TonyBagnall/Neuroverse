@@ -9,7 +9,7 @@
   "timepoints": 1000,
   "classes": 2,
   "frequency": 250,
-  "size_GB": 1.779937199,
+  "size_GB": 1.77995251,
   "licence": "CC0-1.0",
   "validation": {
     "partitions": {
@@ -78,8 +78,9 @@
     },
     "aeon_scope": "All cases exact .ts readback; aeon load/variance/fit/predict on 3 cases per class per partition",
     "channel_order_verified_all_recordings": true,
-    "source_sensor_identity": "Opaque original column IDs verified in array order; anatomical names unavailable in native files",
-    "anatomical_channel_names_verified": false
+    "source_sensor_identity": "Recovered 28-channel Neuroscan 10-10 sensorimotor labels (FC5..P6) from Pan et al. (2023), MOABB Pan2023, and sibling Pan2025 native Info.chaninfo",
+    "anatomical_channel_names_verified": false,
+    "recovered_channel_names_populated": true
   },
   "channel_quality": {
     "threshold_std_uV": 1e-07,
@@ -144,6 +145,38 @@
       0
     ],
     "source_channel_names": [
+      "FC5",
+      "FC3",
+      "FC1",
+      "FCz",
+      "FC2",
+      "FC4",
+      "FC6",
+      "C5",
+      "C3",
+      "C1",
+      "Cz",
+      "C2",
+      "C4",
+      "C6",
+      "CP5",
+      "CP3",
+      "CP1",
+      "CPz",
+      "CP2",
+      "CP4",
+      "CP6",
+      "P5",
+      "P3",
+      "P1",
+      "Pz",
+      "P2",
+      "P4",
+      "P6"
+    ],
+    "removed_indices": [],
+    "policy": "Remove sensor globally if any retained trial has std <= 1e-7 uV",
+    "native_source_column_ids": [
       "source_column_01",
       "source_column_02",
       "source_column_03",
@@ -172,8 +205,6 @@
       "source_column_26",
       "source_column_27",
       "source_column_28"
-    ],
-    "removed_indices": [],
-    "policy": "Remove sensor globally if any retained trial has std <= 1e-7 uV"
+    ]
   }
 }

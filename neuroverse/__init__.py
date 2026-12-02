@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 from neuroverse.datasets import (
     by_type,
+    load_eeg_classification,
     metadata,
     neuroverse,
     neuroverse_90,
@@ -62,6 +63,7 @@ __all__ = [
     "neuroverse_open",
     "neuroverse_paper",
     "by_type",
+    "load_eeg_classification",
     "metadata",
     "HEADLINE_ESTIMATORS",
     "CANONICAL_ESTIMATORS",

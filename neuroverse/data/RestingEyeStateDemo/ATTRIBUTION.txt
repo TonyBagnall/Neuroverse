@@ -1,0 +1,17 @@
+RestingEyeStateDemo
+
+Derived from EEG Alpha Waves dataset, version 3 (2018), by Grégoire Cattan,
+Pedro L. C. Rodrigues and Marco Congedo, GIPSA-lab.
+Source: https://doi.org/10.5281/zenodo.2605110
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Neuroverse adapted the source by extracting labelled EEG windows into its
+RestingEyeState problem. The demo further selects channels O1 and O2 and
+keeps the first 512 samples of each selected case at 512 Hz. Values are
+unchanged in microvolts. It retains the first two cases of each class per
+selected participant in archive order. Original TRAIN participants 01, 02,
+and 03 contribute 12 cases. Original TEST participants 16 and 17 contribute
+eight cases. Label 1 means eyes closed and label 2 means eyes open.
+
+The demo .ts files and subject-ID sidecars are distributed under CC BY 4.0.

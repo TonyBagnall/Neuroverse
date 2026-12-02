@@ -1,0 +1,1124 @@
+{
+  "ArithmeticDifficulty": {
+    "dataset": "ds007262",
+    "source_doi": "10.18112/openneuro.ds007262.v1.1.0",
+    "version": "1.1.0",
+    "commit": "b156c6185ba1704107305eb5ab049d090053ddcf",
+    "task": "arithmetic",
+    "archive_sha256": {
+      "ArithmeticDifficulty_TRAIN.ts": "c68c4d92d82748da5797d0741a2c64bc018c0e752a2174dd76ff0e665a3a3111",
+      "ArithmeticDifficulty_id_TRAIN.txt": "b963f55203fe4c16c462030ed0b7008ba07aa496c82a9eba1c1b58d48eac9eb0",
+      "ArithmeticDifficulty_TEST.ts": "3651af655909e103821adacb5e5f3fd48bd0b68e8582ae0a9d16888a6e112ccb",
+      "ArithmeticDifficulty_id_TEST.txt": "3c21cea3ee6d80659df800d0c0c56d040067266c4adfd5d2c0a0a361422cf22b"
+    },
+    "files": [
+      {
+        "name": "participants.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/participants.tsv",
+        "bytes": 575,
+        "sha256": "3e21fa2790f9eb0af811f0c1f043d855a3a220ea4d0a8074e83e5351ad2d5931"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-001/eeg/sub-001_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-001/eeg/sub-001_task-arithmetic_eeg.eeg",
+        "bytes": 16579584,
+        "sha256": "e07c82e1549d086a3a4065387a2bc91a2949d084ac509dcefe0588477cb88c48"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-001/eeg/sub-001_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "9c45e1bd7c38be9f38d4ab8a14d831fe4b7ed77e9ee596e6146a97ad3ad796fe"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-001/eeg/sub-001_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "089952c935cc9893ed69e7c08cfbeee2c44424ede3119faacd57c0cb2ce3172c"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-001/eeg/sub-001_task-arithmetic_events.tsv",
+        "bytes": 31931,
+        "sha256": "22231aac957d201fafc3cd9d6db35731f8f43a01dd210ca6c157c9718590ff5b"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-003/eeg/sub-003_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-003/eeg/sub-003_task-arithmetic_eeg.eeg",
+        "bytes": 18156096,
+        "sha256": "5f8eb9acfc442cda99bf54702c00c3110223412c4d9d96cbbffb3f4eee8c09dd"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-003/eeg/sub-003_task-arithmetic_eeg.json",
+        "bytes": 416,
+        "sha256": "6720d6bd28a8454697fc460b7728cc8aaa24ad84aafb372f484c42a8d44ab155"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-003/eeg/sub-003_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "3f064df89cbb1a2308532063e619d31c80dffab6e6a123454e7ee7e4b197590c"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-003/eeg/sub-003_task-arithmetic_events.tsv",
+        "bytes": 66789,
+        "sha256": "95cb6ecc98a2ba29ce612e956cca2036e820b8d5045eb71ae29f2ef539c800fb"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-004/eeg/sub-004_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-004/eeg/sub-004_task-arithmetic_eeg.eeg",
+        "bytes": 18540288,
+        "sha256": "4bc6be64e57950ed7479b4411be017576eff5ca7866d6c7f75e663cfb066450e"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-004/eeg/sub-004_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "bd028cb8300cbc1a1f21d16f8300e516faba5aa02b70a78ae3130acb32b3a9ad"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-004/eeg/sub-004_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "22741c69e1e633005624c86d39b7dc97a8a04ee78f6848210fae5fc393bf5f8b"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-004/eeg/sub-004_task-arithmetic_events.tsv",
+        "bytes": 82476,
+        "sha256": "a711abe645ccfc5e48d9869220ec37c0681bc1a189beafa3a786b4c69e03d8a9"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-005/eeg/sub-005_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-005/eeg/sub-005_task-arithmetic_eeg.eeg",
+        "bytes": 22091904,
+        "sha256": "4c403492fa18c6cefb756cb169632f548457ea873afcebfed978b4420c1019b2"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-005/eeg/sub-005_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "2f0efde5abc418fbc39461edba254410514c986fed26f2eb31ca540de7da11ca"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-005/eeg/sub-005_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "5a1ea94e7daf6dcb2e80bca3e3831815ebeefa73b479457df5bdc7c8765bd280"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-005/eeg/sub-005_task-arithmetic_events.tsv",
+        "bytes": 78455,
+        "sha256": "7ec253ea22a23a05996213db6443a9b80a5a5cf4f55a171f52b85b7007a641ee"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-006/eeg/sub-006_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-006/eeg/sub-006_task-arithmetic_eeg.eeg",
+        "bytes": 19788480,
+        "sha256": "1d555830a7a6f5ef80f1d5119da395110462f2c9ecb7217dc18f8f3dbeabd077"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-006/eeg/sub-006_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "011273993592661eabee89da4776967bdd79d970f81cc2dd6e65ca7fa2f00ed7"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-006/eeg/sub-006_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "e8172faa748ed3905863306b457c525b4f41bedb9286b362c353f780e657b36a"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-006/eeg/sub-006_task-arithmetic_events.tsv",
+        "bytes": 56469,
+        "sha256": "4df814d83423bd335aa72b16d44e8e913c079bcefd8c7122a7327b43bc6b4971"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-007/eeg/sub-007_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-007/eeg/sub-007_task-arithmetic_eeg.eeg",
+        "bytes": 20559168,
+        "sha256": "a47c94797515eaa4c7b61b0a1fe1bb34df768add0041d2f7ead58c7247fd5448"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-007/eeg/sub-007_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "c12d738fe4a245aa4aab67bdc7fb7cfc3b1c00e61f008852bfc4f5172cf0487d"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-007/eeg/sub-007_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "917b09b15a42c468897b84e70c71d28387239c3b5944220764d964514a0c0c09"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-007/eeg/sub-007_task-arithmetic_events.tsv",
+        "bytes": 61222,
+        "sha256": "ad67daf684f7d9a29aac8800a5fafc25ca321d4198f44a1d1d151b7019e42116"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-008/eeg/sub-008_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-008/eeg/sub-008_task-arithmetic_eeg.eeg",
+        "bytes": 36887616,
+        "sha256": "5427085afcd0d015d8b7cd56069353ae4fb5568d4af5b47a47b11c62a1bc21ae"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-008/eeg/sub-008_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "e53db02a717b64b47602d0c286497fea6c8587549eea7a6e027dd3404dd4fc1d"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-008/eeg/sub-008_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "75ff99cb854484c5b4c1f3f1ef8fae26fc193404c776e8a69318c5b4b7e7b386"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-008/eeg/sub-008_task-arithmetic_events.tsv",
+        "bytes": 132354,
+        "sha256": "69834cace3749a4a9b797978c8137dc459e145a41cfbfa44146e0aa183543f60"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-009/eeg/sub-009_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-009/eeg/sub-009_task-arithmetic_eeg.eeg",
+        "bytes": 20587968,
+        "sha256": "016e3d1d8853f95eb1ebfbceb7b9f8ada9a8332b96bbd5bd20748ad3fdca2a28"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-009/eeg/sub-009_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "2c50d8090cca13b92bb93de591764da5e724624f1da5cde775584a56c68e38bb"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-009/eeg/sub-009_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "6b2e737544d12e9f1830d34381e3e8e873d5eb444c1e9513127c1491c1137b32"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-009/eeg/sub-009_task-arithmetic_events.tsv",
+        "bytes": 44879,
+        "sha256": "e518e7a784bf9b727d320578559d556d53870758c79c9ce682f4c2d972521e96"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-010/eeg/sub-010_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-010/eeg/sub-010_task-arithmetic_eeg.eeg",
+        "bytes": 25668864,
+        "sha256": "57a8f7187894985a72e7c2b74dc75d6d46dfc69b4022d2ed3ad07b5af99598bb"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-010/eeg/sub-010_task-arithmetic_eeg.json",
+        "bytes": 419,
+        "sha256": "515ff7f81af26c666d9b7f5ded8e35d0b6d2cc941fe1ac17ac21b4ca2069e081"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-010/eeg/sub-010_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "2b29dfa1949e36ab2fe5f87e429542b7933c0430bd47ba7717fc034ad437ec01"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-010/eeg/sub-010_task-arithmetic_events.tsv",
+        "bytes": 52977,
+        "sha256": "cfeffc81c8564a3456aad5c5412362ebfcbfaa24b103dfc89a9dab0ff0e3891e"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-011/eeg/sub-011_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-011/eeg/sub-011_task-arithmetic_eeg.eeg",
+        "bytes": 28752192,
+        "sha256": "fa57b8c1be4bfb8155a6651f2a21df2928d0a89bc268f6bd40e25c156521ea5b"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-011/eeg/sub-011_task-arithmetic_eeg.json",
+        "bytes": 419,
+        "sha256": "92c2bb18b42195ff1d92fb1ee934b2757585e4cd4ea0d53b275e5e6afb1bbaf7"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-011/eeg/sub-011_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "a6a8163f44a1c153c79b838e2d45401035c022cef930fcea552c0ff7ea9a7b1a"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-011/eeg/sub-011_task-arithmetic_events.tsv",
+        "bytes": 76272,
+        "sha256": "f9bc838cba6a37d4c098c9c3950d1aabd2ee2ee2a22bc0e3454120acd4c7a82b"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-012/eeg/sub-012_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-012/eeg/sub-012_task-arithmetic_eeg.eeg",
+        "bytes": 19008000,
+        "sha256": "ea31efeb824b75c8eab4e085194ceb4c012e76a148bb82be9141e75eb377d8d0"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-012/eeg/sub-012_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "3b0bbc225d8d23d837c8565702e5f42ecb4a3499742362d447848f62cc413b91"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-012/eeg/sub-012_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "5d09dabc7da094a503871de35c9d533a8d2685ca49cddf8ea2285d9e22c27083"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-012/eeg/sub-012_task-arithmetic_events.tsv",
+        "bytes": 79745,
+        "sha256": "d83456ea5991bb61bf65b173bc11b79e81122ea9d16d5981b78b323b603b9d6a"
+      },
+      {
+        "name": "sub-013/eeg/sub-013_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-013/eeg/sub-013_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-013/eeg/sub-013_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-013/eeg/sub-013_task-arithmetic_eeg.eeg",
+        "bytes": 19248192,
+        "sha256": "ccc5027472ebb3b9389ec3edfd3a14c18a38bc9b5e6eef13c847e8062e243df2"
+      },
+      {
+        "name": "sub-013/eeg/sub-013_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-013/eeg/sub-013_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "5c55a1b6b01f573488def8cd861720b2dcdb3bb63a9d0ff71afd6d5e8300c714"
+      },
+      {
+        "name": "sub-013/eeg/sub-013_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-013/eeg/sub-013_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "9c83dd4e11d3fd6183aa599bccae290263bfb3a149cc909988cb2c7cce5575fb"
+      },
+      {
+        "name": "sub-013/eeg/sub-013_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-013/eeg/sub-013_task-arithmetic_events.tsv",
+        "bytes": 90108,
+        "sha256": "20502b362fd589ff447f6e0b58674d5b3dc7bcb0923caf446230153be54e9599"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-014/eeg/sub-014_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-014/eeg/sub-014_task-arithmetic_eeg.eeg",
+        "bytes": 21420288,
+        "sha256": "00cb56a753208e3d962f5c19dad050e1c842720f1d98dc969f69bccb5ee6551a"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-014/eeg/sub-014_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "eb12f2868e1cfbba9034f216887a84943e763053e3a1f608bdc635006dd12e3a"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-014/eeg/sub-014_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "4e9409015be59be4c736b87187dd3ba306537e752308a5fb6dd254c961ae5d11"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-014/eeg/sub-014_task-arithmetic_events.tsv",
+        "bytes": 53848,
+        "sha256": "39cb7f26205eee7e3a1d88a48e9c9832e4d7c4ba2e54c3aa43238095058ee3b6"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-015/eeg/sub-015_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-015/eeg/sub-015_task-arithmetic_eeg.eeg",
+        "bytes": 19730880,
+        "sha256": "26d26fa5f98c7fbcbe8c68b25ed4be17631e486d64cf8865913db77e73c72d0f"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-015/eeg/sub-015_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "a495b053805f513bb3ad2041493cfa813439b83b9f8b26a966a5dda010f81fa4"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-015/eeg/sub-015_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "99229afb597ec3ddcc67129c0a73aee98d6dee2e64b401a34f2c09d91c757c3e"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-015/eeg/sub-015_task-arithmetic_events.tsv",
+        "bytes": 67459,
+        "sha256": "3fa26d9a6d87a3aba5b3fa766455740388afc0e6a0376cd4d5b4fb65b56fdce6"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-016/eeg/sub-016_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-016/eeg/sub-016_task-arithmetic_eeg.eeg",
+        "bytes": 27324288,
+        "sha256": "5373ba87d8977f7020db12ad5ce9c57a0209311d220324442a69d877036ac414"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-016/eeg/sub-016_task-arithmetic_eeg.json",
+        "bytes": 419,
+        "sha256": "63db6d6895e111e5f609ac8c9068e5e120e44b1fbae231ef66e5b0f8118f3e08"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-016/eeg/sub-016_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "708bb5c1eb482b214b10a5d46a752bc97b05b77e850be3feb35eaaab898b1355"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-016/eeg/sub-016_task-arithmetic_events.tsv",
+        "bytes": 80465,
+        "sha256": "e3bae279118b8e057c4b438f086ad648c013933e5724fcf6fa94e31678924d01"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-018/eeg/sub-018_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-018/eeg/sub-018_task-arithmetic_eeg.eeg",
+        "bytes": 21863808,
+        "sha256": "b07dc3c18b22ca1ed65cb4e87deac0ae8f0601480df61ce4034581320230ed39"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-018/eeg/sub-018_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "7617f437e9be927f9f3f5b0b28df235e7715649eac36a917912ba942037a8670"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-018/eeg/sub-018_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "ff105e533bcba9173d47ee05452543ca31d6377efdc9d8f21c2fef8ecd215c0c"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-018/eeg/sub-018_task-arithmetic_events.tsv",
+        "bytes": 47542,
+        "sha256": "646d37cb9defcb47909076652fe32cad5b88bc562b1c1164e873828291e81f78"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-019/eeg/sub-019_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-019/eeg/sub-019_task-arithmetic_eeg.eeg",
+        "bytes": 20028672,
+        "sha256": "bab9acdbfe20c098eb851da01ba0c611dfb81c5375a8ab1a2c31a3f4c7e4fd8c"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-019/eeg/sub-019_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "5eae4d5b86015dfa8a69987332f6fd382b36c649d3325ab73946ce5d0e51f610"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-019/eeg/sub-019_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "76930ebe2b0a36120eea8aaf0b5cae11032dabed5cfae5771344316c538916b3"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-019/eeg/sub-019_task-arithmetic_events.tsv",
+        "bytes": 60682,
+        "sha256": "f5d20ad5b9567486941d7e3f4bc2f9dd34af4cf1bffce02c02273c8e78ff80aa"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-arithmetic_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-020/eeg/sub-020_task-arithmetic_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-arithmetic_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-020/eeg/sub-020_task-arithmetic_eeg.eeg",
+        "bytes": 19772928,
+        "sha256": "7d2f4ba7a3ea260a41205eb3f2acab17a2f7deb01978d4668b0c93d41a0bf3ca"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-arithmetic_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-020/eeg/sub-020_task-arithmetic_eeg.json",
+        "bytes": 418,
+        "sha256": "8f73fcb5797308ca1e441e8c88e8ac3c9b82b5d33476e674fe298e99ffa5393b"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-arithmetic_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007262/sub-020/eeg/sub-020_task-arithmetic_eeg.vhdr",
+        "bytes": 1131,
+        "sha256": "6f35306010f5f9697302d179b2657a68d9704d8965356203e20d5ea3a0b1751b"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-arithmetic_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007262/b156c6185ba1704107305eb5ab049d090053ddcf/sub-020/eeg/sub-020_task-arithmetic_events.tsv",
+        "bytes": 79413,
+        "sha256": "efaacd8c7e4df3fd2a240fdd591ac1f5123096560643421c0676375f9a214781"
+      }
+    ]
+  },
+  "NBackDifficulty": {
+    "dataset": "ds007169",
+    "source_doi": "10.18112/openneuro.ds007169.v1.0.5",
+    "version": "1.0.5",
+    "commit": "08649287ba6805b268bb24c507cbda533860ace4",
+    "task": "nback",
+    "archive_sha256": {
+      "NBackDifficulty_TRAIN.ts": "c03862d3f3d1431735488289527e28e21b2757bbdd05c23597a3caf307f19688",
+      "NBackDifficulty_id_TRAIN.txt": "4d3f94c1d807a259d4cca3cf709183a0016a8981cace1e6da1f317c15e0feae6",
+      "NBackDifficulty_TEST.ts": "7dad48846b5cc9eb83ed58c754bff011e47911912b687bcecf3d3ed5f5a40985",
+      "NBackDifficulty_id_TEST.txt": "3e0fce8169f743eb02a20fec68d23ab41479354c404f7e8ee144a0224ce41d9c"
+    },
+    "files": [
+      {
+        "name": "participants.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/participants.tsv",
+        "bytes": 575,
+        "sha256": "b6146fd681a517721ba9d1fea1d78b00cc629dc349362df93e75976265f027ae"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-001/eeg/sub-001_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-001/eeg/sub-001_task-nback_eeg.eeg",
+        "bytes": 23004288,
+        "sha256": "3c11cf303edcc5a4b304570cce0649c8effaeed260d58e5f35374fc2401bf8e9"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-001/eeg/sub-001_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "3af51b80ce907894bd0ed7fd0b688ccfcd4927df95729d876b91bee8d0864d32"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-001/eeg/sub-001_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "da6fa3b809a7e4d5deec2d5d32a55350b167b980ee610fffc2c59c403eda46fd"
+      },
+      {
+        "name": "sub-001/eeg/sub-001_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-001/eeg/sub-001_task-nback_events.tsv",
+        "bytes": 96896,
+        "sha256": "b8430487a5d38530868b6e12c855beed10380fe4dd06d672a7c52738d427a559"
+      },
+      {
+        "name": "sub-002/eeg/sub-002_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-002/eeg/sub-002_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-002/eeg/sub-002_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-002/eeg/sub-002_task-nback_eeg.eeg",
+        "bytes": 22831488,
+        "sha256": "efa4596e6e242069294e2ddd2cff2cc53d41f4158fd048a1b7603e5a99857911"
+      },
+      {
+        "name": "sub-002/eeg/sub-002_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-002/eeg/sub-002_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "af729cd9a62e3ff35a69e02ca293c2e24f6dac46f4d90e82a1e773e41b7810bf"
+      },
+      {
+        "name": "sub-002/eeg/sub-002_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-002/eeg/sub-002_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "296c5eddcca51c0c362fb632d1f6462f5cdebe3aab5e202f1c4ae024457ee19a"
+      },
+      {
+        "name": "sub-002/eeg/sub-002_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-002/eeg/sub-002_task-nback_events.tsv",
+        "bytes": 84431,
+        "sha256": "e14d172209b2c63900c33d754620dd567f5fbccbbc318c6f08ae3749e0bf2dd6"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-003/eeg/sub-003_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-003/eeg/sub-003_task-nback_eeg.eeg",
+        "bytes": 23492736,
+        "sha256": "eada2f16948720e3f89266a69229244f0fde7ece85ff9609f87c4e22a687eb17"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-003/eeg/sub-003_task-nback_eeg.json",
+        "bytes": 412,
+        "sha256": "2b5f1b3700abe86b96420853d61bc2d859fc8da4327948bb635849b57789cd18"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-003/eeg/sub-003_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "f929c8af853e657943d29eb367ca3e41a6191f21208fdbd3ea93ead7be45c4d9"
+      },
+      {
+        "name": "sub-003/eeg/sub-003_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-003/eeg/sub-003_task-nback_events.tsv",
+        "bytes": 124807,
+        "sha256": "0b3ddc70898be53bf682e6550470f5420c93bb4e866ed77104876b8367b94e0b"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-004/eeg/sub-004_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-004/eeg/sub-004_task-nback_eeg.eeg",
+        "bytes": 23856192,
+        "sha256": "a010fd514af56e0b6bca631e081635893fb40e4555fd555da3997e85af3b6ad6"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-004/eeg/sub-004_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "3c0a505adef5bb2f541c36d6b1076151adf6cf752472c4dade3a550892bce78f"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-004/eeg/sub-004_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "1e5775331c7a2576b389d8538e64c154e5ae95942c9b9b9b4b7d88a9ee04002b"
+      },
+      {
+        "name": "sub-004/eeg/sub-004_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-004/eeg/sub-004_task-nback_events.tsv",
+        "bytes": 124147,
+        "sha256": "f0cc0e6f4e4901cd28b3b0ca479b63767e26158fe39271e12e201accf7823f19"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-005/eeg/sub-005_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-005/eeg/sub-005_task-nback_eeg.eeg",
+        "bytes": 25128000,
+        "sha256": "7127d758029d5e4d8b1887a648c821112de3672de76f2959b33b0cd73095dcf8"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-005/eeg/sub-005_task-nback_eeg.json",
+        "bytes": 414,
+        "sha256": "f8e7c33d0f8bb4337eb15953964f41829974ec792bce46aeb5f5ef0c62bb41ce"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-005/eeg/sub-005_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "0b71b4e2db0b22828ede1686581ed289689a5fac97a8875e77faa43ec85919dc"
+      },
+      {
+        "name": "sub-005/eeg/sub-005_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-005/eeg/sub-005_task-nback_events.tsv",
+        "bytes": 131375,
+        "sha256": "a63fde8ab95b3bb11970050514fa4a9ccda6da9d9ae1c82d3ee88fccfde190b4"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-006/eeg/sub-006_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-006/eeg/sub-006_task-nback_eeg.eeg",
+        "bytes": 27846144,
+        "sha256": "91406957752a76068fa84ecf4a274dfba01a67cdb998cf81b08ac25e11d4a0d5"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-006/eeg/sub-006_task-nback_eeg.json",
+        "bytes": 414,
+        "sha256": "e15c8d0fe94f0a142bf31a423b163c7f14a09e9b899b326897e30495b71ffcbc"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-006/eeg/sub-006_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "a5a67a00c50b220adca5c8e38ec53e251d8a60107740c95dfb291a1f24a40cad"
+      },
+      {
+        "name": "sub-006/eeg/sub-006_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-006/eeg/sub-006_task-nback_events.tsv",
+        "bytes": 100896,
+        "sha256": "521273d1aedf5d39a13ca5642240d16c6af3d9fe774c28b94aa6f33129f511ee"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-007/eeg/sub-007_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-007/eeg/sub-007_task-nback_eeg.eeg",
+        "bytes": 23495616,
+        "sha256": "638ec0397c894cf221997563fcd769717a68844a6689a355e6593f6960bc3b1e"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-007/eeg/sub-007_task-nback_eeg.json",
+        "bytes": 412,
+        "sha256": "a65e14fa24959c7d96b2ac30e8eb548fac8342897247fd0b075fcf178d49c4cf"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-007/eeg/sub-007_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "819bec0564f488868b6d31a2bed50f836bc1ba791fdc2561553ee4ad802c9e60"
+      },
+      {
+        "name": "sub-007/eeg/sub-007_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-007/eeg/sub-007_task-nback_events.tsv",
+        "bytes": 141654,
+        "sha256": "28aa9aa9c8d55b1ec8b2ad52f094e4405ea428ef782b2f7567166e8333706000"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-008/eeg/sub-008_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-008/eeg/sub-008_task-nback_eeg.eeg",
+        "bytes": 24755904,
+        "sha256": "c86b937ecfed41ee30ddfdaca468de93aba9caff7b0b1eab37ec791293489cac"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-008/eeg/sub-008_task-nback_eeg.json",
+        "bytes": 414,
+        "sha256": "6ba94ebfed4c35d4506b885efec7597d3e46876c6271cf4c2b1a6eea3482d189"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-008/eeg/sub-008_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "cd04e54e5bd9692d61ead0557329b24d30beda1cf9fd1e77c28c00f0acf87f82"
+      },
+      {
+        "name": "sub-008/eeg/sub-008_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-008/eeg/sub-008_task-nback_events.tsv",
+        "bytes": 164560,
+        "sha256": "adf80f16742327d36a28010eee918c847b101bb9317580d7503bffd2219a8bb8"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-009/eeg/sub-009_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-009/eeg/sub-009_task-nback_eeg.eeg",
+        "bytes": 25535808,
+        "sha256": "4338349153499070f31230e13c42ae66feeaf083ca2eb3bbb20be63b53063a88"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-009/eeg/sub-009_task-nback_eeg.json",
+        "bytes": 414,
+        "sha256": "1176a3e372e682bd300e6ce1b986aea06d38ce679f0af4631e1fc3ed6a4432f8"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-009/eeg/sub-009_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "0822a26610c5382c848bdf696b9165fa68a56d0deb5aeaa9fe49f7c598d874bd"
+      },
+      {
+        "name": "sub-009/eeg/sub-009_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-009/eeg/sub-009_task-nback_events.tsv",
+        "bytes": 112091,
+        "sha256": "f745e2b007d711a428e8eea89611589435a5cc47395dcaa5ba2b0ee4b8bbed94"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-010/eeg/sub-010_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-010/eeg/sub-010_task-nback_eeg.eeg",
+        "bytes": 23733504,
+        "sha256": "963a9a0d22af22304808f8e582c8fc614c2d863247f56dde9834552a3bd1bb5c"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-010/eeg/sub-010_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "9f80f854c2dec8a947663e4c1ca56f66abd52ed80ebae70deb76e374d6a1b6eb"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-010/eeg/sub-010_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "7bce995a2bcc4ae06627a56201c34824e460a9e45ab4c0a2282f259b1381d9c0"
+      },
+      {
+        "name": "sub-010/eeg/sub-010_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-010/eeg/sub-010_task-nback_events.tsv",
+        "bytes": 127716,
+        "sha256": "26166a6d60bcd9cf752503a07233ccba2b18b5bb012d58c05754045838a592f3"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-011/eeg/sub-011_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-011/eeg/sub-011_task-nback_eeg.eeg",
+        "bytes": 25860096,
+        "sha256": "f8fb9a6b7c673a98fa350d454107ffd90f83108856f01e11ddf76db749aceb7e"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-011/eeg/sub-011_task-nback_eeg.json",
+        "bytes": 412,
+        "sha256": "1a1cc9977e962416a7d63cada9dc048b8dfcb93c9bafb2502f1f7a28ddd92c1f"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-011/eeg/sub-011_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "5bf284327a093e094f482852017e6f9ac1b1f20c0d009262ec2f4c9ab3c921da"
+      },
+      {
+        "name": "sub-011/eeg/sub-011_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-011/eeg/sub-011_task-nback_events.tsv",
+        "bytes": 189861,
+        "sha256": "f3d702c1f3604eae34e90e8c8b2d3ab16a8a4eb472aec377c3dfb74693c6696d"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-012/eeg/sub-012_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-012/eeg/sub-012_task-nback_eeg.eeg",
+        "bytes": 25812288,
+        "sha256": "dbe0a434b295ca0a68ae70ccaf1e284a669886f871588916ea6befddcf9b95e5"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-012/eeg/sub-012_task-nback_eeg.json",
+        "bytes": 414,
+        "sha256": "900a72f7d9e17c44a939afa21d00982c0674ebceca95a19ce0d95fcc95a0d27f"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-012/eeg/sub-012_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "7c32aa601fe4496a0acd378a417161bd3092036480dc7e43bdf721a7cb8f1623"
+      },
+      {
+        "name": "sub-012/eeg/sub-012_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-012/eeg/sub-012_task-nback_events.tsv",
+        "bytes": 218329,
+        "sha256": "d6f73e634827c10e49b5108528e67c83bb9581442a2a8ad569c44196c6200458"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-014/eeg/sub-014_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-014/eeg/sub-014_task-nback_eeg.eeg",
+        "bytes": 23076288,
+        "sha256": "82fd41d263f3d6182b7b82055ec29fc9fd203c05e69dab911ec4f17f57bd4ffa"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-014/eeg/sub-014_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "5c9c73b7c870179be3602c04232bed430828ef378bccf549d5385aed4449ed3d"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-014/eeg/sub-014_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "7beb5a8d924626c0e5924d4a4b160fbacc006c5f4baa5e4a53ba1f8696c1006c"
+      },
+      {
+        "name": "sub-014/eeg/sub-014_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-014/eeg/sub-014_task-nback_events.tsv",
+        "bytes": 97937,
+        "sha256": "d920b94a2f9040d1f8bd37b5c8e52471615f3ded17f07addee4d6dd7461a765e"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-015/eeg/sub-015_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-015/eeg/sub-015_task-nback_eeg.eeg",
+        "bytes": 24360192,
+        "sha256": "669ce763abc47fa7b7daa68f86c2ae46c18c296f41ba1e73b7a42b7aa747169d"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-015/eeg/sub-015_task-nback_eeg.json",
+        "bytes": 414,
+        "sha256": "0cbe787f97acdf278aa171c339c6caf427b6190027343e156f8f52595e4f7c1c"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-015/eeg/sub-015_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "23c4fa655f010eaa534fc632d7a1e6e08eae395ed854a18e158d00be5b21dd23"
+      },
+      {
+        "name": "sub-015/eeg/sub-015_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-015/eeg/sub-015_task-nback_events.tsv",
+        "bytes": 102602,
+        "sha256": "7f5fb55baccb8d1d7287b06ee6474ba394d0768cfc01536b537ad949cf8a6e7a"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-016/eeg/sub-016_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-016/eeg/sub-016_task-nback_eeg.eeg",
+        "bytes": 23551488,
+        "sha256": "4d2dadbf93a2a4e6ffb6e6557a1283c065a3dd75f43df8167055f462cdbc2a31"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-016/eeg/sub-016_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "e140aab7ddb13573ed5f0368b14c4131d36fdccbf0d635fcccc1cb4d19e11fcb"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-016/eeg/sub-016_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "e08d052a315013b22c223b56cb640a3a5b1af92eda92cb8ed4d048ba9d09e0e9"
+      },
+      {
+        "name": "sub-016/eeg/sub-016_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-016/eeg/sub-016_task-nback_events.tsv",
+        "bytes": 105735,
+        "sha256": "46d802924c4ea1a3ee3297e51752e1f262aa26dfadae650049e28dd188e60487"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-018/eeg/sub-018_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-018/eeg/sub-018_task-nback_eeg.eeg",
+        "bytes": 23664384,
+        "sha256": "81948b5016953e1ebd91293716429324b50341ab88f278639f8c8a9e86627de3"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-018/eeg/sub-018_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "85fed5fedd34d0efc6f7e0ba73c498e8cd113e7111b605aa48ceb3673e1db4b4"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-018/eeg/sub-018_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "c2d3ff491e9e46f2f0b748b1aa270e1e471144d92f46fdc14d807834e6360940"
+      },
+      {
+        "name": "sub-018/eeg/sub-018_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-018/eeg/sub-018_task-nback_events.tsv",
+        "bytes": 91194,
+        "sha256": "a43f0f750646e73cd8beed351f7612be2bf8cec38a21b197251cd1e5efd7869c"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-019/eeg/sub-019_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "28cb373f00a697d907b696bb47bfd92c5c718826e72675c57dcdb38b8335c98a"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-019/eeg/sub-019_task-nback_eeg.eeg",
+        "bytes": 25191936,
+        "sha256": "c2c9787b3b5daae8bb8512e6f0c24dbcf714b7b8d538a00e70089556df6053ad"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-019/eeg/sub-019_task-nback_eeg.json",
+        "bytes": 413,
+        "sha256": "c79af36cd07b949ebd35ee51488d08ac808816796dafe973549c2dd295edc09e"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-019/eeg/sub-019_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "c7600bcda86ec1a3c2cc1c85136a00b479fe9cb1b797dd6034ff2a862b492a52"
+      },
+      {
+        "name": "sub-019/eeg/sub-019_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-019/eeg/sub-019_task-nback_events.tsv",
+        "bytes": 98118,
+        "sha256": "c43ea6cabe224b432a9e4c20364ef0016d90ed67619c6c9e5feb5aa533494358"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-nback_channels.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-020/eeg/sub-020_task-nback_channels.tsv",
+        "bytes": 1439,
+        "sha256": "7c0d4ff05e279b4832c7bc6a5ab2b4099dd08a4d391c2baed02cba6a51d50dd9"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-nback_eeg.eeg",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-020/eeg/sub-020_task-nback_eeg.eeg",
+        "bytes": 24636096,
+        "sha256": "198de2cf50b9eb9271c20e46d94ebd330147bc3fd98c2d0e04a22f67b6ceba90"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-nback_eeg.json",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-020/eeg/sub-020_task-nback_eeg.json",
+        "bytes": 412,
+        "sha256": "1785a1761fe7eb963ba57ff3b0f19a9b2816e24dae545a32394a424d580868b3"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-nback_eeg.vhdr",
+        "url": "https://s3.amazonaws.com/openneuro.org/ds007169/sub-020/eeg/sub-020_task-nback_eeg.vhdr",
+        "bytes": 1121,
+        "sha256": "c322055bb9b0f578c2091d7006013130f7be4b0faf3693a1f6f21430e3bf576d"
+      },
+      {
+        "name": "sub-020/eeg/sub-020_task-nback_events.tsv",
+        "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds007169/08649287ba6805b268bb24c507cbda533860ace4/sub-020/eeg/sub-020_task-nback_events.tsv",
+        "bytes": 119408,
+        "sha256": "93d216915c1e0a2825a4697a83009b571e10109b160d56e1516b981480f14641"
+      }
+    ]
+  }
+}

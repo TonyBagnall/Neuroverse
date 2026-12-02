@@ -372,14 +372,14 @@ def test_compute_league_table_canonical_only_excludes_variants():
     from neuroverse.experiments.tables import compute_league_table
 
     problems = ["p1", "p2", "p3"]
-    canonical_models = ["HC2", "EEGNeX-NB"]
+    canonical_models = ["HC2", "TIDNet-NB"]
     variant_model = "HC2-500-pc"
     frames = {
         "balacc": pd.DataFrame(
             {
                 "HC2": [0.85, 0.85, 0.85],
                 variant_model: [0.84, 0.84, np.nan],
-                "EEGNeX-NB": [0.75, 0.75, 0.75],
+                "TIDNet-NB": [0.75, 0.75, 0.75],
             },
             index=problems,
         )
@@ -395,7 +395,7 @@ def test_compute_league_table_canonical_only_excludes_variants():
     )
     assert all_common == problems[:2]
     assert set(all_tbl["estimator"]) == {*canonical_models, variant_model}
-    assert all_tbl.set_index("estimator").loc["EEGNeX-NB", "mean_rank"] == pytest.approx(3.0)
+    assert all_tbl.set_index("estimator").loc["TIDNet-NB", "mean_rank"] == pytest.approx(3.0)
 
     canon_tbl, canon_common = compute_league_table(
         problems,
@@ -408,7 +408,7 @@ def test_compute_league_table_canonical_only_excludes_variants():
     assert canon_common == problems
     assert list(canon_tbl["estimator"]) == canonical_models
     assert canon_tbl["is_canonical"].all()
-    assert canon_tbl.set_index("estimator").loc["EEGNeX-NB", "mean_rank"] == pytest.approx(2.0)
+    assert canon_tbl.set_index("estimator").loc["TIDNet-NB", "mean_rank"] == pytest.approx(2.0)
 
     head_tbl, head_common = compute_league_table(
         problems,

@@ -144,7 +144,7 @@ OPENNEURO_RELEASES = {
         ref='1.0.0',
         commit='ad78f3db430e636595b1b1c08417492f3067a25e',
         licence='CC0-1.0',
-        name='FuzzySemantics',
+        name='SemanticTargets',
         est_gb=0.9,
     ),
     'internal_attention': dict(

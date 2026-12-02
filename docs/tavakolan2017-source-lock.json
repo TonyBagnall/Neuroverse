@@ -1,0 +1,109 @@
+{
+  "dataset": "ImaginedArmGraspElbow",
+  "source_record_id": "18967205",
+  "source_revision": "Zenodo record 18967205 (verbatim Dryad DOI 10.5061/dryad.6qs86)",
+  "licence": "CC0-1.0",
+  "licence_evidence": "Zenodo API records/18967205 metadata.license.id=cc-zero & Dryad 10.5061/dryad.6qs86 CC0 1.0",
+  "source_urls": [
+    "https://zenodo.org/records/18967205",
+    "https://doi.org/10.5061/dryad.6qs86"
+  ],
+  "files": [
+    {
+      "name": "P01.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P01.zip/content",
+      "bytes": 430910272,
+      "md5": "acdad83ae831bef1e3801c6a8a770722",
+      "checksum": "sha256:cdaa338e65f9094aae672ad562f123ea52750a67f378e8ea9492b016ca6fbf60",
+      "sha256": "cdaa338e65f9094aae672ad562f123ea52750a67f378e8ea9492b016ca6fbf60"
+    },
+    {
+      "name": "P02.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P02.zip/content",
+      "bytes": 437256943,
+      "md5": "4654aedbed3fbe692714f4afd74e87d6",
+      "checksum": "sha256:533582f3fcd064f9f33fd6e6422420fd29618d3e252e55d5fd5c786ebdb01246",
+      "sha256": "533582f3fcd064f9f33fd6e6422420fd29618d3e252e55d5fd5c786ebdb01246"
+    },
+    {
+      "name": "P03.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P03.zip/content",
+      "bytes": 431594509,
+      "md5": "67f8235cb044e1018ada99fd31a74e0e",
+      "checksum": "sha256:d9aedb76e71f1f6ee17c1ff87d3bcb4cd06f2cfe250758ed278ef753c67bf5b9",
+      "sha256": "d9aedb76e71f1f6ee17c1ff87d3bcb4cd06f2cfe250758ed278ef753c67bf5b9"
+    },
+    {
+      "name": "P04.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P04.zip/content",
+      "bytes": 436402714,
+      "md5": "fdbac11e3e4086babd7564100e6b1895",
+      "checksum": "sha256:6f76be7321d929da2ecf07c0a4c469bd4f36cb55c846e93abd44ff6d8eeca645",
+      "sha256": "6f76be7321d929da2ecf07c0a4c469bd4f36cb55c846e93abd44ff6d8eeca645"
+    },
+    {
+      "name": "P05.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P05.zip/content",
+      "bytes": 424397211,
+      "md5": "8203f4dec361d1ece13a72d867f7604b",
+      "checksum": "sha256:6b92b4226d337a5143a61f96ea824e32f6c97e44550f10fc0b4848fbce57b290",
+      "sha256": "6b92b4226d337a5143a61f96ea824e32f6c97e44550f10fc0b4848fbce57b290"
+    },
+    {
+      "name": "P06.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P06.zip/content",
+      "bytes": 427586144,
+      "md5": "6f7ef375cc1e7061846bac90a5bf8b67",
+      "checksum": "sha256:69994b2ce112fd6d3d115102ebce2447f7d1df6a819cb6a6411bae4f3733ee0e",
+      "sha256": "69994b2ce112fd6d3d115102ebce2447f7d1df6a819cb6a6411bae4f3733ee0e"
+    },
+    {
+      "name": "P07.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P07.zip/content",
+      "bytes": 435640686,
+      "md5": "3c8084dcda1ae9841a9cd9f636c3d71e",
+      "checksum": "sha256:759089842633847ebb57d123761a0baf355e98df0e494fc783561f783de389b4",
+      "sha256": "759089842633847ebb57d123761a0baf355e98df0e494fc783561f783de389b4"
+    },
+    {
+      "name": "P08.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P08.zip/content",
+      "bytes": 434970670,
+      "md5": "b5e6b173a5ad5150e0c10d1f7b684957",
+      "checksum": "sha256:849caa7c9243eb6c57101d533dea0788ff7b358e5eae3be15d93c7fc1a4dd433",
+      "sha256": "849caa7c9243eb6c57101d533dea0788ff7b358e5eae3be15d93c7fc1a4dd433"
+    },
+    {
+      "name": "P09.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P09.zip/content",
+      "bytes": 431322303,
+      "md5": "0898d24116735130d340cc28415f2f87",
+      "checksum": "sha256:5e5d683f3c37f2032fe017e7f225a851afbbaf4b6a26c743b0a1befc0aae3a40",
+      "sha256": "5e5d683f3c37f2032fe017e7f225a851afbbaf4b6a26c743b0a1befc0aae3a40"
+    },
+    {
+      "name": "P10.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P10.zip/content",
+      "bytes": 429945879,
+      "md5": "7f881ea973671a1fca15dd83f2b68d9c",
+      "checksum": "sha256:ae846b7ffd2ef71534c1a3e9592bea79aedcc178a5839180df6cf7492a7d6f08",
+      "sha256": "ae846b7ffd2ef71534c1a3e9592bea79aedcc178a5839180df6cf7492a7d6f08"
+    },
+    {
+      "name": "P11.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P11.zip/content",
+      "bytes": 432673260,
+      "md5": "3d6f99f9fc49ba90e3eff9f0858629e7",
+      "checksum": "sha256:2448c13cca0c366ded914ea3870caaf5c67138d63e83c25bdfa90d856764ab56",
+      "sha256": "2448c13cca0c366ded914ea3870caaf5c67138d63e83c25bdfa90d856764ab56"
+    },
+    {
+      "name": "P12.zip",
+      "url": "https://zenodo.org/api/records/18967205/files/P12.zip/content",
+      "bytes": 438110366,
+      "md5": "fcfa225b965f35766151ba0dbe0cef07",
+      "checksum": "sha256:7cb205ae9df877447e8b7f8b180d41c87b41b44ef7517e6e72c30466c0ad4023",
+      "sha256": "7cb205ae9df877447e8b7f8b180d41c87b41b44ef7517e6e72c30466c0ad4023"
+    }
+  ]
+}

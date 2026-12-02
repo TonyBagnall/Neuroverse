@@ -49,6 +49,7 @@ data-import = [
     "certifi>=2025.1.31",
     "h5py>=3.11",
     "pyarrow>=15",
+    "scipy>=1.11",
 ]
 test = [
     "pytest>=7.0",
@@ -77,7 +78,9 @@ neuroverse-results = "neuroverse.results:main"
 include = ["neuroverse*"]
 
 [tool.setuptools.package-data]
+"neuroverse" = ["data/RestingEyeStateDemo/*"]
 "neuroverse.classification" = ["eeg_info.csv"]
+"neuroverse.loading" = ["*.json"]
 
 [project.urls]
 Homepage = "https://github.com/TonyBagnall/Neuroverse"

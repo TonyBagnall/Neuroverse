@@ -1,7 +1,7 @@
 {
-  "dataset": "SleepDeprivation",
+  "dataset": "SleepDeprivationRest",
   "source_key": "sleep_deprivation",
-  "path": "D:\\Data\\EEG\\SleepDeprivation",
+  "path": "D:\\Data\\EEG\\SleepDeprivationRest",
   "train_cases": 3060,
   "test_cases": 1020,
   "subjects": 68,

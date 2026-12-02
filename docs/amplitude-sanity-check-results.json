@@ -20,7 +20,7 @@
   },
   "converted_failures": [
     "CodedSymbols",
-    "CovidSurvivors",
+    "PostCovidRest",
     "FlickerAttention",
     "ImaginedFingers",
     "ImaginedLeftRightHand",
@@ -40,10 +40,10 @@
     "MatchingPennies",
     "MindReading",
     "OpenCloseFist",
-    "PhotoStimulation",
+    "DementiaPhotic",
     "PronouncedSpeech",
-    "ShortIntervalTask",
-    "SitStand",
+    "ParkinsonsShortInterval",
+    "ImaginedSitStand",
     "SongFamiliarity",
     "VisualSpeech"
   ],
@@ -747,7 +747,7 @@
       ]
     },
     {
-      "dataset": "CovidSurvivors",
+      "dataset": "PostCovidRest",
       "category": "converted",
       "passed": false,
       "failed_splits": [
@@ -796,12 +796,12 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\CovidSurvivors\\CovidSurvivors_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\PostCovidRest\\CovidSurvivors_TRAIN.ts",
           "bytes": 2716293828,
           "mtime_ns": 1793722066000000000
         },
         {
-          "path": "D:\\Data\\EEG\\CovidSurvivors\\CovidSurvivors_TEST.ts",
+          "path": "D:\\Data\\EEG\\PostCovidRest\\CovidSurvivors_TEST.ts",
           "bytes": 1203524982,
           "mtime_ns": 1793722092000000000
         }
@@ -1081,7 +1081,7 @@
       ]
     },
     {
-      "dataset": "FuzzySemantics",
+      "dataset": "SemanticTargets",
       "category": "converted",
       "passed": true,
       "failed_splits": [],
@@ -1122,12 +1122,12 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\FuzzySemantics\\FuzzySemantics_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\SemanticTargets\\FuzzySemantics_TRAIN.ts",
           "bytes": 1000163056,
           "mtime_ns": 1794584278000000000
         },
         {
-          "path": "D:\\Data\\EEG\\FuzzySemantics\\FuzzySemantics_TEST.ts",
+          "path": "D:\\Data\\EEG\\SemanticTargets\\FuzzySemantics_TEST.ts",
           "bytes": 363363022,
           "mtime_ns": 1794584278000000000
         }
@@ -3543,7 +3543,7 @@
       ]
     },
     {
-      "dataset": "PsychosisRestFirst",
+      "dataset": "PsychosisRestCohort1",
       "category": "converted",
       "passed": true,
       "failed_splits": [],
@@ -3584,19 +3584,19 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\PsychosisRestFirst\\PsychosisRestFirst_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\PsychosisRestCohort1\\PsychosisRestFirst_TRAIN.ts",
           "bytes": 18718800807,
           "mtime_ns": 1794504648000000000
         },
         {
-          "path": "D:\\Data\\EEG\\PsychosisRestFirst\\PsychosisRestFirst_TEST.ts",
+          "path": "D:\\Data\\EEG\\PsychosisRestCohort1\\PsychosisRestFirst_TEST.ts",
           "bytes": 6428144867,
           "mtime_ns": 1794504648000000000
         }
       ]
     },
     {
-      "dataset": "PsychosisRestSecond",
+      "dataset": "PsychosisRestCohort2",
       "category": "converted",
       "passed": true,
       "failed_splits": [],
@@ -3637,12 +3637,12 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\PsychosisRestSecond\\PsychosisRestSecond_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\PsychosisRestCohort2\\PsychosisRestSecond_TRAIN.ts",
           "bytes": 15266615013,
           "mtime_ns": 1794507130000000000
         },
         {
-          "path": "D:\\Data\\EEG\\PsychosisRestSecond\\PsychosisRestSecond_TEST.ts",
+          "path": "D:\\Data\\EEG\\PsychosisRestCohort2\\PsychosisRestSecond_TEST.ts",
           "bytes": 5523783217,
           "mtime_ns": 1794507130000000000
         }
@@ -3808,7 +3808,7 @@
       ]
     },
     {
-      "dataset": "SleepDeprivation",
+      "dataset": "SleepDeprivationRest",
       "category": "converted",
       "passed": true,
       "failed_splits": [],
@@ -3849,12 +3849,12 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\SleepDeprivation\\SleepDeprivation_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\SleepDeprivationRest\\SleepDeprivation_TRAIN.ts",
           "bytes": 5892790560,
           "mtime_ns": 1794576658000000000
         },
         {
-          "path": "D:\\Data\\EEG\\SleepDeprivation\\SleepDeprivation_TEST.ts",
+          "path": "D:\\Data\\EEG\\SleepDeprivationRest\\SleepDeprivation_TEST.ts",
           "bytes": 1653199270,
           "mtime_ns": 1794576658000000000
         }
@@ -5374,7 +5374,7 @@
       ]
     },
     {
-      "dataset": "LowCost",
+      "dataset": "ImaginedDominantHandRest",
       "category": "paper_original_30",
       "passed": true,
       "failed_splits": [],
@@ -5415,12 +5415,12 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\LowCost\\LowCost_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\ImaginedDominantHandRest\\LowCost_TRAIN.ts",
           "bytes": 63811659,
           "mtime_ns": 1773313402000000000
         },
         {
-          "path": "D:\\Data\\EEG\\LowCost\\LowCost_TEST.ts",
+          "path": "D:\\Data\\EEG\\ImaginedDominantHandRest\\LowCost_TEST.ts",
           "bytes": 63797555,
           "mtime_ns": 1773313394000000000
         }
@@ -5663,7 +5663,7 @@
       ]
     },
     {
-      "dataset": "PhotoStimulation",
+      "dataset": "DementiaPhotic",
       "category": "paper_original_30",
       "passed": false,
       "failed_splits": [
@@ -5712,12 +5712,12 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\PhotoStimulation\\PhotoStimulation_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\DementiaPhotic\\PhotoStimulation_TRAIN.ts",
           "bytes": 131188320,
           "mtime_ns": 1773314290000000000
         },
         {
-          "path": "D:\\Data\\EEG\\PhotoStimulation\\PhotoStimulation_TEST.ts",
+          "path": "D:\\Data\\EEG\\DementiaPhotic\\PhotoStimulation_TEST.ts",
           "bytes": 127712638,
           "mtime_ns": 1773314272000000000
         }
@@ -5891,7 +5891,7 @@
       ]
     },
     {
-      "dataset": "ShortIntervalTask",
+      "dataset": "ParkinsonsShortInterval",
       "category": "paper_original_30",
       "passed": false,
       "failed_splits": [
@@ -5940,19 +5940,19 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\ShortIntervalTask\\ShortIntervalTask_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\ParkinsonsShortInterval\\ShortIntervalTask_TRAIN.ts",
           "bytes": 4069802776,
           "mtime_ns": 1773315544000000000
         },
         {
-          "path": "D:\\Data\\EEG\\ShortIntervalTask\\ShortIntervalTask_TEST.ts",
+          "path": "D:\\Data\\EEG\\ParkinsonsShortInterval\\ShortIntervalTask_TEST.ts",
           "bytes": 2749225140,
           "mtime_ns": 1773315908000000000
         }
       ]
     },
     {
-      "dataset": "SitStand",
+      "dataset": "ImaginedSitStand",
       "category": "paper_original_30",
       "passed": false,
       "failed_splits": [
@@ -6001,12 +6001,12 @@
       },
       "source_files": [
         {
-          "path": "D:\\Data\\EEG\\SitStand\\SitStand_TRAIN.ts",
+          "path": "D:\\Data\\EEG\\ImaginedSitStand\\SitStand_TRAIN.ts",
           "bytes": 1552525198,
           "mtime_ns": 1773316254000000000
         },
         {
-          "path": "D:\\Data\\EEG\\SitStand\\SitStand_TEST.ts",
+          "path": "D:\\Data\\EEG\\ImaginedSitStand\\SitStand_TEST.ts",
           "bytes": 1556033682,
           "mtime_ns": 1773316474000000000
         }

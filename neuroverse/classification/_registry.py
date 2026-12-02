@@ -31,7 +31,8 @@ __all__ = ["PAPER_CLASSIFIERS", "RESULTS_NAMES", "get_classifier", "resolve_name
 import os
 from pathlib import Path
 
-from neuroverse.classification._eeg_info import eeg_info, train_groups
+from neuroverse.classification._eeg_info import EEGInfo, eeg_info, train_groups
+from neuroverse.loading import SourceProblem
 
 #: name -> (sub-package, results directory name in tsml-eval / Neuroverse results)
 PAPER_CLASSIFIERS: dict[str, tuple[str, str]] = {
@@ -93,7 +94,7 @@ def _weights(name, weights_dir):
 
 def get_classifier(
     name: str,
-    problem: str | None = None,
+    problem: str | SourceProblem | None = None,
     data_path: str | os.PathLike | None = None,
     weights_dir: str | os.PathLike | None = None,
     random_state: int | None = 0,
@@ -108,10 +109,10 @@ def get_classifier(
     name : str
         A key of ``PAPER_CLASSIFIERS`` (e.g. ``"TS-LR"``) or its results directory
         name (e.g. ``"TSLR-NB"``).
-    problem : str or None
-        Neuroverse problem name. Required by every EEG classifier (all but the four
-        time series classifiers), which need the sampling rate and, for some,
-        channel names, units and training subject IDs.
+    problem : str, SourceProblem or None
+        Neuroverse problem name or a problem built by ``load_problem``. EEG
+        classifiers require problem metadata. A SourceProblem supplies the
+        sampling rate, channel names, units and subject IDs from conversion.
     data_path : path or None
         Directory holding the problems, for the ``_id_TRAIN.txt`` subject IDs.
         Defaults to ``$NEUROVERSE_DATA_PATH`` or ``D:/Data/EEG``.
@@ -130,9 +131,15 @@ def get_classifier(
     family = PAPER_CLASSIFIERS[name][0]
     info = None
     if family != "time_series":
-        if problem is None:
+        if isinstance(problem, SourceProblem):
+            info = EEGInfo(
+                problem.name, problem.sfreq, problem.input_units,
+                problem.ch_names, problem.n_timepoints,
+            )
+        elif problem is None:
             raise ValueError(f"{name} needs the problem name for its EEG metadata.")
-        info = eeg_info(problem)
+        else:
+            info = eeg_info(problem)
 
     if family == "time_series":
         from neuroverse.classification import time_series as ts
@@ -164,7 +171,11 @@ def get_classifier(
         }[name]
         return est(**{"sfreq": info.sfreq, "random_state": random_state, "n_jobs": n_jobs, **overrides})
 
-    groups = train_groups(problem, data_path)
+    groups = (
+        list(problem.train.subject_ids)
+        if isinstance(problem, SourceProblem)
+        else train_groups(problem, data_path)
+    )
     if family == "deep_learning":
         from neuroverse.classification.deep_learning import NeuralBenchDeepClassifier
 

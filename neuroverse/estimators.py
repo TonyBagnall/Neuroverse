@@ -8,14 +8,16 @@ An estimator's name here matches its column in ``results/neuroverse/<metric>.csv
 (or its directory name in Multiverse per-estimator layout). Three nested tiers
 organise the active benchmark classifiers:
 
-1. :data:`HEADLINE_ESTIMATORS` (12 classifiers): primary TSML + Tabular
-   representatives shown by default on the headline 30/30/30 leaderboard
-   (``HC2``, ``Arsenal``, ``MRHydra``, ``QUANT``, ``DrCIF``, ``STC``, ``RDST``,
-   ``TDE``, ``Catch22``, ``FreshPRINCE``, ``InceptionTime``, ``RotationForest``).
-2. :data:`CANONICAL_ESTIMATORS` (81 distinct classifiers): expanded benchmark
+1. :data:`HEADLINE_ESTIMATORS` (16 classifiers): primary study selection
+   grouped evenly across four paradigms (4 General TSML: ``HC2``, ``Arsenal``,
+   ``STC``, ``DrCIF``; 4 EEG Classical: ``CoSpectraLR-NB``, ``XdawnTSLR-NB``,
+   ``TSLR-NB``, ``DE-LR``; 4 EEG Supervised DL: ``EEGNeX-NB``, ``TMSANet-NB``,
+   ``TCFormer-NB``, ``GCNsNet-NB``; 4 EEG Foundation: ``LaBraM-FT``,
+   ``CBraMod-FT``, ``REVE-FT``, ``LUNA-FT``).
+2. :data:`CANONICAL_ESTIMATORS` (86 distinct classifiers): expanded benchmark
    pool spanning General TSML, EEG Classical, EEG Supervised DL, EEG Foundation,
    and Tabular baselines without counting preprocessing or control clones twice.
-3. :data:`BAKEOFF_ESTIMATORS` (109 configurations): all evaluated configurations
+3. :data:`BAKEOFF_ESTIMATORS` (118 configurations): all evaluated configurations
    including band-pass, covariance-shrinkage, tree-count, linear-probe, and
    random-weight controls (:data:`VARIANT_ESTIMATORS`).
 """
@@ -76,20 +78,25 @@ TSML_FAMILIES = {
     "Tabular": "Flattened-channel standard tabular classifiers",
 }
 
-#: The 12 headline classifiers shown on the primary 30/30/30 leaderboard.
+#: The 16 primary-study classifiers (4 per paradigm across TSML, EEG Classical,
+#: EEG Supervised DL, and EEG Foundation), matching ``t_classifiers.tex``.
 HEADLINE_ESTIMATORS: list[str] = [
     "HC2",
     "Arsenal",
-    "MRHydra",
-    "QUANT",
-    "DrCIF",
     "STC",
-    "RDST",
-    "TDE",
-    "Catch22",
-    "FreshPRINCE",
-    "InceptionTime",
-    "RotationForest",
+    "DrCIF",
+    "CoSpectraLR-NB",
+    "XdawnTSLR-NB",
+    "TSLR-NB",
+    "DE-LR",
+    "EEGNeX-NB",
+    "TMSANet-NB",
+    "TCFormer-NB",
+    "GCNsNet-NB",
+    "LaBraM-FT",
+    "CBraMod-FT",
+    "REVE-FT",
+    "LUNA-FT",
 ]
 _HEADLINE_SET: frozenset[str] = frozenset(HEADLINE_ESTIMATORS)
 
@@ -99,10 +106,11 @@ ESTIMATOR_ALIASES: dict[str, str] = {
     "DrCIF-500": "DrCIF",
     "STC-aeon": "STC",
     "IT": "InceptionTime",
+    "LaBraM-FT-mid16": "LaBraM-FT",
 }
 
 # Non-canonical preprocessing, tree-count, frozen-probe, or ablation variants
-# among the 109 active configurations (leaving 81 canonical distinct classifiers).
+# among the 118 active configurations (leaving 86 canonical distinct classifiers).
 _NON_CANONICAL_BAKEOFF: frozenset[str] = frozenset(
     {
         "HC2-500-pc",
@@ -113,6 +121,10 @@ _NON_CANONICAL_BAKEOFF: frozenset[str] = frozenset(
         "LaBraM",
         "LaBraM-random",
         "LaBraM-FT-random",
+        "REVE-FT-random",
+        "LUNA-FT-random",
+        "EEGPT-FT-random",
+        "BIOT-FT-random",
         "CSP+LDA",
         "CSP+LDA-BP140",
         "CSP+LDA-BP830",
@@ -209,7 +221,7 @@ _REGISTRY: dict[str, tuple[str, str, str, str, str, bool, bool, str]] = {
         "Multivariate Light Inception with Boosting and depthwise convolutions",
     ),
 
-    # --- EEG Foundation Models & Controls (2 canonical; 8 active configurations) ---
+    # --- EEG Foundation Models & Controls (4 canonical; 12 active configurations) ---
     "CBraMod-FT": (
         "EEG-FM", "DeepLearning", "EEG-FM", "CBraMod", "aeon-neuro (Foundation)", False, True,
         "Criss-cross Brain Foundation Model end-to-end fine-tuned patch transformer",
@@ -241,6 +253,38 @@ _REGISTRY: dict[str, tuple[str, str, str, str, str, bool, bool, str]] = {
     "LaBraM-random": (
         "EEG-FM", "DeepLearning", "EEG-FM", "LaBraM", "aeon-neuro (Foundation)", True, True,
         "LaBraM architecture linear probe from random weights (no pretraining control)",
+    ),
+    "REVE-FT": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "REVE", "aeon-neuro (Foundation)", False, True,
+        "REVE Base end-to-end fine-tuned 4D spatial-temporal positional transformer",
+    ),
+    "REVE-FT-random": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "REVE", "aeon-neuro (Foundation)", True, True,
+        "REVE Base fine-tuned from random weights (no pretraining control)",
+    ),
+    "LUNA-FT": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "LUNA", "aeon-neuro (Foundation)", False, True,
+        "LUNA Base end-to-end fine-tuned topology-agnostic learned-query transformer",
+    ),
+    "LUNA-FT-random": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "LUNA", "aeon-neuro (Foundation)", True, True,
+        "LUNA Base fine-tuned from random weights (no pretraining control)",
+    ),
+    "EEGPT-FT": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "EEGPT", "aeon-neuro (Foundation)", False, True,
+        "EEGPT Large end-to-end fine-tuned dual alignment and masked-reconstruction transformer",
+    ),
+    "EEGPT-FT-random": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "EEGPT", "aeon-neuro (Foundation)", True, True,
+        "EEGPT Large fine-tuned from random weights (no pretraining control)",
+    ),
+    "BIOT-FT": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "BIOT", "aeon-neuro (Foundation)", False, True,
+        "BIOT end-to-end fine-tuned spectral-patch linear-attention biosignal transformer",
+    ),
+    "BIOT-FT-random": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "BIOT", "aeon-neuro (Foundation)", True, True,
+        "BIOT fine-tuned from random weights (no pretraining control)",
     ),
 
     # --- EEG Supervised Deep Learning: Braindecode / aeon-neuro (33 active) ---
@@ -287,6 +331,10 @@ _REGISTRY: dict[str, tuple[str, str, str, str, str, bool, bool, str]] = {
     "EEGITNet-NB": (
         "EEG-DL", "DeepLearning", "EEG-DL", "EEGITNet", "aeon-neuro (Braindecode)", False, True,
         "Inception + dilated Temporal Convolutional Network for EEG",
+    ),
+    "EEGMiner-NB": (
+        "EEG-DL", "DeepLearning", "EEG-DL", "EEGMiner", "aeon-neuro (Braindecode)", False, True,
+        "Learnable generalised Gaussian filter-bank covariance network",
     ),
     "EEGNet-NB": (
         "EEG-DL", "DeepLearning", "EEG-DL", "EEGNet", "aeon-neuro (Braindecode)", False, True,
@@ -638,19 +686,19 @@ ESTIMATORS: dict[str, tuple[str, str, str]] = {
     for name, (_, _, leg_fam, _, lib, _, _, desc) in _REGISTRY.items()
 }
 
-#: All 109 classifier configurations stored in the wide result CSVs.
+#: All 118 classifier configurations stored in the wide result CSVs.
 BAKEOFF_ESTIMATORS: list[str] = sorted(
     (name for name, meta in ESTIMATOR_METADATA.items() if meta["in_bakeoff"]),
     key=str.lower,
 )
 
-#: The 81 distinct canonical classifiers ranked on the expanded leaderboard.
+#: The 86 distinct canonical classifiers ranked on the expanded leaderboard.
 CANONICAL_ESTIMATORS: list[str] = sorted(
     (name for name, meta in ESTIMATOR_METADATA.items() if meta["is_canonical"]),
     key=str.lower,
 )
 
-#: The 28 preprocessing, tree-count, probe, and random-weight ablation variants.
+#: The 32 preprocessing, tree-count, probe, and random-weight ablation variants.
 VARIANT_ESTIMATORS: list[str] = sorted(
     (
         name

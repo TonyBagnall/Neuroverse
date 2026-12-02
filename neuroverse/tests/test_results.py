@@ -84,6 +84,7 @@ def test_load_results_long_league_and_paper2026_formats():
         float(wide_balacc.loc[sample_row["dataset"], sample_row["estimator"]]),
     )
 
+    core_wide = load_results(metric="balacc", split="core90", estimators="headline")
     league_df = load_results(
         metric="balacc",
         split="core90",
@@ -92,8 +93,9 @@ def test_load_results_long_league_and_paper2026_formats():
         league_mode="available",
     )
     assert isinstance(league_df, pd.DataFrame)
-    assert set(league_df["estimator"]) == set(HEADLINE_ESTIMATORS)
-    assert list(league_df["position"]) == list(range(1, len(HEADLINE_ESTIMATORS) + 1))
+    evaluated_headline = set(core_wide.columns[core_wide.notna().any(axis=0)])
+    assert set(league_df["estimator"]) == evaluated_headline
+    assert list(league_df["position"]) == list(range(1, len(evaluated_headline) + 1))
     assert league_df["mean_rank"].is_monotonic_increasing
 
     paper_df = load_results(metric="balacc", split="paper2026", estimators="headline")

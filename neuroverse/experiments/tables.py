@@ -55,6 +55,7 @@ import pandas as pd
 
 from neuroverse.experiments._dashboard import (
     _build_payload,
+    cognitive_30_tables,
     compute_league_table,
     full_domain_tables_markdown,
     study_leaderboard_markdown,
@@ -201,12 +202,14 @@ def load_metric(
         Score per dataset, averaged over resamples where there is more than one.
         Named after the estimator, with missing datasets omitted.
     """
+    from neuroverse.datasets import LEGACY_DATASET_NAMES
+
     results_dir = Path(results_dir)
     wide_path = results_dir / f"{metric}.csv"
     wide = pd.read_csv(wide_path, index_col=0) if wide_path.is_file() else None
     if wide is not None and estimator in wide.columns:
         series = wide[estimator].dropna().astype(float)
-        series.index = series.index.astype(str)
+        series.index = series.index.astype(str).map(lambda s: LEGACY_DATASET_NAMES.get(s, s))
         series.index.name = "dataset"
         series.name = estimator
         return series
@@ -215,7 +218,7 @@ def load_metric(
     if path.is_file():
         frame = pd.read_csv(path, index_col=0)
         series = frame.mean(axis=1)
-        series.index = series.index.astype(str)
+        series.index = series.index.astype(str).map(lambda s: LEGACY_DATASET_NAMES.get(s, s))
         series.index.name = "dataset"
         series.name = estimator
         return series
@@ -226,7 +229,7 @@ def load_metric(
     if resolved != estimator:
         if wide is not None and resolved in wide.columns:
             series = wide[resolved].dropna().astype(float)
-            series.index = series.index.astype(str)
+            series.index = series.index.astype(str).map(lambda s: LEGACY_DATASET_NAMES.get(s, s))
             series.index.name = "dataset"
             series.name = estimator
             return series
@@ -234,7 +237,7 @@ def load_metric(
         if alt_path.is_file():
             frame = pd.read_csv(alt_path, index_col=0)
             series = frame.mean(axis=1)
-            series.index = series.index.astype(str)
+            series.index = series.index.astype(str).map(lambda s: LEGACY_DATASET_NAMES.get(s, s))
             series.index.name = "dataset"
             series.name = estimator
             return series
@@ -1326,7 +1329,7 @@ def main() -> None:
     if write_markdown_table(readme, readme_md, marker="LEADERBOARD"):
         print(f"updated LEADERBOARD block in {readme}")
 
-    from neuroverse.datasets import metadata_markdown
+    from neuroverse.datasets import core_90_markdown, metadata_markdown
     from neuroverse.estimators import estimator_markdown
 
     docs = readme.parent / "docs"
@@ -1335,7 +1338,18 @@ def main() -> None:
         if write_markdown_table(docs / "leaderboard.md", domain_md, marker="LEADERBOARD_BY_TYPE"):
             print(f"updated LEADERBOARD_BY_TYPE block in {docs / 'leaderboard.md'}")
 
+    cog_md, cog_sum_df, cog_acc_df = cognitive_30_tables(frames)
+    cog_md_path = docs / "cognitive-30-results.md"
+    cog_md_path.write_text(cog_md, encoding="utf-8")
+    print(f"wrote {'cog30_md':12s}: {cog_md_path}")
+    cog_sum_df.to_csv(DEFAULT_RESULTS_DIR / "cognitive_30_summary.csv", index=False, float_format="%.6f")
+    cog_acc_df.to_csv(DEFAULT_RESULTS_DIR / "cognitive_30_accuracy.csv", float_format="%.6f")
+    print(f"wrote {'cog30_csvs':12s}: {DEFAULT_RESULTS_DIR / 'cognitive_30_summary.csv'}")
+
     write_markdown_table(docs / "datasets.md", metadata_markdown(), marker="DATASETS")
+    core_90_path = docs / "core-90-datasets.md"
+    core_90_path.write_text(core_90_markdown(), encoding="utf-8")
+    print(f"wrote {'core90_md':12s}: {core_90_path}")
     write_markdown_table(
         docs / "evaluation.md", estimator_markdown(active_only=True), marker="ESTIMATORS"
     )

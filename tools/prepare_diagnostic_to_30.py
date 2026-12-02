@@ -65,8 +65,8 @@ PHASE1_ORDER = [
 
 DATASET_NAMES = {
     'albrecht2019': 'SchizophreniaConflict',
-    'pardogarcia2026': 'StrokeMotorImagery',
-    'ds004595': 'AlcoholBandit',
+    'pardogarcia2026': 'StrokeHandCues',
+    'ds004595': 'AlcoholUseBandit',
     'siena': 'AdultSeizures',
     'ds007605': 'PostCovidVigilance',
     'ds004000': 'SchizophreniaUltimatum',
@@ -1008,7 +1008,7 @@ def albrecht2019_records(cache: Path, spec: dict):
 
 
 # ---------------------------------------------------------------------------
-# #2 StrokeMotorImagery (Pardo-Garcia et al., 2026; Zenodo 19599466)
+# #2 StrokeHandCues (Pardo-Garcia et al., 2026; Zenodo 19599466)
 # ---------------------------------------------------------------------------
 def bootstrap_pardogarcia2026(cache: Path) -> tuple[dict, list[dict]]:
     cache.mkdir(parents=True, exist_ok=True)
@@ -1177,7 +1177,7 @@ def pardogarcia2026_records(cache: Path, spec: dict):
 
 
 # ---------------------------------------------------------------------------
-# #3 AlcoholBandit (OpenNeuro ds004595 v1.0.0)
+# #3 AlcoholUseBandit (OpenNeuro ds004595 v1.0.0)
 # ---------------------------------------------------------------------------
 def ds004595_records(cache: Path, spec: dict):
     receipt = json.loads((cache / 'download-receipt.json').read_text(encoding='utf-8'))

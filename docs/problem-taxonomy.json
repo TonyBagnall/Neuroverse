@@ -1,19 +1,26 @@
 {
-  "as_of": "2026-11-15",
+  "as_of": "2026-11-18",
   "selection": "eeg_114.txt",
-  "selected_problems": 114,
-  "registered_problems": 125,
+  "selected_problems": 115,
+  "registered_problems": 133,
   "registered_not_selected": [
     "Blink",
     "ButtonPress",
+    "ClinicalSleepStages",
     "EpilepticSeizures",
+    "EyesOpenShut",
     "FaceDetection",
+    "FeedbackButton",
     "FibroLiverpool",
     "FibroUEA",
     "HandMovementDirection",
+    "ImaginedLeftRightHandRest",
+    "ImaginedRightHandFeetRest",
+    "LongIntervalTask",
     "MatchWords",
     "MindReading",
     "MotorImagery",
+    "NBackAudioCondition",
     "Sleep"
   ],
   "count_unit": "Classification problems, not independent studies, cohorts or source recordings",
@@ -21,8 +28,8 @@
   "counts": [
     {
       "category": "Clinical and physiological states",
-      "all_selected": 32,
-      "scalp_eeg": 32
+      "all_selected": 30,
+      "scalp_eeg": 30
     },
     {
       "category": "Brain-computer interfaces",
@@ -31,13 +38,13 @@
     },
     {
       "category": "Cognitive and affective states",
-      "all_selected": 28,
-      "scalp_eeg": 28
+      "all_selected": 30,
+      "scalp_eeg": 30
     },
     {
       "category": "Behaviour and activity",
-      "all_selected": 3,
-      "scalp_eeg": 3
+      "all_selected": 2,
+      "scalp_eeg": 2
     },
     {
       "category": "Individual differences",
@@ -46,7 +53,7 @@
     }
   ],
   "modalities": {
-    "scalp EEG": 114,
+    "scalp EEG": 113,
     "MEG": 0,
     "ECoG": 0
   },
@@ -57,7 +64,12 @@
       "subclass": "ERP / P300 target detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Attended versus unattended flashes in ALS participants; not ALS diagnosis."
+      "notes": "Attended versus unattended flashes in ALS participants; not ALS diagnosis.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
     },
     {
       "problem": "AcuteTBIVisualMemory",
@@ -65,7 +77,22 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Sub-acute mild TBI (3-14 days post-injury with LOC) versus matched healthy controls during Session 1 change-detection visual working memory (Cavanagh et al., ds003523; shared baseline cohort with TBIAuditoryOddball, separate task recordings)."
+      "notes": "Sub-acute mild TBI (3-14 days post-injury with LOC) versus matched healthy controls during Session 1 change-detection visual working memory (Cavanagh et al., ds003523; shared baseline cohort with TBIAuditoryOddball, separate task recordings).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "unm_tbi_cbrr",
+      "family": "Clinical",
+      "bci_type": ""
+    },
+    {
+      "problem": "AdultADHDAttention",
+      "family": "Clinical",
+      "bci_type": "",
+      "domain": "Med",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "notes": "ATTLAPSE Zenodo 21472774; 56 adults (28 medication-naive ADHD vs 28 controls), 64 ch BioSemi @ 512 Hz, 1.5 s SART stimulus_no_go targets"
     },
     {
       "problem": "AdultSeizures",
@@ -73,7 +100,12 @@
       "subclass": "Seizure detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Focal ictal seizure versus matched interictal non-seizure 4.0 s scalp EEG windows across 14 adult epilepsy patients (Detti et al., PhysioNet siena-scalp-eeg v1.0.0; activated fallback for duplicate Cavanagh2019)."
+      "notes": "Focal ictal seizure versus matched interictal non-seizure 4.0 s scalp EEG windows across 14 adult epilepsy patients (Detti et al., PhysioNet siena-scalp-eeg v1.0.0; activated fallback for duplicate Cavanagh2019).",
+      "recording_type": "other",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "AffectiveMusic",
@@ -81,15 +113,25 @@
       "subclass": "Emotion",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-quadrant circumplex music emotion from self-rated pleasantness (Q800) and energy (Q801) across 4.0 s windows (Daly et al., ds002721)."
+      "notes": "4-quadrant circumplex music emotion from self-rated pleasantness (Q800) and energy (Q801) across 4.0 s windows (Daly et al., ds002721).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
-      "problem": "AlcoholBandit",
+      "problem": "AlcoholUseBandit",
       "category": "Clinical and physiological states",
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Alcohol use disorder (AUD) versus non-AUD control cohort during a three-armed bandit task (ds004595 v1.0.0); clinical cohort target."
+      "notes": "Alcohol use disorder (AUD) versus non-AUD control cohort during a three-armed bandit task (ds004595 v1.0.0); clinical cohort target.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "Alzheimers",
@@ -97,7 +139,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "resting",
+      "eyes_condition": "closed",
+      "shared_cohort": "ahepa_dementia",
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "AlzheimersAuditory",
@@ -105,7 +152,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "ArithmeticDifficulty",
@@ -113,7 +165,12 @@
       "subclass": "Workload / joint task condition",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "7-level Q-value mental arithmetic difficulty on 6.0 s stimulus-locked epochs (Barras & Booth, ds007262; shared cohort with NBackDifficulty)."
+      "notes": "7-level Q-value mental arithmetic difficulty on 6.0 s stimulus-locked epochs (Barras & Booth, ds007262; shared cohort with NBackDifficulty).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "hull_cognitive_workload",
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "ArmCoordination",
@@ -121,7 +178,12 @@
       "subclass": "Motor execution",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ME"
     },
     {
       "problem": "ArmMovements",
@@ -129,7 +191,12 @@
       "subclass": "Motor execution",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "ofner2017_upper_limb",
+      "family": "BCI",
+      "bci_type": "ME"
     },
     {
       "problem": "AuditoryDeviance",
@@ -137,7 +204,12 @@
       "subclass": "Attention and sensory deviance",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Passive auditory oddball mismatch negativity (MMN): 70 dB deviant versus preceding 80 dB standard tones (Kappenman et al. ERP CORE, ds003064; shared 40-subject cohort with WordRelatedness, FaceStimuli, and SpatialAttention)."
+      "notes": "Passive auditory oddball mismatch negativity (MMN): 70 dB deviant versus preceding 80 dB standard tones (Kappenman et al. ERP CORE, ds003064; shared 40-subject cohort with WordRelatedness, FaceStimuli, and SpatialAttention).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "erp_core",
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "BanditGambling",
@@ -145,7 +217,12 @@
       "subclass": "Reward and feedback valuation",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "3-armed oscillating-reward bandit win versus loss feedback epochs (Cavanagh et al., ds003458)."
+      "notes": "3-armed oscillating-reward bandit win versus loss feedback epochs (Cavanagh et al., ds003458).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "ChildhoodSeizures",
@@ -153,15 +230,12 @@
       "subclass": "Seizure detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
-    },
-    {
-      "problem": "ClinicalSleepStages",
-      "category": "Clinical and physiological states",
-      "subclass": "Sleep staging",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "other",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "CodedFlickerTargets",
@@ -169,7 +243,12 @@
       "subclass": "Code-modulated VEP",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "VEP"
     },
     {
       "problem": "CodedSymbols",
@@ -177,7 +256,12 @@
       "subclass": "Code-modulated VEP",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "VEP"
     },
     {
       "problem": "CognitiveLoadTasks",
@@ -185,23 +269,35 @@
       "subclass": "Workload / joint task condition",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-level protocol-induced cognitive load (neutral, low, medium, high) across Stroop and mental arithmetic tasks (CLATEEG26)."
+      "notes": "4-level protocol-induced cognitive load (neutral, low, medium, high) across Stroop and mental arithmetic tasks (CLATEEG26).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
-      "problem": "CovidSurvivors",
+      "problem": "DementiaPhotic",
       "category": "Clinical and physiological states",
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "COVID-survivor versus close-contact cohort membership; not current disease diagnosis."
+      "notes": "",
+      "recording_type": "other",
+      "eyes_condition": null,
+      "shared_cohort": "ahepa_dementia",
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
-      "problem": "EyesOpenShut",
-      "category": "Clinical and physiological states",
-      "subclass": "Physiological eye state",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "problem": "DepressionRest",
+      "family": "Clinical",
+      "bci_type": "",
+      "domain": "Med",
+      "recording_type": "resting",
+      "eyes_condition": "mixed",
+      "shared_cohort": null,
+      "notes": "OpenNeuro ds003478 v1.1.0; 121 participants (75 low BDI <= 7 vs 46 high BDI >= 13), 63 ch Neuroscan @ 500 Hz, 30 native 2.0 s DMDX triggers"
     },
     {
       "problem": "FaceStimuli",
@@ -209,7 +305,12 @@
       "subclass": "Visual perception",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-class visual object and face perception (N170: faces, cars, scrambled faces, scrambled cars; Kappenman et al. ERP CORE, ds003061; shared 40-subject cohort with WordRelatedness, AuditoryDeviance, and SpatialAttention)."
+      "notes": "4-class visual object and face perception (N170: faces, cars, scrambled faces, scrambled cars; Kappenman et al. ERP CORE, ds003061; shared 40-subject cohort with WordRelatedness, AuditoryDeviance, and SpatialAttention).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "erp_core",
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "FamilialAlzheimersRest",
@@ -217,15 +318,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Asymptomatic PSEN1-E280A autosomal-dominant familial Alzheimer's mutation carriers versus matched non-carrier family controls during eyes-closed resting EEG (Antioquia kindred, OpenNeuro ds007427 v1.0.2; open-access replacement for restricted FibroUEA)."
-    },
-    {
-      "problem": "FeedbackButton",
-      "category": "Behaviour and activity",
-      "subclass": "Movement intention",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Press/no-press target in prompt-period windows ending before press; original acquisition provenance unresolved."
+      "notes": "Asymptomatic PSEN1-E280A autosomal-dominant familial Alzheimer's mutation carriers versus matched non-carrier family controls during eyes-closed resting EEG (Antioquia kindred, OpenNeuro ds007427 v1.0.2; open-access replacement for restricted FibroUEA).",
+      "recording_type": "resting",
+      "eyes_condition": "closed",
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "FeetHands",
@@ -233,7 +331,12 @@
       "subclass": "Motor execution",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "eegmmidb",
+      "family": "BCI",
+      "bci_type": "ME"
     },
     {
       "problem": "FingerMovements",
@@ -241,7 +344,12 @@
       "subclass": "Movement intention",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ME"
     },
     {
       "problem": "FlankerConflict",
@@ -249,7 +357,12 @@
       "subclass": "Cognitive control and conflict",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "6-class lexicality by orthographic flanker interference (words and pseudowords with no, same, or different flankers; Holcomb & Emmorey Flankers-NEAR, ds005866)."
+      "notes": "6-class lexicality by orthographic flanker interference (words and pseudowords with no, same, or different flankers; Holcomb & Emmorey Flankers-NEAR, ds005866).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "FlickerAttention",
@@ -257,7 +370,12 @@
       "subclass": "SSVEP",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "VEP"
     },
     {
       "problem": "FlickerSymbols",
@@ -265,7 +383,12 @@
       "subclass": "SSVEP",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "VEP"
     },
     {
       "problem": "FlickerTargets",
@@ -273,15 +396,12 @@
       "subclass": "SSVEP",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
-    },
-    {
-      "problem": "FuzzySemantics",
-      "category": "Cognitive and affective states",
-      "subclass": "Semantic processing",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Fuzzy natural-reading semantic target versus non-target words during rapid serial visual presentation (TMNRED, ds005383)."
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "VEP"
     },
     {
       "problem": "GameTargets",
@@ -289,7 +409,38 @@
       "subclass": "ERP / P300 target detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
+    },
+    {
+      "problem": "HaaglandenSleepStages",
+      "category": "Clinical and physiological states",
+      "subclass": "Sleep staging",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "5-class AASM clinical sleep staging (Wake, N1, N2, N3, REM on central 10.0 s windows of scored 30 s epochs) across 151 adult sleep-disorder patients (Alvarez-Estevez & Rijsman 2021, PhysioNet hmc-sleep-staging v1.1, CC-BY-4.0; tractable open-access replacement for ClinicalSleepStages).",
+      "recording_type": "sleep",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Sleep",
+      "bci_type": ""
+    },
+    {
+      "problem": "IllusoryMovement",
+      "category": "Cognitive and affective states",
+      "subclass": "Somatosensory perception",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "Binary somatosensory kinesthetic illusion classification (wrist-flexor tendon vibration eliciting illusory movement versus control bone vibration) across 20 healthy participants (Schneider et al. 2021, OpenNeuro ds003343 v2.0.1; multi-subject replacement for unresolved-provenance FeedbackButton).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "ImaginedAnkleRest",
@@ -297,7 +448,25 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
+    },
+    {
+      "problem": "ImaginedArmGraspElbow",
+      "category": "Brain-computer interfaces",
+      "subclass": "Motor imagery",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "3-class same-arm motor imagery (rest, right_hand grasp, right_elbow_flexion) across 12 healthy participants (Tavakolan et al. 2017, Dryad 6qs86 / Zenodo 18967205, CC0-1.0); replaces single-subject NeuroTUM MI.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedArmMovements",
@@ -305,7 +474,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "ofner2017_upper_limb",
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedArmTasks",
@@ -313,7 +487,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedCommands",
@@ -321,7 +500,25 @@
       "subclass": "Imagined speech",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "Speech"
+    },
+    {
+      "problem": "ImaginedDominantHandRest",
+      "category": "Brain-computer interfaces",
+      "subclass": "Motor imagery",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedFeetHands",
@@ -329,7 +526,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "eegmmidb",
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedFingers",
@@ -337,7 +539,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "5-finger right-hand motor imagery (Damm2026 / OpenNeuro ds008446 v1.0.1); brings strict scalp-EEG MI to 30 problems."
+      "notes": "5-finger right-hand motor imagery (Damm2026 / OpenNeuro ds008446 v1.0.1); brings strict scalp-EEG MI to 30 problems.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedGrasps",
@@ -345,7 +552,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedGripForce",
@@ -353,7 +565,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandFeetTongue",
@@ -361,7 +578,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandFootActions",
@@ -369,7 +591,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandGestures",
@@ -377,7 +604,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandMusicTempo",
@@ -385,7 +617,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandPupils",
@@ -393,7 +630,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandSides",
@@ -401,7 +643,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandTraining",
@@ -409,7 +656,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsCrossSession",
@@ -417,7 +669,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsEmbodiment",
@@ -425,7 +682,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsFeedback",
@@ -433,7 +695,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsFeet",
@@ -441,7 +708,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsHaptics",
@@ -449,7 +721,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsOnline",
@@ -457,7 +734,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsPhysiology",
@@ -465,7 +747,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsRobot",
@@ -473,7 +760,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedHandsStroke",
@@ -481,7 +773,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedLeftRightHand",
@@ -489,15 +786,25 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
-      "problem": "ImaginedLeftRightHandRest",
+      "problem": "ImaginedLimbActions",
       "category": "Brain-computer interfaces",
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "4-class functional right-arm motor imagery (reaching, grasping, lifting, twisting) across 7 orthopaedic-impairment patients (Lee et al. 2022, OpenNeuro ds004022 v1.0.0, CC0-1.0); replaces single-subject NeuroTUM MI.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedOpenCloseFist",
@@ -505,7 +812,12 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "eegmmidb",
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "ImaginedRightHandFeet",
@@ -513,15 +825,25 @@
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
-      "problem": "ImaginedRightHandFeetRest",
+      "problem": "ImaginedSitStand",
       "category": "Brain-computer interfaces",
       "subclass": "Motor imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "Mixed imagined transitions and seated/standing idle classes; included in the existing30 MI tally.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "MI"
     },
     {
       "problem": "InnerSpeech",
@@ -529,7 +851,12 @@
       "subclass": "Imagined speech",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "nieto2022_inner_speech",
+      "family": "BCI",
+      "bci_type": "Speech"
     },
     {
       "problem": "InternalAttention",
@@ -537,7 +864,12 @@
       "subclass": "Attention and sensory deviance",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Sustained internal mental concentration versus relaxation on 2.0 s windows (Delorme et al., ds002691)."
+      "notes": "Sustained internal mental concentration versus relaxation on 2.0 s windows (Delorme et al., ds002691).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "LearningDifficulties",
@@ -545,23 +877,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Paediatric mathematical versus reading learning difficulty subtypes at pre-intervention baseline eyes-open resting state (ses-1/run-1, OpenNeuro ds006260 v1.0.1; open-access replacement for restricted FibroLiverpool)."
-    },
-    {
-      "problem": "LongIntervalTask",
-      "category": "Clinical and physiological states",
-      "subclass": "Medical diagnosis / clinical cohort",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "PD versus control in interval timing; diagnosis target, not timing-task identity."
-    },
-    {
-      "problem": "LowCost",
-      "category": "Brain-computer interfaces",
-      "subclass": "Motor imagery",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "Paediatric mathematical versus reading learning difficulty subtypes at pre-intervention baseline eyes-open resting state (ses-1/run-1, OpenNeuro ds006260 v1.0.1; open-access replacement for restricted FibroLiverpool).",
+      "recording_type": "resting",
+      "eyes_condition": "open",
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "MatchingPennies",
@@ -569,7 +890,12 @@
       "subclass": "Motor execution",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Executed hand raising while imagining the opposite hand; primary assignment motor execution, secondary motor imagery."
+      "notes": "Executed hand raising while imagining the opposite hand; primary assignment motor execution, secondary motor imagery.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ME"
     },
     {
       "problem": "MentalArithmetic",
@@ -577,7 +903,12 @@
       "subclass": "Workload / joint task condition",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "MigraineRest",
@@ -585,7 +916,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Unmedicated interictal migraineurs versus age- and gender-matched controls during central-cross fixation."
+      "notes": "Unmedicated interictal migraineurs versus age- and gender-matched controls during central-cross fixation.",
+      "recording_type": "resting",
+      "eyes_condition": "open",
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "MoralConflict",
@@ -593,7 +929,12 @@
       "subclass": "Cognitive control and conflict",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-class moral intentionality (accidental versus intentional harm) by target congruency judgement (OpenNeuro ds004860)."
+      "notes": "4-class moral intentionality (accidental versus intentional harm) by target congruency judgement (OpenNeuro ds004860).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "MultitaskWorkload",
@@ -601,15 +942,12 @@
       "subclass": "Workload / joint task condition",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "3-level MATB-II ecological multitasking workload across labelled sessions S1 and S2 (Neuroergonomics 2021 competition, Zenodo 5055046)."
-    },
-    {
-      "problem": "NBackAudioCondition",
-      "category": "Cognitive and affective states",
-      "subclass": "Workload / joint task condition",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Joint3 N-back levels x4 audio codes; not a pure workload contrast."
+      "notes": "3-level MATB-II ecological multitasking workload across labelled sessions S1 and S2 (Neuroergonomics 2021 competition, Zenodo 5055046).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "NBackDifficulty",
@@ -617,7 +955,12 @@
       "subclass": "Workload / joint task condition",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-level visual n-back working-memory load (1-back..4-back) on 1.5 s post-stimulus epochs (Barras & Booth, ds007169; shared cohort with ArithmeticDifficulty)."
+      "notes": "4-level visual n-back working-memory load (1-back..4-back) on 1.5 s post-stimulus epochs (Barras & Booth, ds007169; shared cohort with ArithmeticDifficulty).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "hull_cognitive_workload",
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "NarrativeReward",
@@ -625,7 +968,12 @@
       "subclass": "Reward and feedback valuation",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-class narrative versus non-narrative context crossed with monetary win versus loss feedback (MacEwan University, ds007968)."
+      "notes": "4-class narrative versus non-narrative context crossed with monetary win versus loss feedback (MacEwan University, ds007968).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "NaturalisticEmotion",
@@ -633,7 +981,12 @@
       "subclass": "Emotion",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-quadrant circumplex emotion (HVHA, HVLA, LVHA, LVLA from numeric valence >= 5 and arousal >= 5 ratings) during naturalistic multimedia videos across 9 byte-intact rated participants (DENS, ds003751)."
+      "notes": "4-quadrant circumplex emotion (HVHA, HVLA, LVHA, LVLA from numeric valence >= 5 and arousal >= 5 ratings) during naturalistic multimedia videos across 9 byte-intact rated participants (DENS, ds003751).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "ObsessiveCompulsiveSymptoms",
@@ -641,7 +994,12 @@
       "subclass": "Symptom screening (not diagnosis)",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "OCI-threshold symptom grouping in students; not clinical OCD diagnosis."
+      "notes": "OCI-threshold symptom grouping in students; not clinical OCD diagnosis.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "OpenCloseFist",
@@ -649,7 +1007,12 @@
       "subclass": "Motor execution",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "eegmmidb",
+      "family": "BCI",
+      "bci_type": "ME"
     },
     {
       "problem": "ParkinsonsPedalling",
@@ -657,7 +1020,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "PD versus control during pedalling; diagnosis target, not activity classification."
+      "notes": "PD versus control during pedalling; diagnosis target, not activity classification.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "ParkinsonsReinforcement",
@@ -665,7 +1033,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "OFF-medication Parkinson's disease patients versus matched controls during probabilistic reinforcement learning (Brown et al. 2020, ds003506 v1.1.0; shared UNM cohort with ParkinsonsRest, separate task recordings)."
+      "notes": "OFF-medication Parkinson's disease patients versus matched controls during probabilistic reinforcement learning (Brown et al. 2020, ds003506 v1.1.0; shared UNM cohort with ParkinsonsRest, separate task recordings).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "unm_parkinsons",
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "ParkinsonsRest",
@@ -673,7 +1046,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "resting",
+      "eyes_condition": "mixed",
+      "shared_cohort": "unm_parkinsons",
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "ParkinsonsRestIowa",
@@ -681,7 +1059,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "resting",
+      "eyes_condition": "open",
+      "shared_cohort": "iowa_parkinsons",
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "ParkinsonsRestUCSD",
@@ -689,7 +1072,25 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "resting",
+      "eyes_condition": "open",
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
+    },
+    {
+      "problem": "ParkinsonsShortInterval",
+      "category": "Clinical and physiological states",
+      "subclass": "Medical diagnosis / clinical cohort",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "Parkinson's disease versus control during 3 s self-timed interval production (OpenNeuro ds004579; formerly ShortIntervalTask; sibling 7 s LongIntervalTask excluded from Core).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "iowa_parkinsons",
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "ParkinsonsWalking",
@@ -697,15 +1098,25 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "PD versus healthy control during active treadmill walking; diagnosis target, not gait activity classification."
+      "notes": "PD versus healthy control during active treadmill walking; diagnosis target, not gait activity classification.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
-      "problem": "PhotoStimulation",
+      "problem": "PostCovidRest",
       "category": "Clinical and physiological states",
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "COVID-19 survivor versus close-contact control cohort during eyes-closed resting EEG (OpenNeuro ds007823 / ds008082; formerly CovidSurvivors).",
+      "recording_type": "resting",
+      "eyes_condition": "closed",
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "PostCovidVigilance",
@@ -713,7 +1124,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Post-COVID neurological fatigue cohort versus healthy controls during psychomotor vigilance testing (ds007605 v1.0.0)."
+      "notes": "Post-COVID neurological fatigue cohort versus healthy controls during psychomotor vigilance testing (ds007605 v1.0.0).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "ProbabilisticFeedback",
@@ -721,7 +1137,12 @@
       "subclass": "Reward and feedback valuation",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-class probabilistic reinforcement learning win versus loss feedback crossed with puppy versus cow affective cue (Brown, Jackson & Cavanagh, ds003753)."
+      "notes": "4-class probabilistic reinforcement learning win versus loss feedback crossed with puppy versus cow affective cue (Brown, Jackson & Cavanagh, ds003753).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "PronouncedSpeech",
@@ -729,23 +1150,38 @@
       "subclass": "Overt speech",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "nieto2022_inner_speech",
+      "family": "BCI",
+      "bci_type": "Speech"
     },
     {
-      "problem": "PsychosisRestFirst",
+      "problem": "PsychosisRestCohort1",
       "category": "Clinical and physiological states",
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "First-episode psychosis versus healthy control at eyes-open rest (first acquisition cohort)."
+      "notes": "First-episode psychosis versus healthy control at eyes-open rest (first acquisition cohort).",
+      "recording_type": "resting",
+      "eyes_condition": "open",
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
-      "problem": "PsychosisRestSecond",
+      "problem": "PsychosisRestCohort2",
       "category": "Clinical and physiological states",
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "First-episode psychosis versus healthy control at eyes-open rest (second disjoint acquisition cohort)."
+      "notes": "First-episode psychosis versus healthy control at eyes-open rest (second disjoint acquisition cohort).",
+      "recording_type": "resting",
+      "eyes_condition": "open",
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "PythonCodeReading",
@@ -753,7 +1189,12 @@
       "subclass": "Semantic processing",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "4-class Python code comprehension token anomalies (well-formed, semantically implausible, structurally invalid, doubly anomalous; Kuo & Prat, ds004771)."
+      "notes": "4-class Python code comprehension token anomalies (well-formed, semantically implausible, structurally invalid, doubly anomalous; Kuo & Prat, ds004771).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "RestingEyeState",
@@ -761,7 +1202,12 @@
       "subclass": "Physiological eye state",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "resting",
+      "eyes_condition": "mixed",
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "SchizophreniaConflict",
@@ -769,7 +1215,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Chronic schizophrenia patients versus healthy controls during cognitive control (Albrecht et al. 2019, PRED+CT d004)."
+      "notes": "Chronic schizophrenia patients versus healthy controls during cognitive control (Albrecht et al. 2019, PRED+CT d004).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "SchizophreniaMotion",
@@ -777,7 +1228,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Schizophrenia patients versus healthy controls during coherent visual motion perception (ds004367 v1.0.2)."
+      "notes": "Schizophrenia patients versus healthy controls during coherent visual motion perception (ds004367 v1.0.2).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "SchizophreniaUltimatum",
@@ -785,7 +1241,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Paranoid schizophrenia patients versus healthy controls during Ultimatum Game social decision-making (ds004000 v1.0.0)."
+      "notes": "Paranoid schizophrenia patients versus healthy controls during Ultimatum Game social decision-making (ds004000 v1.0.0).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     },
     {
       "problem": "SelfRegulationSCP1",
@@ -793,7 +1254,12 @@
       "subclass": "Slow cortical potential self-regulation",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
     },
     {
       "problem": "SelfRegulationSCP2",
@@ -801,7 +1267,25 @@
       "subclass": "Slow cortical potential self-regulation",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
+    },
+    {
+      "problem": "SemanticTargets",
+      "category": "Cognitive and affective states",
+      "subclass": "Semantic processing",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "Fuzzy natural-reading semantic target versus non-target words during rapid serial visual presentation (TMNRED, ds005383).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "SentenceViolations",
@@ -809,31 +1293,25 @@
       "subclass": "Semantic processing",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "5-class RSVP sentence comprehension critical words (control, syntactic, semantic, combined syntactic-semantic, and word-order violations; Holcomb SDSU NCL, ds008711)."
+      "notes": "5-class RSVP sentence comprehension critical words (control, syntactic, semantic, combined syntactic-semantic, and word-order violations; Holcomb SDSU NCL, ds008711).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
-      "problem": "ShortIntervalTask",
-      "category": "Clinical and physiological states",
-      "subclass": "Medical diagnosis / clinical cohort",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "PD versus control in interval timing; diagnosis target, not timing-task identity."
-    },
-    {
-      "problem": "SitStand",
-      "category": "Brain-computer interfaces",
-      "subclass": "Motor imagery",
-      "modality": "scalp EEG",
-      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Mixed imagined transitions and seated/standing idle classes; included in the existing30 MI tally."
-    },
-    {
-      "problem": "SleepDeprivation",
+      "problem": "SleepDeprivationRest",
       "category": "Cognitive and affective states",
       "subclass": "Vigilance / sleep deprivation",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Normal sleep versus acute sleep deprivation during eyes-open resting EEG across 68 byte-intact paired participants (ds004902)."
+      "notes": "Normal sleep versus acute sleep deprivation during awake eyes-open resting EEG (OpenNeuro ds004902 v1.0.8; formerly SleepDeprivation).",
+      "recording_type": "resting",
+      "eyes_condition": "open",
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "SongFamiliarity",
@@ -841,7 +1319,12 @@
       "subclass": "Memory / recognition performance",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Correct versus incorrect song identification, not simply familiar versus unfamiliar."
+      "notes": "Correct versus incorrect song identification, not simply familiar versus unfamiliar.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "SpatialAttention",
@@ -849,7 +1332,12 @@
       "subclass": "Attention and sensory deviance",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Covert visual spatial attention target-left versus target-right visual search arrays (N2pc; Kappenman et al. ERP CORE, ds003065; shared 40-subject cohort with WordRelatedness, FaceStimuli, and AuditoryDeviance)."
+      "notes": "Covert visual spatial attention target-left versus target-right visual search arrays (N2pc; Kappenman et al. ERP CORE, ds003065; shared 40-subject cohort with WordRelatedness, FaceStimuli, and AuditoryDeviance).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "erp_core",
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "SpellerFlashes",
@@ -857,7 +1345,12 @@
       "subclass": "ERP / P300 target detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
     },
     {
       "problem": "SternbergMemory",
@@ -865,15 +1358,38 @@
       "subclass": "Working memory maintenance",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "3-level modified Sternberg working-memory load (3, 5, or 7 memorised letters) during 2.0 s post-encoding maintenance intervals (ds004117)."
+      "notes": "3-level modified Sternberg working-memory load (3, 5, or 7 memorised letters) during 2.0 s post-encoding maintenance intervals (ds004117).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
-      "problem": "StrokeMotorImagery",
+      "problem": "StrokeHandCues",
       "category": "Clinical and physiological states",
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Post-stroke patients versus healthy controls during hand motor imagery (Pardo-Garcia et al. 2026, Zenodo 19599466); clinical cohort target, not left-versus-right MI decoding."
+      "notes": "Post-stroke patients versus healthy controls during hand motor imagery (Pardo-Garcia et al. 2026, Zenodo 19599466); clinical cohort target, not left-versus-right MI decoding.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
+    },
+    {
+      "problem": "StylisedFaceEmotion",
+      "category": "Cognitive and affective states",
+      "subclass": "Visual perception",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "3-class emotional face visual-transformation encoding (original AffectNet photographs vs 3x3 grid-scrambled controls vs neural style-transfer exaggerated emotional faces) during active SAM affective rating in RSVP Block 1 across 26 healthy participants (Barradas Chacon et al. 2023, OpenNeuro ds004324 v1.0.0; multi-subject replacement for single-subject EyesOpenShut).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "SymbolAttention",
@@ -881,7 +1397,12 @@
       "subclass": "ERP / P300 target detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
     },
     {
       "problem": "TBIAuditoryOddball",
@@ -889,7 +1410,25 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "3-class TBI diagnosis (control, sub-acute mild TBI, chronic TBI) on Session 1 deviant auditory oddball epochs."
+      "notes": "3-class TBI diagnosis (control, sub-acute mild TBI, chronic TBI) on Session 1 deviant auditory oddball epochs.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "unm_tbi_cbrr",
+      "family": "Clinical",
+      "bci_type": ""
+    },
+    {
+      "problem": "TaskStress",
+      "category": "Cognitive and affective states",
+      "subclass": "Workload / joint task condition",
+      "modality": "scalp EEG",
+      "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
+      "notes": "4-class induced cognitive task-stress classification (relax, stroop, arithmetic, mirror_image) on 5.0 s non-overlapping raw windows across 40 healthy young adults (Ghosh et al. 2022, Figshare 14562090 v1 SAM 40, CC-BY-4.0; replaces unresolved-licence NBackAudioCondition).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "VerbalWorkingMemory",
@@ -897,7 +1436,12 @@
       "subclass": "Working memory maintenance",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "6-class verbal working-memory maintenance load (5, 6, or 7 letters) crossed with retention versus alphabetical manipulation on 2.0 s delay windows (Pavlov & Kotchoubey, ds003655)."
+      "notes": "6-class verbal working-memory maintenance load (5, 6, or 7 letters) crossed with retention versus alphabetical manipulation on 2.0 s delay windows (Pavlov & Kotchoubey, ds003655).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "VideoEmotions",
@@ -905,7 +1449,12 @@
       "subclass": "Emotion",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "VisualSpeech",
@@ -913,7 +1462,12 @@
       "subclass": "Visual imagery",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Visualised circle direction, not spoken or imagined speech."
+      "notes": "Visualised circle direction, not spoken or imagined speech.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "nieto2022_inner_speech",
+      "family": "BCI",
+      "bci_type": "Speech"
     },
     {
       "problem": "VisualSubjects",
@@ -921,7 +1475,12 @@
       "subclass": "ERP / P300 target detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
     },
     {
       "problem": "VisualSymmetry",
@@ -929,7 +1488,12 @@
       "subclass": "Visual perception",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Sustained posterior negativity (SPN) regular reflection/rotation symmetry versus random dot patterns (Makin et al. SPN1, ds004347)."
+      "notes": "Sustained posterior negativity (SPN) regular reflection/rotation symmetry versus random dot patterns (Makin et al. SPN1, ds004347).",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "WalkingTargets",
@@ -937,7 +1501,12 @@
       "subclass": "ERP / P300 target detection",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "ERP"
     },
     {
       "problem": "WirelessFlicker",
@@ -945,7 +1514,12 @@
       "subclass": "SSVEP",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": ""
+      "notes": "",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "BCI",
+      "bci_type": "VEP"
     },
     {
       "problem": "WordRelatedness",
@@ -953,7 +1527,12 @@
       "subclass": "Semantic processing",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "ERP/N400 semantic task; ERP is also a cross-cutting response/paradigm tag."
+      "notes": "ERP/N400 semantic task; ERP is also a cross-cutting response/paradigm tag.",
+      "recording_type": "task",
+      "eyes_condition": null,
+      "shared_cohort": "erp_core",
+      "family": "Cognitive",
+      "bci_type": ""
     },
     {
       "problem": "ZosterNeuralgiaSleep",
@@ -961,7 +1540,12 @@
       "subclass": "Medical diagnosis / clinical cohort",
       "modality": "scalp EEG",
       "assignment_status": "Proposed primary taxonomy based on documented task; not a change to original domain",
-      "notes": "Acute herpes zoster neuralgia (AHZN) versus chronic postherpetic neuralgia (PHN) during nocturnal sleep EEG (ds007181 v1.0.1)."
+      "notes": "Acute herpes zoster neuralgia (AHZN) versus chronic postherpetic neuralgia (PHN) during nocturnal sleep EEG (ds007181 v1.0.1).",
+      "recording_type": "sleep",
+      "eyes_condition": null,
+      "shared_cohort": null,
+      "family": "Clinical",
+      "bci_type": ""
     }
   ],
   "study_exclusions": [
@@ -990,5 +1574,23 @@
       "modality": "ECoG",
       "reason": "User excludes MEG and ECoG from this scalp EEG study,10November2026; archive entry and data retained"
     }
-  ]
+  ],
+  "core_problems": 89,
+  "recording_type_counts_selected": {
+    "task": 96,
+    "resting": 12,
+    "other": 3,
+    "sleep": 2
+  },
+  "recording_type_counts_core": {
+    "task": 72,
+    "resting": 12,
+    "other": 3,
+    "sleep": 2
+  },
+  "eyes_condition_counts_core_resting": {
+    "open": 7,
+    "closed": 3,
+    "mixed": 2
+  }
 }

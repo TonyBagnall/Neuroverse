@@ -73,7 +73,14 @@ CLUSTERS = {
 SKIP_FAMILIES = {"NBack", "_superseded"}
 # Dropped from the benchmark (docs/evaluation.md, "Dropped Classifiers"); not expected
 # even where a cluster experiment still lists them.
-DROPPED = {"TRCSP-LDA-MOABB", "SSTDPN-NB", "FBLightConvNet-NB", "SleepStagerChambon2018-NB"}
+DROPPED = {
+    "TRCSP-LDA-MOABB",
+    "SSTDPN-NB",
+    "FBLightConvNet-NB",
+    "SleepStagerChambon2018-NB",
+    "LaBraM-FT-mid16",
+}
+FALLBACK_ESTIMATORS = {"LaBraM-FT": ("LaBraM-FT-mid16",)}
 TEST, TRAIN = "testResample0.csv", "trainResample0.csv"
 # The four HC2 components and TRACE: the only classifiers we generate train files for.
 TRAIN_CLASSIFIERS = ("Arsenal", "DrCIF", "DrCIF-500", "STC-aeon", "TDE", "TRACE")
@@ -201,6 +208,8 @@ def _dormant(x: dict) -> bool:
 
 def _cluster_cells(datasets: set[str], train: bool = False) -> pd.DataFrame:
     """Cluster task states; with train=True only experiments that write train files."""
+    from neuroverse.datasets import LEGACY_DATASET_NAMES
+
     rows = []
     for path in sorted(SNAPSHOTS.glob("*.json")):
         snap = json.loads(path.read_text(encoding="utf-8"))
@@ -209,7 +218,8 @@ def _cluster_cells(datasets: set[str], train: bool = False) -> pd.DataFrame:
                 continue
             if _dormant(x) or (train and not x.get("train_files")):
                 continue
-            for category, est, ds, resample, state in x["cells"]:
+            for category, est, raw_ds, resample, state in x["cells"]:
+                ds = LEGACY_DATASET_NAMES.get(raw_ds, raw_ds)
                 if resample == 0 and ds in datasets:
                     rows.append((est, category, ds, snap["cluster"], x["experiment"], state, snap["taken"]))
     return pd.DataFrame(rows, columns=["classifier", "family", "dataset", "cluster",
@@ -254,9 +264,19 @@ def _build(results, datasets_file, classifiers_file, train, universe=None) -> pd
         cells = cells[~cells.family.isin(SKIP_FAMILIES) & ~cells.classifier.isin(DROPPED)]
         cells = cells.reset_index(drop=True)
 
+    from neuroverse.datasets import LEGACY_DATASET_NAMES
+
+    legacy_aliases: dict[str, list[str]] = {}
+    for old_name, new_name in LEGACY_DATASET_NAMES.items():
+        legacy_aliases.setdefault(new_name, []).append(old_name)
+
     def done(r):
-        f = results / r.family / r.classifier / "Predictions" / r.dataset / name
-        return f.is_file() and f.stat().st_size > 0
+        for cand_clf in (r.classifier, *FALLBACK_ESTIMATORS.get(r.classifier, ())):
+            for cand_ds in (r.dataset, *legacy_aliases.get(r.dataset, ())):
+                f = results / r.family / cand_clf / "Predictions" / cand_ds / name
+                if f.is_file() and f.stat().st_size > 0:
+                    return True
+        return False
 
     cells["status"] = ["complete" if done(r) else "missing" for r in cells.itertuples()]
     info = {k: list(zip(g.cluster, g.experiment, g.state))

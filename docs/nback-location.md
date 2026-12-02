@@ -40,15 +40,15 @@ indices are zero-based local indices, not recovered acquisition trial IDs. The
 original N-back, audio and combined labels are retained.
 
 The archive owner confirmed contiguous 720-row participant blocks and exclusions
-on 4 November 2026. Dimensions, values and label distributions are directly
-recovered from the supplied file. Attribution to Christoph Tremmel is supplied by
-the archive owner. Recording sampling frequency is owner-confirmed as 200 Hz.
-Sessions, recording/run IDs, original trial
-IDs and recording sample/time bounds are unknown. Sensor names, units,
-montage/reference and original preprocessing are also unknown. `channels.tsv`
-lists array positions with blank names; EEG type comes from the earlier formatter,
-not independent acquisition metadata. Anatomical channel-order consistency and
-recording-interval overlap cannot be established.
+on 4 November 2026, the recording sampling frequency (`200 Hz`) on 9 November 2026,
+and the ordered 16-channel 10-20 EEG montage on 17 November 2026:
+`Fp1, F3, FT9, C3, T7, Pz, P3, O1, Fp2, F4, T8, FT10, C4, Cz, P4, O2`.
+Dimensions, values and label distributions are directly recovered from the supplied
+file. Attribution to Christoph Tremmel is supplied by the archive owner.
+Sessions, recording/run IDs, original trial IDs and recording sample/time bounds
+are unknown. Physical units, montage/reference and original preprocessing are also
+unknown. `channels.tsv` and `channels.txt` record the 16 owner-confirmed electrode
+names in exact array order. Recording-interval overlap cannot be established.
 
 Publication, DOI, public source URL, data licence and audio-condition descriptions
 are pending. This local preparation does not establish redistribution permission.

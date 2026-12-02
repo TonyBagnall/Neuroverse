@@ -6,10 +6,10 @@ fetching the published CSV tables from GitHub when installed standalone::
 
     import neuroverse as nv
 
-    # Load the 12 headline classifiers on the primary 30/30/30 (90-problem) split
+    # Load the 16 headline classifiers on the primary 30/30/30 (90-problem) split
     balacc = nv.load_results(metric="balacc", split="core90", estimators="headline")
 
-    # Load a tidy long-form table across all 81 distinct classifiers on Motor Imagery
+    # Load a tidy long-form table across all 86 distinct classifiers on Motor Imagery
     tidy = nv.load_results(metric="all", split="MI", estimators="canonical", format="long")
 
     # Download a self-contained folder of CSVs (or Multiverse per-estimator layout)
@@ -68,7 +68,7 @@ from neuroverse.estimators import (
 )
 
 RAW_RESULTS_URL = "https://raw.githubusercontent.com/TonyBagnall/Neuroverse/main/results"
-VALID_METRICS = ("balacc", "accuracy", "auroc", "logloss")
+VALID_METRICS = ("accuracy", "balacc", "auroc", "logloss")
 VALID_FORMATS = ("wide", "long", "league", "multiverse", "json")
 
 _REPO_RESULTS_ROOT = Path(__file__).resolve().parents[1] / "results"
@@ -80,9 +80,11 @@ _SPLIT_ALIASES: dict[str, str] = {
     "90": "core90",
     "30/30/30": "core90",
     "all114": "all114",
+    "all115": "all114",
     "all": "all114",
     "extended": "all114",
     "114": "all114",
+    "115": "all114",
     "mi": "MI",
     "motorimagery": "MI",
     "clinical": "Clinical",
@@ -94,6 +96,7 @@ _SPLIT_ALIASES: dict[str, str] = {
     "vep": "VEP",
     "ssvep": "VEP",
     "speech": "Speech",
+    "sleep": "Sleep",
     "paper2026": "paper2026",
     "paper": "paper2026",
     "30": "paper2026",
@@ -147,6 +150,7 @@ def list_result_options() -> dict[str, object]:
             "ERP": f"ERP / P300 ({len(by_type('ERP'))} problems)",
             "VEP": f"VEP / SSVEP ({len(by_type('VEP'))} problems)",
             "Speech": f"Decoded / imagined speech ({len(by_type('Speech'))} problems)",
+            "Sleep": f"Sleep staging ({len(by_type('Sleep'))} problems)",
             "paper2026": f"Archived 2026 DMLR paper benchmark ({len(neuroverse_paper)} problems)",
         },
         "estimator_pools": {
@@ -179,7 +183,7 @@ def resolve_split_datasets(split: str | Sequence[str] = "core90") -> tuple[str, 
         return "all114", list(neuroverse_114)
     if key == "paper2026":
         return "paper2026", sorted(neuroverse_paper)
-    if key in {"MI", "Clinical", "Cognitive", "BCI", "ME", "ERP", "VEP", "Speech"}:
+    if key in {"MI", "Clinical", "Cognitive", "BCI", "ME", "ERP", "VEP", "Speech", "Sleep"}:
         return key, by_type(key)
     raise ValueError(
         f"Unknown split {split!r}. Valid splits: "
@@ -416,6 +420,17 @@ def _frames_to_long(
                 "family": fam,
                 "bci_type": bci,
                 "problem_type": prob_type,
+                "recording_type": str(ds_row["recording_type"]) if ds_row is not None else None,
+                "eyes_condition": (
+                    None
+                    if ds_row is None or pd.isna(ds_row["eyes_condition"])
+                    else str(ds_row["eyes_condition"])
+                ),
+                "shared_cohort": (
+                    None
+                    if ds_row is None or pd.isna(ds_row["shared_cohort"])
+                    else str(ds_row["shared_cohort"])
+                ),
                 "channels": int(ds_row["channels"]) if ds_row is not None else None,
                 "length": int(ds_row["length"]) if ds_row is not None else None,
                 "classes": int(ds_row["classes"]) if ds_row is not None else None,
@@ -433,7 +448,7 @@ def _frames_to_long(
 
 
 def load_results(
-    metric: str | Sequence[str] = "balacc",
+    metric: str | Sequence[str] = "accuracy",
     split: str | Sequence[str] = "core90",
     estimators: str | Sequence[str] = "headline",
     *,
@@ -451,17 +466,17 @@ def load_results(
 
     Parameters
     ----------
-    metric : str or sequence of str, default="balacc"
-        ``"balacc"``, ``"accuracy"``, ``"auroc"``, ``"logloss"``, ``"all"``,
+    metric : str or sequence of str, default="accuracy"
+        ``"accuracy"``, ``"balacc"``, ``"auroc"``, ``"logloss"``, ``"all"``,
         or a sequence of metric names.
     split : str or sequence of str, default="core90"
         Problem split: ``"core90"`` (primary 30 MI + 30 Clinical + 30 Cognitive
-        benchmark), ``"MI"``, ``"Clinical"``, ``"Cognitive"``, ``"all114"``,
-        ``"BCI"``, ``"ME"``, ``"ERP"``, ``"VEP"``, ``"Speech"``, ``"paper2026"``,
-        or an explicit sequence of dataset names.
+        benchmark), ``"MI"``, ``"Clinical"``, ``"Cognitive"``, ``"all115"``
+        (or ``"all114"``), ``"BCI"``, ``"ME"``, ``"ERP"``, ``"VEP"``, ``"Speech"``,
+        ``"Sleep"``, ``"paper2026"``, or an explicit sequence of dataset names.
     estimators : str or sequence of str, default="headline"
-        Classifier pool: ``"headline"`` (12 primary classifiers), ``"canonical"``
-        (81 distinct classifiers), ``"all"`` (all 109 configurations), a
+        Classifier pool: ``"headline"`` (16 primary classifiers), ``"canonical"``
+        (86 distinct classifiers), ``"all"`` (all 118 configurations), a
         paradigm key (``"TSML"``, ``"EEG-Classical"``, ``"EEG-DL"``, ``"EEG-FM"``,
         ``"Tabular"``), or an explicit sequence of estimator names.
     format : {"wide", "long", "league"}, default="wide"
@@ -784,7 +799,7 @@ def interactive_download(
     est_choice = _ask_choice(
         "2. Choose classifier pool:",
         [
-            ("headline", f"Headline Leaderboard ({len(HEADLINE_ESTIMATORS)} classifiers: HC2, Arsenal, MRHydra, QUANT, DrCIF, STC, RDST, TDE, Catch22, FreshPRINCE, InceptionTime, RotationForest)"),
+            ("headline", f"Headline Leaderboard ({len(HEADLINE_ESTIMATORS)} classifiers: HC2, Arsenal, STC, DrCIF + 4 EEG Classical + 4 EEG DL + 4 EEG FM)"),
             ("canonical", f"Expanded Canonical Classifiers ({len(CANONICAL_ESTIMATORS)} distinct across all 5 paradigms)"),
             ("all", f"All Configurations ({len(BAKEOFF_ESTIMATORS)} configs incl. variants & random controls)"),
             ("TSML", "General TSML paradigm only"),

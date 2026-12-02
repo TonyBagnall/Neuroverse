@@ -2,8 +2,8 @@
 
 Two result layouts are supported across the repository:
 
-1. **Wide summary layout** (default in ``results/neuroverse`` for the 114-problem,
-   72-classifier study, storing all 90 evaluated configurations)::
+1. **Wide summary layout** (default in ``results/neuroverse`` for the 115-problem,
+   86-classifier study, storing all 118 registered configurations)::
 
        results/neuroverse/accuracy.csv
        results/neuroverse/balacc.csv
@@ -48,12 +48,16 @@ import numpy as np
 import pandas as pd
 
 from neuroverse.datasets import (
+    DATASET_RECORDING_METADATA,
+    LEGACY_DATASET_NAMES,
+    SHARED_COHORTS,
     STUDY_TAXONOMY,
     metadata,
     neuroverse,
     neuroverse_90,
     neuroverse_114,
 )
+from neuroverse.estimators import BAKEOFF_ESTIMATORS
 
 # metric name used in the file name -> attribute on a tsml-eval results object
 metrics = {
@@ -87,6 +91,10 @@ SOURCE_CLASSIFIERS = {
 }
 SOURCE_DATASETS = {
     "EpilepticSeizures": "Epilepsy",
+    "ImaginedDominantHandRest": "LowCost",
+    "ImaginedSitStand": "SitStand",
+    "ParkinsonsShortInterval": "ShortIntervalTask",
+    "DementiaPhotic": "PhotoStimulation",
 }
 
 DEFAULT_SKIP_ESTIMATORS = frozenset({"STC"})
@@ -97,7 +105,9 @@ RAW_TO_EXPORT_ESTIMATOR = {
     "DrCIF": "DrCIF-200",
     "STC-aeon": "STC",
     "IT": "InceptionTime",
+    "LaBraM-FT-mid16": "LaBraM-FT",
 }
+FALLBACK_SOURCE_ESTIMATORS = frozenset({"LaBraM-FT-mid16"})
 DROPPED_FROM_REGISTRY = frozenset(
     {"TRCSP-LDA-MOABB", "SSTDPN-NB", "FBLightConvNet-NB", "SleepStagerChambon2018-NB"}
 )
@@ -235,7 +245,8 @@ def export_wide_snapshot(
     records = []
     pattern = f"*/*/Predictions/*/testResample{resample}.csv"
     for pred_file in raw_root.glob(pattern):
-        category, raw_estimator, _, dataset = pred_file.parts[-5:-1]
+        category, raw_estimator, _, raw_dataset = pred_file.parts[-5:-1]
+        dataset = LEGACY_DATASET_NAMES.get(raw_dataset, raw_dataset)
         if (
             category.startswith("_")
             or category == "NBack"
@@ -247,7 +258,22 @@ def export_wide_snapshot(
             continue
         exported_estimator = rename_map.get(raw_estimator, raw_estimator)
         acc, bal, ll, auc = _score_prediction_csv(pred_file)
-        records.append((category, exported_estimator, raw_estimator, dataset, acc, bal, ll, auc))
+        is_primary_source = raw_estimator not in FALLBACK_SOURCE_ESTIMATORS
+        is_canonical_dir = raw_dataset == dataset
+        records.append(
+            (
+                category,
+                exported_estimator,
+                raw_estimator,
+                dataset,
+                is_primary_source,
+                is_canonical_dir,
+                acc,
+                bal,
+                ll,
+                auc,
+            )
+        )
 
     frame = pd.DataFrame(
         records,
@@ -256,12 +282,38 @@ def export_wide_snapshot(
             "classifier",
             "source_classifier",
             "dataset",
+            "_primary_source",
+            "_canonical_dir",
             "accuracy",
             "balacc",
             "logloss",
             "auroc",
         ],
     )
+    if not frame.empty:
+        frame = (
+            frame.sort_values(["_primary_source", "_canonical_dir"], ascending=False)
+            .drop_duplicates(subset=["classifier", "source_classifier", "dataset"], keep="first")
+        )
+        # Drop fallback source rows only where the primary source already covers the dataset
+        is_fallback = ~frame["_primary_source"]
+        if is_fallback.any():
+            primary_pairs = set(
+                zip(
+                    frame.loc[~is_fallback, "classifier"],
+                    frame.loc[~is_fallback, "dataset"],
+                )
+            )
+            keep_mask = [
+                bool(prim) or (clf, ds) not in primary_pairs
+                for prim, clf, ds in zip(
+                    frame["_primary_source"], frame["classifier"], frame["dataset"]
+                )
+            ]
+            frame = frame.loc[keep_mask]
+        frame = frame.drop(columns=["_primary_source", "_canonical_dir"])
+    else:
+        frame = frame.drop(columns=["_primary_source", "_canonical_dir"])
     if frame.duplicated(["classifier", "dataset"]).any():
         dups = frame[frame.duplicated(["classifier", "dataset"], keep=False)]
         raise ValueError(
@@ -271,12 +323,13 @@ def export_wide_snapshot(
     out.mkdir(parents=True, exist_ok=True)
     for metric in WIDE_METRICS:
         wide = frame.pivot(index="dataset", columns="classifier", values=metric).reindex(selected)
-        wide = wide[sorted(wide.columns, key=str.lower)]
+        all_cols = sorted(set(wide.columns) | set(BAKEOFF_ESTIMATORS), key=str.lower)
+        wide = wide.reindex(columns=all_cols)
         wide.to_csv(out / f"{metric}.csv", float_format="%.6f")
 
     (
         frame.loc[
-            ~frame["source_classifier"].isin(DROPPED_FROM_REGISTRY),
+            ~frame["source_classifier"].isin(DROPPED_FROM_REGISTRY | FALLBACK_SOURCE_ESTIMATORS),
             ["classifier", "family", "source_classifier"],
         ]
         .drop_duplicates()
@@ -291,6 +344,9 @@ def export_wide_snapshot(
             "family": STUDY_TAXONOMY.get(ds, ("", ""))[0],
             "bci_type": STUDY_TAXONOMY.get(ds, ("", ""))[1],
             "core_90": ds in core_set,
+            "recording_type": DATASET_RECORDING_METADATA.get(ds, ("other", None))[0],
+            "eyes_condition": DATASET_RECORDING_METADATA.get(ds, ("other", None))[1] or "",
+            "shared_cohort": SHARED_COHORTS.get(ds, ""),
         }
         for ds in selected
     ]
@@ -325,7 +381,13 @@ def compute_default_from_predictions(
         if existing_path.is_file():
             df_ex = pd.read_csv(existing_path, index_col=0)
             if not df_ex.empty:
-                existing[m] = df_ex.iloc[:, 0].dropna().astype(float).to_dict()
+                ser = df_ex.iloc[:, 0].dropna().astype(float)
+                ser.index = ser.index.astype(str).map(lambda s: LEGACY_DATASET_NAMES.get(s, s))
+                existing[m] = ser[~ser.index.duplicated(keep="first")].to_dict()
+
+    reverse_aliases: dict[str, list[str]] = {}
+    for old_name, new_name in LEGACY_DATASET_NAMES.items():
+        reverse_aliases.setdefault(new_name, []).append(old_name)
 
     default_scores: dict[str, list[float]] = {m: [] for m in WIDE_METRICS}
     found: list[str] = []
@@ -333,15 +395,26 @@ def compute_default_from_predictions(
     for dataset in selected:
         exp_n = expected_test.get(dataset)
         chosen_y = None
-        for pred_file in raw_root.glob(f"*/*/Predictions/{dataset}/testResample{resample}.csv"):
-            lines = pred_file.read_text(encoding="utf-8", errors="ignore").splitlines()
-            rows = [line.split(",") for line in lines[3:] if line.strip()]
-            if not rows:
-                continue
-            if exp_n is not None and pd.notna(exp_n) and len(rows) != int(exp_n):
-                continue
-            chosen_y = np.array([row[0] for row in rows])
-            break
+        for cand_ds in [dataset, *reverse_aliases.get(dataset, [])]:
+            for pred_file in raw_root.glob(f"*/*/Predictions/{cand_ds}/testResample{resample}.csv"):
+                lines = pred_file.read_text(encoding="utf-8", errors="ignore").splitlines()
+                rows = [line.split(",") for line in lines[3:] if line.strip()]
+                if not rows:
+                    continue
+                if exp_n is not None and pd.notna(exp_n) and len(rows) != int(exp_n):
+                    continue
+                chosen_y = np.array([row[0] for row in rows])
+                break
+            if chosen_y is not None:
+                break
+        if chosen_y is None:
+            for data_root in (Path("D:/Data/EEG"), Path("C:/Data/EEG")):
+                cases_tsv = data_root / dataset / "cases_test.tsv"
+                if cases_tsv.is_file():
+                    tsv_df = pd.read_csv(cases_tsv, sep="\t", dtype=str)
+                    if "label" in tsv_df.columns and (exp_n is None or pd.isna(exp_n) or len(tsv_df) == int(exp_n)):
+                        chosen_y = tsv_df["label"].to_numpy()
+                        break
         if chosen_y is None:
             if all(dataset in existing[m] for m in WIDE_METRICS):
                 found.append(dataset)

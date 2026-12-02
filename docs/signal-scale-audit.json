@@ -122,7 +122,7 @@
       "currently_fails_aeon": false
     },
     {
-      "dataset": "CovidSurvivors",
+      "dataset": "PostCovidRest",
       "gain": 1000000.0,
       "evidence": "V (documented local preparation)",
       "currently_fails_aeon": false
@@ -194,7 +194,7 @@
       "currently_fails_aeon": false
     },
     {
-      "dataset": "PhotoStimulation",
+      "dataset": "DementiaPhotic",
       "gain": 1000000.0,
       "evidence": "V-like (inferred, not verified physical units)",
       "currently_fails_aeon": false
@@ -206,13 +206,13 @@
       "currently_fails_aeon": false
     },
     {
-      "dataset": "ShortIntervalTask",
+      "dataset": "ParkinsonsShortInterval",
       "gain": 1000000.0,
       "evidence": "V-like (inferred, not verified physical units)",
       "currently_fails_aeon": false
     },
     {
-      "dataset": "SitStand",
+      "dataset": "ImaginedSitStand",
       "gain": 1000000.0,
       "evidence": "V-like (inferred, not verified physical units)",
       "currently_fails_aeon": false
@@ -388,7 +388,7 @@
       "unit_standardisation_candidate_gain": 1000000.0
     },
     {
-      "dataset": "CovidSurvivors",
+      "dataset": "PostCovidRest",
       "proposed_status": "retain",
       "train_cases": 25319,
       "test_cases": 11216,
@@ -788,7 +788,7 @@
       "unit_standardisation_candidate_gain": 1000000.0
     },
     {
-      "dataset": "LowCost",
+      "dataset": "ImaginedDominantHandRest",
       "proposed_status": "retain",
       "train_cases": 600,
       "test_cases": 600,
@@ -948,7 +948,7 @@
       "unit_standardisation_candidate_gain": 1000000.0
     },
     {
-      "dataset": "PhotoStimulation",
+      "dataset": "DementiaPhotic",
       "proposed_status": "retain",
       "train_cases": 37,
       "test_cases": 36,
@@ -1028,7 +1028,7 @@
       "unit_standardisation_candidate_gain": 1
     },
     {
-      "dataset": "ShortIntervalTask",
+      "dataset": "ParkinsonsShortInterval",
       "proposed_status": "retain",
       "train_cases": 1660,
       "test_cases": 1120,
@@ -1048,7 +1048,7 @@
       "unit_standardisation_candidate_gain": 1000000.0
     },
     {
-      "dataset": "SitStand",
+      "dataset": "ImaginedSitStand",
       "proposed_status": "retain",
       "train_cases": 3200,
       "test_cases": 3200,
@@ -1260,12 +1260,12 @@
       "mtime_ns": 1793821530000000000
     },
     {
-      "path": "D:\\Data\\EEG\\CovidSurvivors\\CovidSurvivors_TRAIN.ts",
+      "path": "D:\\Data\\EEG\\PostCovidRest\\CovidSurvivors_TRAIN.ts",
       "bytes": 2716293828,
       "mtime_ns": 1793722066000000000
     },
     {
-      "path": "D:\\Data\\EEG\\CovidSurvivors\\CovidSurvivors_TEST.ts",
+      "path": "D:\\Data\\EEG\\PostCovidRest\\CovidSurvivors_TEST.ts",
       "bytes": 1203524982,
       "mtime_ns": 1793722092000000000
     },
@@ -1460,12 +1460,12 @@
       "mtime_ns": 1773313108000000000
     },
     {
-      "path": "D:\\Data\\EEG\\LowCost\\LowCost_TRAIN.ts",
+      "path": "D:\\Data\\EEG\\ImaginedDominantHandRest\\LowCost_TRAIN.ts",
       "bytes": 63811659,
       "mtime_ns": 1773313402000000000
     },
     {
-      "path": "D:\\Data\\EEG\\LowCost\\LowCost_TEST.ts",
+      "path": "D:\\Data\\EEG\\ImaginedDominantHandRest\\LowCost_TEST.ts",
       "bytes": 63797555,
       "mtime_ns": 1773313394000000000
     },
@@ -1540,12 +1540,12 @@
       "mtime_ns": 1773314206000000000
     },
     {
-      "path": "D:\\Data\\EEG\\PhotoStimulation\\PhotoStimulation_TRAIN.ts",
+      "path": "D:\\Data\\EEG\\DementiaPhotic\\PhotoStimulation_TRAIN.ts",
       "bytes": 131188320,
       "mtime_ns": 1773314290000000000
     },
     {
-      "path": "D:\\Data\\EEG\\PhotoStimulation\\PhotoStimulation_TEST.ts",
+      "path": "D:\\Data\\EEG\\DementiaPhotic\\PhotoStimulation_TEST.ts",
       "bytes": 127712638,
       "mtime_ns": 1773314272000000000
     },
@@ -1580,22 +1580,22 @@
       "mtime_ns": 1773315014000000000
     },
     {
-      "path": "D:\\Data\\EEG\\ShortIntervalTask\\ShortIntervalTask_TRAIN.ts",
+      "path": "D:\\Data\\EEG\\ParkinsonsShortInterval\\ShortIntervalTask_TRAIN.ts",
       "bytes": 4069802776,
       "mtime_ns": 1773315544000000000
     },
     {
-      "path": "D:\\Data\\EEG\\ShortIntervalTask\\ShortIntervalTask_TEST.ts",
+      "path": "D:\\Data\\EEG\\ParkinsonsShortInterval\\ShortIntervalTask_TEST.ts",
       "bytes": 2749225140,
       "mtime_ns": 1773315908000000000
     },
     {
-      "path": "D:\\Data\\EEG\\SitStand\\SitStand_TRAIN.ts",
+      "path": "D:\\Data\\EEG\\ImaginedSitStand\\SitStand_TRAIN.ts",
       "bytes": 1552525198,
       "mtime_ns": 1773316254000000000
     },
     {
-      "path": "D:\\Data\\EEG\\SitStand\\SitStand_TEST.ts",
+      "path": "D:\\Data\\EEG\\ImaginedSitStand\\SitStand_TEST.ts",
       "bytes": 1556033682,
       "mtime_ns": 1773316474000000000
     },

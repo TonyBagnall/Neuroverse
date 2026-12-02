@@ -16,8 +16,8 @@ from neuroverse.estimators import ESTIMATORS, FAMILIES, PAPER_ESTIMATORS
 
 
 def test_archive_lists():
-    """All 125 problems, with published and local subsets explicitly identified."""
-    n_total = 125
+    """All 133 problems, with published and local subsets explicitly identified."""
+    n_total = 133
     n_paper = 30
     n_local = n_total - n_paper
     n_open = 28
@@ -29,15 +29,19 @@ def test_archive_lists():
     assert set(neuroverse) - set(neuroverse_open) == set(restricted) | set(local_only)
     assert {
         'AcuteTBIVisualMemory',
+        'AdultADHDAttention',
         'AdultSeizures',
         'AffectiveMusic',
-        'AlcoholBandit',
+        'AlcoholUseBandit',
         'AuditoryDeviance',
         'BanditGambling',
+        'DepressionRest',
         'FaceStimuli',
         'FamilialAlzheimersRest',
         'FlankerConflict',
-        'FuzzySemantics',
+        'SemanticTargets',
+        'HaaglandenSleepStages',
+        'IllusoryMovement',
         'InternalAttention',
         'LearningDifficulties',
         'MoralConflict',
@@ -51,7 +55,9 @@ def test_archive_lists():
         'SchizophreniaUltimatum',
         'SentenceViolations',
         'SpatialAttention',
-        'StrokeMotorImagery',
+        'StrokeHandCues',
+        'StylisedFaceEmotion',
+        'TaskStress',
         'VerbalWorkingMemory',
         'VisualSymmetry',
         'ZosterNeuralgiaSleep',
@@ -60,13 +66,17 @@ def test_archive_lists():
         'MultitaskWorkload',
         'NBackDifficulty',
         'NaturalisticEmotion',
-        'SleepDeprivation',
+        'SleepDeprivationRest',
         'SternbergMemory',
+        'ImaginedArmGraspElbow',
         'ImaginedFingers',
+        'ImaginedLimbActions',
+        'DementiaPhotic',
+        'PostCovidRest',
         'MigraineRest',
         'ParkinsonsWalking',
-        'PsychosisRestFirst',
-        'PsychosisRestSecond',
+        'PsychosisRestCohort1',
+        'PsychosisRestCohort2',
         'TBIAuditoryOddball',
         'ImaginedHandFeetTongue',
         'ClinicalSleepStages',
@@ -74,7 +84,7 @@ def test_archive_lists():
         'ImaginedLeftRightHand',
         'ImaginedRightHandFeet',
     } <= set(neuroverse)
-    assert not {'BCIIV2a', 'ISRUCSleep', 'FACED', 'Weibo2014', 'AlexMI'} & set(neuroverse)
+    assert not {'BCIIV2a', 'ISRUCSleep', 'FACED', 'Weibo2014', 'AlexMI', 'CovidSurvivors', 'AlcoholBandit', 'ShortIntervalTask', 'PhotoStimulation', 'StrokeMotorImagery'} & set(neuroverse)
 
 
 def test_domains_partition_the_archive():
@@ -97,7 +107,8 @@ def test_metadata():
         "BanditGambling": [23, 63, 2, 500, 8146, 2870, 500],
         "FaceStimuli": [40, 30, 4, 1024, 9600, 3200, 1024],
         "FlankerConflict": [60, 29, 6, 500, 12148, 4050, 500],
-        "FuzzySemantics": [30, 30, 2, 200, 8780, 3191, 200],
+        "SemanticTargets": [30, 30, 2, 200, 8780, 3191, 200],
+        "IllusoryMovement": [20, 16, 2, 1500, 3168, 1080, 500],
         "InternalAttention": [20, 32, 2, 500, 6071, 2093, 250],
         "MoralConflict": [31, 32, 4, 512, 2488, 866, 512],
         "NarrativeReward": [40, 30, 4, 1000, 4319, 1440, 1000],
@@ -105,6 +116,8 @@ def test_metadata():
         "PythonCodeReading": [61, 32, 4, 334, 7177, 2560, 256],
         "SentenceViolations": [64, 29, 5, 500, 8640, 2880, 500],
         "SpatialAttention": [40, 30, 2, 1024, 9607, 3200, 1024],
+        "StylisedFaceEmotion": [26, 28, 3, 450, 5700, 2100, 500],
+        "TaskStress": [40, 32, 4, 640, 1800, 600, 128],
         "VerbalWorkingMemory": [155, 19, 6, 1000, 13910, 4676, 500],
         "VisualSymmetry": [24, 64, 2, 512, 2879, 960, 512],
     }
@@ -112,16 +125,19 @@ def test_metadata():
         assert frame.loc[name, cols].tolist() == expected
     expected_clinical_to_30 = {
         "AcuteTBIVisualMemory": [86, 63, 2, 2000, 1920, 660, 500],
+        "AdultADHDAttention": [56, 64, 2, 768, 3780, 1260, 512],
         "AdultSeizures": [14, 29, 2, 2048, 1572, 591, 512],
-        "AlcoholBandit": [53, 59, 2, 2000, 1170, 420, 500],
+        "AlcoholUseBandit": [53, 59, 2, 2000, 1170, 420, 500],
+        "DepressionRest": [121, 63, 2, 1000, 2700, 930, 500],
         "FamilialAlzheimersRest": [43, 58, 2, 4000, 960, 330, 1000],
+        "HaaglandenSleepStages": [151, 4, 5, 2560, 2260, 760, 256],
         "LearningDifficulties": [75, 32, 2, 1024, 1680, 570, 256],
         "ParkinsonsReinforcement": [56, 63, 2, 2000, 1260, 420, 500],
         "PostCovidVigilance": [97, 127, 2, 4000, 1800, 625, 1000],
         "SchizophreniaConflict": [76, 60, 2, 4000, 1680, 600, 1000],
         "SchizophreniaMotion": [40, 61, 2, 3600, 870, 330, 1200],
         "SchizophreniaUltimatum": [43, 128, 2, 3072, 768, 264, 2048],
-        "StrokeMotorImagery": [18, 58, 2, 4000, 520, 200, 1000],
+        "StrokeHandCues": [18, 58, 2, 4000, 520, 200, 1000],
         "ZosterNeuralgiaSleep": [58, 19, 2, 1024, 1290, 450, 256],
     }
     for name, expected in expected_clinical_to_30.items():
@@ -131,14 +147,17 @@ def test_metadata():
     assert frame.loc["MultitaskWorkload", cols].tolist() == [15, 61, 3, 500, 9834, 3576, 250]
     assert frame.loc["NBackDifficulty", cols].tolist() == [18, 19, 4, 375, 5200, 2000, 250]
     assert frame.loc["NaturalisticEmotion", cols].tolist() == [9, 128, 4, 1000, 780, 405, 250]
-    assert frame.loc["SleepDeprivation", cols].tolist() == [68, 61, 2, 2000, 3060, 1020, 500]
+    assert frame.loc["SleepDeprivationRest", cols].tolist() == [68, 61, 2, 2000, 3060, 1020, 500]
     assert frame.loc["SternbergMemory", cols].tolist() == [23, 69, 3, 500, 1534, 558, 250]
     assert frame.loc["MigraineRest", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [33, 128, 2, 2048, 1920, 750, 512]
     assert frame.loc["ParkinsonsWalking", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [133, 53, 2, 1000, 6493, 2100, 250]
-    assert frame.loc["PsychosisRestFirst", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [82, 61, 2, 4000, 4657, 1601, 1000]
-    assert frame.loc["PsychosisRestSecond", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [61, 61, 2, 4000, 3472, 1239, 1000]
+    assert frame.loc["PsychosisRestCohort1", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [82, 61, 2, 4000, 4657, 1601, 1000]
+    assert frame.loc["PsychosisRestCohort2", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [61, 61, 2, 4000, 3472, 1239, 1000]
     assert frame.loc["TBIAuditoryOddball", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [87, 61, 3, 500, 4848, 1748, 500]
     assert frame.loc["ImaginedFingers", ["subjects", "channels", "classes", "length", "train_size", "test_size", "frequency"]].tolist() == [20, 60, 5, 3072, 4481, 1500, 512]
+    assert frame.loc["ImaginedArmGraspElbow", cols].tolist() == [12, 32, 3, 2960, 2160, 720, 1000]
+    assert frame.loc["ImaginedLimbActions", cols].tolist() == [7, 18, 4, 2500, 600, 240, 500]
+    assert frame.loc["PostCovidRest", cols].tolist() == [172, 19, 2, 400, 25319, 11216, 200]
     assert frame.loc["ImaginedRightHandFeetRest", ["subjects","channels","train_size","test_size","frequency"]].tolist() == [1,24,150,40,250]
     assert frame.loc["ImaginedLeftRightHandRest", ["subjects","channels","train_size","test_size","frequency"]].tolist() == [1,24,480,240,250]
     assert frame.loc["ImaginedHandFootActions", ["subjects","channels","train_size","test_size","frequency"]].tolist() == [60,11,2727,930,125]
@@ -180,7 +199,8 @@ def test_metadata():
     assert frame.loc["Alzheimers", "length"] == 15000
     assert frame.loc['FingerMovements', 'length'] == 50
     assert frame.loc['FingerMovements', 'frequency'] == 100
-    assert frame.loc["SitStand", "classes"] == 4
+    assert frame.loc["ImaginedSitStand", "classes"] == 4
+    assert frame.loc["ImaginedDominantHandRest", "channels"] == 15
     assert frame["open"].sum() == 28
     assert frame.loc['VideoEmotions', 'classes'] == 8
     assert frame.loc['VideoEmotions', 'channels'] == 25
@@ -282,8 +302,8 @@ def test_study_taxonomy_partitions_selected_problems():
     )
 
     n_per_core_arm = 30
-    n_core = len(CORE_PROBLEM_TYPES) * n_per_core_arm
-    n_extended = 114
+    n_core = len(CORE_PROBLEM_TYPES) * n_per_core_arm  # Symmetric 30 / 30 / 30 = 90
+    n_extended = 115  # 90 Core + 24 Extended BCI + 1 Extended Sleep
     expected_me = [
         "ArmCoordination",
         "ArmMovements",
@@ -293,6 +313,9 @@ def test_study_taxonomy_partitions_selected_problems():
         "OpenCloseFist",
     ]
 
+    assert "LongIntervalTask" in neuroverse
+    assert "LongIntervalTask" in excluded_archive
+    assert "LongIntervalTask" not in neuroverse_study
     assert len(neuroverse_study) == n_core
     assert neuroverse_study == neuroverse_90 == neuroverse_core
     assert by_type() == by_type("Core90") == by_type("Core") == neuroverse_study
@@ -318,7 +341,8 @@ def test_study_taxonomy_partitions_selected_problems():
         "BanditGambling",
         "FaceStimuli",
         "FlankerConflict",
-        "FuzzySemantics",
+        "SemanticTargets",
+        "IllusoryMovement",
         "InternalAttention",
         "MoralConflict",
         "NarrativeReward",
@@ -326,6 +350,8 @@ def test_study_taxonomy_partitions_selected_problems():
         "PythonCodeReading",
         "SentenceViolations",
         "SpatialAttention",
+        "StylisedFaceEmotion",
+        "TaskStress",
         "VerbalWorkingMemory",
         "VisualSymmetry",
         "ArithmeticDifficulty",
@@ -333,31 +359,49 @@ def test_study_taxonomy_partitions_selected_problems():
         "MultitaskWorkload",
         "NBackDifficulty",
         "NaturalisticEmotion",
-        "SleepDeprivation",
+        "SleepDeprivationRest",
         "SternbergMemory",
     } <= set(by_type("Cognitive"))
+    replaced_cognitive = {"EyesOpenShut", "FeedbackButton"}
+    assert replaced_cognitive <= set(neuroverse_paper)
+    assert replaced_cognitive <= set(excluded_archive)
+    assert replaced_cognitive.isdisjoint(neuroverse_114)
+    assert "NBackAudioCondition" in excluded_archive
+    assert "NBackAudioCondition" not in neuroverse_114
     assert {
         "AcuteTBIVisualMemory",
+        "AdultADHDAttention",
         "AdultSeizures",
-        "AlcoholBandit",
+        "AlcoholUseBandit",
+        "DepressionRest",
         "FamilialAlzheimersRest",
         "LearningDifficulties",
         "MigraineRest",
         "ParkinsonsReinforcement",
         "ParkinsonsWalking",
+        "ParkinsonsShortInterval",
+        "PostCovidRest",
         "PostCovidVigilance",
-        "PsychosisRestFirst",
-        "PsychosisRestSecond",
+        "PsychosisRestCohort1",
+        "PsychosisRestCohort2",
         "SchizophreniaConflict",
         "SchizophreniaMotion",
         "SchizophreniaUltimatum",
-        "StrokeMotorImagery",
+        "StrokeHandCues",
         "TBIAuditoryOddball",
         "ZosterNeuralgiaSleep",
     } <= set(by_type("Clinical"))
+    assert by_type("Sleep") == ["HaaglandenSleepStages"]
+    assert "HaaglandenSleepStages" not in neuroverse_90
+    assert "HaaglandenSleepStages" in neuroverse_114
+    assert "ClinicalSleepStages" in excluded_archive
+    assert "ClinicalSleepStages" not in neuroverse_114
     assert set(restricted).isdisjoint(neuroverse_114)
     assert set(restricted) <= set(excluded_archive)
-    assert "ImaginedFingers" in by_type("MI")
+    assert {"ImaginedArmGraspElbow", "ImaginedFingers", "ImaginedLimbActions"} <= set(by_type("MI"))
+    replaced_single_subject_mi = {"ImaginedLeftRightHandRest", "ImaginedRightHandFeetRest"}
+    assert replaced_single_subject_mi <= set(excluded_archive)
+    assert replaced_single_subject_mi.isdisjoint(neuroverse_114)
     assert by_type("ME") == expected_me
     assert set(by_type("MI")).isdisjoint(by_type("ME"))
     assert set(neuroverse_114).isdisjoint(excluded_archive)
@@ -382,8 +426,40 @@ def test_study_taxonomy_partitions_selected_problems():
         by_type("UnknownType")
 
 
+def test_dataset_sources_and_core_90_exports():
+    """Every archive dataset has source metadata, and Core 90 Markdown/LaTeX exports cover all 90 problems."""
+    from neuroverse.datasets import (
+        DATASET_SOURCES,
+        core_90_latex,
+        core_90_markdown,
+        neuroverse_90,
+        neuroverse_114,
+    )
+
+    assert set(DATASET_SOURCES) == set(neuroverse)
+    frame = metadata()
+    core_rows = frame.loc[neuroverse_90]
+    assert core_rows["subjects"].notna().all()
+    assert (core_rows["subjects"] >= 4).all()
+    assert (core_rows["source_label"].str.len() > 0).all()
+    assert (core_rows["source_url"].str.startswith("https://")).all()
+    ext_rows = frame.loc[neuroverse_114]
+    assert (ext_rows["source_label"].str.len() > 0).all()
+    assert (ext_rows["source_url"].str.startswith("https://")).all()
+
+    md_out = core_90_markdown()
+    tex_out = core_90_latex()
+    assert "\u2014" not in md_out
+    assert "\u2014" not in tex_out
+    assert "\\label{tab:problems}" in tex_out
+    assert "\\label{tab:core90}" in tex_out
+    for ds_name in neuroverse_90:
+        assert f"`{ds_name}`" in md_out
+        assert f"\n{ds_name} & " in tex_out
+
+
 def test_bakeoff_estimators_metadata_contract():
-    """The 109 configurations partition into 81 distinct canonical classifiers (12 headline) and 28 variants."""
+    """The 118 configurations partition into 86 distinct canonical classifiers (16 headline) and 32 variants."""
     from neuroverse.estimators import (
         BAKEOFF_ESTIMATORS,
         CANONICAL_ESTIMATORS,
@@ -396,9 +472,9 @@ def test_bakeoff_estimators_metadata_contract():
         resolve_estimator_name,
     )
 
-    n_headline = 12
-    n_canonical = 81
-    n_variants = 28
+    n_headline = 16
+    n_canonical = 86
+    n_variants = 32
     n_bakeoff = n_canonical + n_variants
 
     active_table = estimator_table(active_only=True)
@@ -409,9 +485,24 @@ def test_bakeoff_estimators_metadata_contract():
 
     assert len(HEADLINE_ESTIMATORS) == n_headline
     assert set(HEADLINE_ESTIMATORS) <= set(CANONICAL_ESTIMATORS)
-    assert {"HC2", "DrCIF", "STC", "InceptionTime", "Catch22", "FreshPRINCE", "RotationForest"} <= set(
-        HEADLINE_ESTIMATORS
-    )
+    assert {
+        "HC2",
+        "Arsenal",
+        "STC",
+        "DrCIF",
+        "CoSpectraLR-NB",
+        "XdawnTSLR-NB",
+        "TSLR-NB",
+        "DE-LR",
+        "EEGNeX-NB",
+        "TMSANet-NB",
+        "TCFormer-NB",
+        "GCNsNet-NB",
+        "LaBraM-FT",
+        "CBraMod-FT",
+        "REVE-FT",
+        "LUNA-FT",
+    } == set(HEADLINE_ESTIMATORS)
     assert resolve_estimator_name("HC2-noTDE-500-pc") == "HC2"
     assert resolve_estimator_name("DrCIF-500") == "DrCIF"
     assert resolve_estimator_name("STC-aeon") == "STC"
@@ -436,3 +527,108 @@ def test_bakeoff_estimators_metadata_contract():
             == estimator_info(base_fm)["base_method"]
             == estimator_info(f"{base_fm}-random")["base_method"]
         )
+    for new_fm in ("REVE", "LUNA"):
+        assert estimator_info(f"{new_fm}-FT")["is_canonical"]
+        assert estimator_info(f"{new_fm}-FT")["is_headline"]
+        assert not estimator_info(f"{new_fm}-FT")["is_ablation"]
+        assert estimator_info(f"{new_fm}-FT-random")["is_ablation"]
+        assert not estimator_info(f"{new_fm}-FT-random")["is_canonical"]
+    for extra_fm in ("EEGPT", "BIOT"):
+        assert estimator_info(f"{extra_fm}-FT")["is_canonical"]
+        assert not estimator_info(f"{extra_fm}-FT")["is_headline"]
+        assert not estimator_info(f"{extra_fm}-FT")["is_ablation"]
+        assert estimator_info(f"{extra_fm}-FT-random")["is_ablation"]
+        assert not estimator_info(f"{extra_fm}-FT-random")["is_canonical"]
+
+
+def test_recording_type_and_eyes_condition_metadata():
+    """Every dataset has a valid protocol-derived recording_type and resting-only eyes_condition."""
+    from neuroverse.datasets import (
+        DATASET_RECORDING_METADATA,
+        EYES_CONDITIONS,
+        RECORDING_TYPES,
+        by_type,
+        neuroverse_90,
+    )
+
+    assert set(DATASET_RECORDING_METADATA) == set(neuroverse)
+    frame = metadata()
+    assert set(frame["recording_type"]) <= set(RECORDING_TYPES)
+
+    resting_mask = frame["recording_type"] == "resting"
+    assert frame.loc[~resting_mask, "eyes_condition"].isna().all()
+    assert set(frame.loc[resting_mask, "eyes_condition"]) <= set(EYES_CONDITIONS)
+
+    # All 30 selected Motor Imagery datasets are active cued paradigms
+    assert (frame.loc[by_type("MI"), "recording_type"] == "task").all()
+
+    # Non-obvious protocol assignments verified from acquisition sidecars rather than names
+    expected_protocols = {
+        "Alzheimers": ("resting", "closed"),
+        "FamilialAlzheimersRest": ("resting", "closed"),
+        "PostCovidRest": ("resting", "closed"),
+        "LearningDifficulties": ("resting", "open"),
+        "MigraineRest": ("resting", "open"),
+        "ParkinsonsRestIowa": ("resting", "open"),
+        "ParkinsonsRestUCSD": ("resting", "open"),
+        "PsychosisRestCohort1": ("resting", "open"),
+        "PsychosisRestCohort2": ("resting", "open"),
+        "SleepDeprivationRest": ("resting", "open"),
+        "ParkinsonsRest": ("resting", "mixed"),
+        "DepressionRest": ("resting", "mixed"),
+        "RestingEyeState": ("resting", "mixed"),
+        "HaaglandenSleepStages": ("sleep", None),
+        "ZosterNeuralgiaSleep": ("sleep", None),
+        "AdultSeizures": ("other", None),
+        "ChildhoodSeizures": ("other", None),
+        "DementiaPhotic": ("other", None),
+        "AdultADHDAttention": ("task", None),
+        "ObsessiveCompulsiveSymptoms": ("task", None),
+        "ParkinsonsShortInterval": ("task", None),
+        "StrokeHandCues": ("task", None),
+        "ImaginedArmGraspElbow": ("task", None),
+        "ImaginedLimbActions": ("task", None),
+    }
+    for ds_name, (exp_rec, exp_eyes) in expected_protocols.items():
+        assert frame.at[ds_name, "recording_type"] == exp_rec
+        actual_eyes = frame.at[ds_name, "eyes_condition"]
+        if exp_eyes is None:
+            assert actual_eyes is None
+        else:
+            assert actual_eyes == exp_eyes
+
+    core_frame = frame.loc[neuroverse_90]
+    assert int((core_frame["recording_type"] == "resting").sum()) == 13
+    assert int((core_frame["recording_type"] == "sleep").sum()) == 1
+    assert int((core_frame["recording_type"] == "other").sum()) == 3
+    assert int((core_frame["recording_type"] == "task").sum()) == 73
+
+
+def test_shared_cohort_metadata():
+    """Known shared participant cohorts are explicitly recorded in dataset metadata."""
+    from neuroverse.datasets import SHARED_COHORTS, SHARED_COHORT_DESCRIPTIONS
+
+    frame = metadata()
+    assert set(SHARED_COHORTS) <= set(neuroverse)
+    assert set(SHARED_COHORTS.values()) == set(SHARED_COHORT_DESCRIPTIONS)
+
+    expected_pairs = [
+        ("ParkinsonsShortInterval", "ParkinsonsRestIowa", "iowa_parkinsons"),
+        ("Alzheimers", "DementiaPhotic", "ahepa_dementia"),
+        ("AcuteTBIVisualMemory", "TBIAuditoryOddball", "unm_tbi_cbrr"),
+        ("ParkinsonsRest", "ParkinsonsReinforcement", "unm_parkinsons"),
+        ("ArithmeticDifficulty", "NBackDifficulty", "hull_cognitive_workload"),
+    ]
+    for first, second, cohort_key in expected_pairs:
+        assert frame.at[first, "shared_cohort"] == cohort_key
+        assert frame.at[second, "shared_cohort"] == cohort_key
+
+    for erp_name in ("WordRelatedness", "FaceStimuli", "AuditoryDeviance", "SpatialAttention"):
+        assert frame.at[erp_name, "shared_cohort"] == "erp_core"
+
+    # Independent familial AD kindred is distinct from Greek sporadic AHEPA dementia cohort
+    assert frame.at["FamilialAlzheimersRest", "shared_cohort"] is None
+    assert frame.at["AdultADHDAttention", "shared_cohort"] is None
+    assert frame.at["DepressionRest", "shared_cohort"] is None
+    assert frame.at["ImaginedArmGraspElbow", "shared_cohort"] is None
+    assert frame.at["ImaginedLimbActions", "shared_cohort"] is None

@@ -18,7 +18,8 @@
       "source_file": true,
       "original_partition": false,
       "original_reference_documented": true
-    }
+    },
+    "recovered_channel_names": "E1..E16, E28 from Zhang, Yong & Menon (2017, PLOS ONE) 32-channel EGI Geodesic Sensor Net specification and MOABB Zhang2017 (nearest 10-05 sites recorded in anatomical_name)"
   },
   "missing_or_inconsistent": [
     "Anatomical channel identities absent in original header; inferred loader EGI1-16/E28 mapping not accepted as recovered names",

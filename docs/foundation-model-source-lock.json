@@ -61,6 +61,130 @@
           "git_blob_sha1": null
         }
       ]
+    },
+    {
+      "repo": "braindecode/eegpt-pretrained",
+      "revision": "317d19e65eef7fda4681430bca303e5f2d371629",
+      "licence": "bsd-3-clause",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 5429,
+          "sha256": "2090d059f99a81cc276f17bf824bc9a249864cc421190933adce3d18addc13d7",
+          "git_blob_sha1": "8b923f086f2cc354f47ac663513948f6be28e4c9"
+        },
+        {
+          "path": "config.json",
+          "size": 9983,
+          "sha256": "445387a1ce5cfff6d3dda1ff8da3a62fad9fbfecf0c5fefcf46cb2aa9d800d8a",
+          "git_blob_sha1": "eb177f0e943eff07c8a10cfb235233823b04ae6e"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 101160080,
+          "sha256": "fb34c20609983324679b9534f9d17a2289a232d0276dd2b8b7d5b088f876f621",
+          "git_blob_sha1": "45147fb016a14368dae521aea88ee624f6188acb"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 101188991,
+          "sha256": "d31d742777d00d12ad6dd3b7f89d77fc18c5229d15acf796740e5775f7b8c5ec",
+          "git_blob_sha1": "b342744b8c5c30f1361e0e2e3c85e77e7bcfd397"
+        }
+      ]
+    },
+    {
+      "repo": "braindecode/biot-pretrained-shhs-prest-18chs",
+      "revision": "499cd87f693b17809804378212bf38ca7f671b2f",
+      "licence": "bsd-3-clause",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 3117,
+          "sha256": "130fbaf8cfea7b0260048a5f5c1ac11ff1f0d177c8887165f9ef5d2842934494",
+          "git_blob_sha1": "0039d2af97cbf65708f68c0d171dce7a8e037bfc"
+        },
+        {
+          "path": "config.json",
+          "size": 158,
+          "sha256": "a1e54254ec66e1f567c712417da61238492fe5f338885a0fd87c22a1c36629c4",
+          "git_blob_sha1": "bec7c5a8225726f5490a3d8d9a47930f06aa9aab"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 13779864,
+          "sha256": "3a2a1ce40bb450e434c75f224823f21e4bdd2854deec2a361b1cf225d3a8cc71",
+          "git_blob_sha1": "f04a133a93f08d3648129e9934df40060bfc456b"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 13798904,
+          "sha256": "5b42659cb87bf59faf899fcffabce982c3469dd9bb4bbc8c09e369770592395f",
+          "git_blob_sha1": "2831aa1d2a40db58de0cc2242df52a1a81853e7c"
+        }
+      ]
+    },
+    {
+      "repo": "braindecode/biot-pretrained-prest-16chs",
+      "revision": "1f9c6b83daa71cc6a1e872d1b667f4156f8779bd",
+      "licence": "bsd-3-clause",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 2785,
+          "sha256": "79d6ade61fbc7f7eb1c899671c012d368d1272bb0955c30b0b3f29524770294a",
+          "git_blob_sha1": "68709957f697439966f7f4f6fa1ac763e205c7a1"
+        },
+        {
+          "path": "config.json",
+          "size": 158,
+          "sha256": "c40856c0048cf52da6e3c9d501241fa92aa073c027f0adf42fdeb78d6bfc7170",
+          "git_blob_sha1": "a532e40e9fda726178544fe8135a2b39d5d9186e"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 13777800,
+          "sha256": "b58921441964b0e791a4f916d72ee09411ec18067af4cc466cc49c6dda20a16b",
+          "git_blob_sha1": "5c33802bd5b1954eefe3780d8418f2011d3e9ea7"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 13796856,
+          "sha256": "90232689dccbec8a901940894c4250eb2bce4daf843299e0fdbc7f9f3bc7c885",
+          "git_blob_sha1": "cc065dcdc367d3bbb802864e41331d3d56cebbe2"
+        }
+      ]
+    },
+    {
+      "repo": "braindecode/biot-pretrained-six-datasets-18chs",
+      "revision": "ea9660f7ff925c551c56142a0f469ed75eef861d",
+      "licence": "bsd-3-clause",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 3982,
+          "sha256": "951f222faeba2b385a6574834a7830401c4a048f9e965ccd3377f590c12df5da",
+          "git_blob_sha1": "a43a9875d601fb03d18b7b2701d6711c42a289f1"
+        },
+        {
+          "path": "config.json",
+          "size": 158,
+          "sha256": "a1e54254ec66e1f567c712417da61238492fe5f338885a0fd87c22a1c36629c4",
+          "git_blob_sha1": "bec7c5a8225726f5490a3d8d9a47930f06aa9aab"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 13779864,
+          "sha256": "a218f4054ae29962c6fd9d23d94c446d354c4f53e805a6771c85749ccc20baaa",
+          "git_blob_sha1": "a508559df067a3bcf5143dcee369fde8078b0e68"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 13798904,
+          "sha256": "9b84dfae14503226b01d992071d3390333d4c044ab4bedb7eeeac11f888541e6",
+          "git_blob_sha1": "19995c4cc47ea19c5174c457dcdeeabb684c0fa0"
+        }
+      ]
     }
   ],
   "notes": "Checkpoint licence is recorded from the model card. Pretraining-data overlap requires a separate audit."

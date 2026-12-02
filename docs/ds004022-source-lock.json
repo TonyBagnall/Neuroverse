@@ -1,0 +1,741 @@
+{
+  "dataset": "ImaginedLimbActions",
+  "source_record_id": "openneuro:ds004022:1.0.0",
+  "source_revision": "OpenNeuro ds004022 v1.0.0 (DOI 10.18112/openneuro.ds004022.v1.0.0)",
+  "licence": "CC0-1.0",
+  "licence_evidence": "dataset_description.json License='CC0'",
+  "source_urls": [
+    "https://doi.org/10.18112/openneuro.ds004022.v1.0.0",
+    "https://openneuro.org/datasets/ds004022/versions/1.0.0"
+  ],
+  "files": [
+    {
+      "name": "CHANGES",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/CHANGES",
+      "bytes": 65,
+      "md5": "0e772f1546ccf02852c738ac0ef987a4",
+      "checksum": "sha256:894dac5bda2670b36abab9222b4787dad7800ab5401283522e68948443ce9502",
+      "sha256": "894dac5bda2670b36abab9222b4787dad7800ab5401283522e68948443ce9502"
+    },
+    {
+      "name": "README",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/README",
+      "bytes": 734,
+      "md5": "9606dc5b94c34604c5c564a9aef88b33",
+      "checksum": "sha256:7baeb65c814d4781eeabafc4c49506d530c1dd77cab4e71c8603a0732c1a8bf4",
+      "sha256": "7baeb65c814d4781eeabafc4c49506d530c1dd77cab4e71c8603a0732c1a8bf4"
+    },
+    {
+      "name": "dataset_description.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/dataset_description.json",
+      "bytes": 544,
+      "md5": "7ffca444ba010cce8d88f75603872e36",
+      "checksum": "sha256:558fdd04b5dd20d286a9b9fb085c5a1def7fb86147c25c18f89f2fd6426e4413",
+      "sha256": "558fdd04b5dd20d286a9b9fb085c5a1def7fb86147c25c18f89f2fd6426e4413"
+    },
+    {
+      "name": "participants.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/participants.json",
+      "bytes": 803,
+      "md5": "03ad411e39e1b665f4205f0df7ffddb6",
+      "checksum": "sha256:163c9b864d5bd5c0d87cad77320ccce693439496e66a8e9064d121ee4379b6f7",
+      "sha256": "163c9b864d5bd5c0d87cad77320ccce693439496e66a8e9064d121ee4379b6f7"
+    },
+    {
+      "name": "participants.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/participants.tsv",
+      "bytes": 186,
+      "md5": "7e774e508651053d4f106e1bd0824f92",
+      "checksum": "sha256:5cd502c06e4c0d0a727594a77be0594d6a63a673faf87743a56579f274bd44f1",
+      "sha256": "5cd502c06e4c0d0a727594a77be0594d6a63a673faf87743a56579f274bd44f1"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-1_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-1_eeg.fdt",
+      "bytes": 30594240,
+      "md5": "124d44fa06063e18cb7cf83463ecf6da",
+      "checksum": "sha256:acb25458244f736e1904ea03058981b35ccd6ea61f5f1ff258dde48e4c4107a3",
+      "sha256": "acb25458244f736e1904ea03058981b35ccd6ea61f5f1ff258dde48e4c4107a3"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-1_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-1_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-1_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-1_eeg.set",
+      "bytes": 1867200,
+      "md5": "4ae83e2fa76c4fde35e7321a31932219",
+      "checksum": "sha256:95aa4bd4528f27f5f17b0bfcd66c42609a28bd946c8b73cd7041ee6c9fe8c8b9",
+      "sha256": "95aa4bd4528f27f5f17b0bfcd66c42609a28bd946c8b73cd7041ee6c9fe8c8b9"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-1_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-1_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-2_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-2_eeg.fdt",
+      "bytes": 27717120,
+      "md5": "a7d634c699750b66082adae2015129cb",
+      "checksum": "sha256:a94403e13e82bfff4530b043fa34f0b26b7b193c26a4ed3f72a262264693b7d5",
+      "sha256": "a94403e13e82bfff4530b043fa34f0b26b7b193c26a4ed3f72a262264693b7d5"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-2_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-2_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-2_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-2_eeg.set",
+      "bytes": 1707360,
+      "md5": "798c2810eefa177b7ca274d5b82a6b54",
+      "checksum": "sha256:58e576b99f5f04c46a77b8544b350d1efefdafa718239a9c889f3bb9d7e42706",
+      "sha256": "58e576b99f5f04c46a77b8544b350d1efefdafa718239a9c889f3bb9d7e42706"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-2_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-2_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-3_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-3_eeg.fdt",
+      "bytes": 28810800,
+      "md5": "08e1235eadae7f8e4c4645b63b3dcdb7",
+      "checksum": "sha256:b09129027d123a1711da65c9ba1ba6d3b99b33ccc7157cf366c0d137bcdca154",
+      "sha256": "b09129027d123a1711da65c9ba1ba6d3b99b33ccc7157cf366c0d137bcdca154"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-3_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-3_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-3_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-3_eeg.set",
+      "bytes": 1768120,
+      "md5": "7e2d7129abe242f4b25213b3b8d4fc4b",
+      "checksum": "sha256:4244b774f7c72536bab7e90f7b7e2c402a38f431f6a661feaf1bd8b219670cff",
+      "sha256": "4244b774f7c72536bab7e90f7b7e2c402a38f431f6a661feaf1bd8b219670cff"
+    },
+    {
+      "name": "sub-01/eeg/sub-01_task-motorimagery_run-3_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-01/eeg/sub-01_task-motorimagery_run-3_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-1_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-1_eeg.fdt",
+      "bytes": 30013920,
+      "md5": "5c748f47e4a34c8086d135815a667bf3",
+      "checksum": "sha256:57d6b326a126ed18ed3a644ec79cabb5c811e6af904932c793a8e1088a6dd07e",
+      "sha256": "57d6b326a126ed18ed3a644ec79cabb5c811e6af904932c793a8e1088a6dd07e"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-1_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-1_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-1_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-1_eeg.set",
+      "bytes": 1834960,
+      "md5": "d968c975d054e681848a9d659cb84d8a",
+      "checksum": "sha256:9d43e40ca92c11ea40a6f11b4c0712e888517088c3f1381b75f0ae491e7c54c6",
+      "sha256": "9d43e40ca92c11ea40a6f11b4c0712e888517088c3f1381b75f0ae491e7c54c6"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-1_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-1_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-2_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-2_eeg.fdt",
+      "bytes": 29140560,
+      "md5": "0f9df7008b5cc866b04f27f9cade4dee",
+      "checksum": "sha256:f4caf060a8a2949c6624d569faed43c7a67b738f33e1a32c4ee80fc546aa3941",
+      "sha256": "f4caf060a8a2949c6624d569faed43c7a67b738f33e1a32c4ee80fc546aa3941"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-2_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-2_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-2_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-2_eeg.set",
+      "bytes": 1786440,
+      "md5": "2c9c6098af7584c0a73a6630000b10ee",
+      "checksum": "sha256:892d5b7232c6ea7c76571c6abb260fabdc629989249c36ed16f4e1f364fbbc00",
+      "sha256": "892d5b7232c6ea7c76571c6abb260fabdc629989249c36ed16f4e1f364fbbc00"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-2_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-2_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-3_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-3_eeg.fdt",
+      "bytes": 28852560,
+      "md5": "66df1fd64e188bbdeee99acd521db4a5",
+      "checksum": "sha256:a82ea7f279af7f97b26c55c3daaddd03967200537ca8368b8d4930b0e969f441",
+      "sha256": "a82ea7f279af7f97b26c55c3daaddd03967200537ca8368b8d4930b0e969f441"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-3_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-3_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-3_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-3_eeg.set",
+      "bytes": 1770440,
+      "md5": "a1f9f5b728a2f9c3545ea047d7dbc872",
+      "checksum": "sha256:d6eca6e1a15e6414e64442ea99b4cc6ec5e75c403b5cb1d5edf3591951ace6ae",
+      "sha256": "d6eca6e1a15e6414e64442ea99b4cc6ec5e75c403b5cb1d5edf3591951ace6ae"
+    },
+    {
+      "name": "sub-02/eeg/sub-02_task-motorimagery_run-3_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-02/eeg/sub-02_task-motorimagery_run-3_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-1_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-1_eeg.fdt",
+      "bytes": 29892240,
+      "md5": "3bc0f5cbe2330cb99577984441fb4dc8",
+      "checksum": "sha256:bfc5b91e838e06eea4800d400087f51e238576fdc7fcead567428537d274b598",
+      "sha256": "bfc5b91e838e06eea4800d400087f51e238576fdc7fcead567428537d274b598"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-1_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-1_eeg.json",
+      "bytes": 712,
+      "md5": "544834fc42594ed40bef7356e8f89481",
+      "checksum": "sha256:6570a35c6ba600f21448d99caca1ae43cb913f72caa169429eea8eac736fc959",
+      "sha256": "6570a35c6ba600f21448d99caca1ae43cb913f72caa169429eea8eac736fc959"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-1_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-1_eeg.set",
+      "bytes": 1828192,
+      "md5": "e78fa2c5c574e6508d567f7f9046fb50",
+      "checksum": "sha256:6f9166a864dc16d9afce30acd7dddbc1e03ccc52c84c223d64fd4dd604f75695",
+      "sha256": "6f9166a864dc16d9afce30acd7dddbc1e03ccc52c84c223d64fd4dd604f75695"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-1_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-1_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-2_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-2_eeg.fdt",
+      "bytes": 29272320,
+      "md5": "76019bb06090ea42dcd84627ed5b1ee6",
+      "checksum": "sha256:5ee2a6f7bb3ef2b8fcab46e849fb0bc2927b78b8719528d0c67f02c6d866f3e2",
+      "sha256": "5ee2a6f7bb3ef2b8fcab46e849fb0bc2927b78b8719528d0c67f02c6d866f3e2"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-2_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-2_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-2_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-2_eeg.set",
+      "bytes": 1793752,
+      "md5": "c286f8d69eb0acdd815fdef4bb6e3305",
+      "checksum": "sha256:7d5dca98f25645707394673369e5d3bd5490a0b38f8fdf8eaab2b5ac8a61feb0",
+      "sha256": "7d5dca98f25645707394673369e5d3bd5490a0b38f8fdf8eaab2b5ac8a61feb0"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-2_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-2_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-3_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-3_eeg.fdt",
+      "bytes": 29448000,
+      "md5": "580656ac15eb9329f75efec430d5cb32",
+      "checksum": "sha256:aa2a83730e3477d901456e53646475a03638c72a94816debd60948e40794e4f6",
+      "sha256": "aa2a83730e3477d901456e53646475a03638c72a94816debd60948e40794e4f6"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-3_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-3_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-3_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-3_eeg.set",
+      "bytes": 1803512,
+      "md5": "777067a265c9e274fd4b513843bac688",
+      "checksum": "sha256:b5927ee4e2d815b379899128ea621f69af46133aed53704a5cee0a4adaa7fba6",
+      "sha256": "b5927ee4e2d815b379899128ea621f69af46133aed53704a5cee0a4adaa7fba6"
+    },
+    {
+      "name": "sub-03/eeg/sub-03_task-motorimagery_run-3_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-03/eeg/sub-03_task-motorimagery_run-3_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-1_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-1_eeg.fdt",
+      "bytes": 29311920,
+      "md5": "f5430816c31c3d4a757d83c8042654b6",
+      "checksum": "sha256:a4d4e8c645fcfca877777ce6409e255ef80d64f2c313a6524d6d03b6f6b9351a",
+      "sha256": "a4d4e8c645fcfca877777ce6409e255ef80d64f2c313a6524d6d03b6f6b9351a"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-1_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-1_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-1_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-1_eeg.set",
+      "bytes": 1795952,
+      "md5": "59335c27129b3bdc5d99f3237bb549f0",
+      "checksum": "sha256:6f6d4d181dc22c86dddb83556ba5d9dc759151c5aa0a3fdb4e02475d265b1200",
+      "sha256": "6f6d4d181dc22c86dddb83556ba5d9dc759151c5aa0a3fdb4e02475d265b1200"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-1_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-1_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-2_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-2_eeg.fdt",
+      "bytes": 29487600,
+      "md5": "fe50ce725fd730a1f9d3f3087e68c2c6",
+      "checksum": "sha256:1a7bc07170ec75725c9f72b670eb36021f6d095f672f6705d2ee888ca8d48e06",
+      "sha256": "1a7bc07170ec75725c9f72b670eb36021f6d095f672f6705d2ee888ca8d48e06"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-2_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-2_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-2_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-2_eeg.set",
+      "bytes": 1805712,
+      "md5": "c0257215163f81e5eeb94c4044b7d8dc",
+      "checksum": "sha256:4eaf980259ec5678d0122b4fa19d464fdcfd645c5190310261822bb0654a3733",
+      "sha256": "4eaf980259ec5678d0122b4fa19d464fdcfd645c5190310261822bb0654a3733"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-2_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-2_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-3_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-3_eeg.fdt",
+      "bytes": 29526480,
+      "md5": "84e1ab00a9752531471c4a9bc35fafb9",
+      "checksum": "sha256:5e8e8046751192c4f8ca70af1394d135af38db47721baa19afb2ec9e78cc9351",
+      "sha256": "5e8e8046751192c4f8ca70af1394d135af38db47721baa19afb2ec9e78cc9351"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-3_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-3_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-3_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-3_eeg.set",
+      "bytes": 1807872,
+      "md5": "41eeb546068073387e59ba7cb4bbaf20",
+      "checksum": "sha256:890d034364fafb017f663f1f022cc5c44117da92f0eddf8ffa3054d03fda6d1b",
+      "sha256": "890d034364fafb017f663f1f022cc5c44117da92f0eddf8ffa3054d03fda6d1b"
+    },
+    {
+      "name": "sub-04/eeg/sub-04_task-motorimagery_run-3_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-04/eeg/sub-04_task-motorimagery_run-3_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-1_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-1_eeg.fdt",
+      "bytes": 29202480,
+      "md5": "cab336c743cba7de2e401fce0eadc776",
+      "checksum": "sha256:2c570b2500527de553175241fb805a13d713a5dfcc8c2cba18427f8743ecfefd",
+      "sha256": "2c570b2500527de553175241fb805a13d713a5dfcc8c2cba18427f8743ecfefd"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-1_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-1_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-1_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-1_eeg.set",
+      "bytes": 1789872,
+      "md5": "9f63e53151e0af63c36c7c917199f667",
+      "checksum": "sha256:1a51711d4a26fb6d2a2cfdd8ebd11f601a96eb89ae6cff8bead02b6c6c4856a1",
+      "sha256": "1a51711d4a26fb6d2a2cfdd8ebd11f601a96eb89ae6cff8bead02b6c6c4856a1"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-1_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-1_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-2_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-2_eeg.fdt",
+      "bytes": 28457280,
+      "md5": "acb080dda4bf2bb11c58d85b8cccbe3b",
+      "checksum": "sha256:38e0c89c2e41173cde5b9101b138acc897043a238926b756e60997580f2398ad",
+      "sha256": "38e0c89c2e41173cde5b9101b138acc897043a238926b756e60997580f2398ad"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-2_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-2_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-2_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-2_eeg.set",
+      "bytes": 1748472,
+      "md5": "ecb8862e21199e2af87f52f5be03b77f",
+      "checksum": "sha256:4eeb17e7f97fbd91055da026e479adbcf9030045939a3ddf2bbb00ef61da27e4",
+      "sha256": "4eeb17e7f97fbd91055da026e479adbcf9030045939a3ddf2bbb00ef61da27e4"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-2_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-2_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-3_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-3_eeg.fdt",
+      "bytes": 28185840,
+      "md5": "ecf35a04bfbb9ebc23613c5fae701cbe",
+      "checksum": "sha256:f7069008568c423c71caf75295e1fbc6da4a7773a3d6f44461dc1f12fb46c103",
+      "sha256": "f7069008568c423c71caf75295e1fbc6da4a7773a3d6f44461dc1f12fb46c103"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-3_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-3_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-3_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-3_eeg.set",
+      "bytes": 1733392,
+      "md5": "e6081105d566577f9cdf17f67afc0694",
+      "checksum": "sha256:2b855116160a6a95e7131ccc04cf53af291667f4a9ce4ccfe1c68845e90a2f3a",
+      "sha256": "2b855116160a6a95e7131ccc04cf53af291667f4a9ce4ccfe1c68845e90a2f3a"
+    },
+    {
+      "name": "sub-05/eeg/sub-05_task-motorimagery_run-3_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-05/eeg/sub-05_task-motorimagery_run-3_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-1_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-1_eeg.fdt",
+      "bytes": 28558800,
+      "md5": "3660b3ebf6fc9a9b35d092cc87bab6b7",
+      "checksum": "sha256:9a46259321e2cd5628c066dcd3c503f190d90f9e05fee744282cb5edb4168724",
+      "sha256": "9a46259321e2cd5628c066dcd3c503f190d90f9e05fee744282cb5edb4168724"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-1_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-1_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-1_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-1_eeg.set",
+      "bytes": 1754112,
+      "md5": "a98b9ae42b4fb9700ff40471d6bfffdf",
+      "checksum": "sha256:f76b8f51223f75fbefbb12b925aaedcbc8ac47753e50c5dba4d0c43ef642c2f4",
+      "sha256": "f76b8f51223f75fbefbb12b925aaedcbc8ac47753e50c5dba4d0c43ef642c2f4"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-1_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-1_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-2_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-2_eeg.fdt",
+      "bytes": 28751760,
+      "md5": "0caa4ae915ca61c0deff28b5737e00fd",
+      "checksum": "sha256:48c08f0dcb9b03496307401afbc9b5fca2254f3117982f1e4ed86b532f7a7e18",
+      "sha256": "48c08f0dcb9b03496307401afbc9b5fca2254f3117982f1e4ed86b532f7a7e18"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-2_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-2_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-2_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-2_eeg.set",
+      "bytes": 1764832,
+      "md5": "2be211e95eb9d5c2ee0b7ee4df455efe",
+      "checksum": "sha256:41a0412beca984fdf4cb147ee293733593075e25d4abdccb82b5b1e821d547b7",
+      "sha256": "41a0412beca984fdf4cb147ee293733593075e25d4abdccb82b5b1e821d547b7"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-2_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-2_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-3_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-3_eeg.fdt",
+      "bytes": 28358640,
+      "md5": "ec4e06d41f7e7f7b3d27531d8ddf6394",
+      "checksum": "sha256:9e0d1a955fd7f11cc8f265d77f28c516198dc6effcc600c0cd18924ce6e6c1dd",
+      "sha256": "9e0d1a955fd7f11cc8f265d77f28c516198dc6effcc600c0cd18924ce6e6c1dd"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-3_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-3_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-3_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-3_eeg.set",
+      "bytes": 1742992,
+      "md5": "9eb3a6dd00a847a1c911762d1e9de1d9",
+      "checksum": "sha256:f95b4430a634581cc52834db80f8833e69e94d1d180ed1c6003eb5afb575ad07",
+      "sha256": "f95b4430a634581cc52834db80f8833e69e94d1d180ed1c6003eb5afb575ad07"
+    },
+    {
+      "name": "sub-06/eeg/sub-06_task-motorimagery_run-3_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-06/eeg/sub-06_task-motorimagery_run-3_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-1_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-1_eeg.fdt",
+      "bytes": 28506240,
+      "md5": "aad9cb018687e0e26c1d48ea5b3de62b",
+      "checksum": "sha256:ad7c772f99dd707706778a5bdcd32984ed7772dfc41beeb99a3187682e0a1dc9",
+      "sha256": "ad7c772f99dd707706778a5bdcd32984ed7772dfc41beeb99a3187682e0a1dc9"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-1_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-1_eeg.json",
+      "bytes": 712,
+      "md5": "544834fc42594ed40bef7356e8f89481",
+      "checksum": "sha256:6570a35c6ba600f21448d99caca1ae43cb913f72caa169429eea8eac736fc959",
+      "sha256": "6570a35c6ba600f21448d99caca1ae43cb913f72caa169429eea8eac736fc959"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-1_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-1_eeg.set",
+      "bytes": 1751200,
+      "md5": "8744e41ea720482b588d0474e97289df",
+      "checksum": "sha256:495f28ffa725f9f95fd55fdf085ee93edc35730f332cf02f227ffb859c0b0d3c",
+      "sha256": "495f28ffa725f9f95fd55fdf085ee93edc35730f332cf02f227ffb859c0b0d3c"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-1_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-1_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-2_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-2_eeg.fdt",
+      "bytes": 28682640,
+      "md5": "d28b22d4fe9ecc3c88d7018757142cb6",
+      "checksum": "sha256:61225d53bec55dba5bfe1b0beb4b0dab7656da7b954013a079da03368a0816c5",
+      "sha256": "61225d53bec55dba5bfe1b0beb4b0dab7656da7b954013a079da03368a0816c5"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-2_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-2_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-2_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-2_eeg.set",
+      "bytes": 1761000,
+      "md5": "7d1926f2048ba9fdc89cb364f57243b4",
+      "checksum": "sha256:c19a1e33c7338e833bd41e6a8bff1828dea9c064dd33c7fedb2f5d6751ff3d2b",
+      "sha256": "c19a1e33c7338e833bd41e6a8bff1828dea9c064dd33c7fedb2f5d6751ff3d2b"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-2_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-2_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-3_eeg.fdt",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-3_eeg.fdt",
+      "bytes": 28365840,
+      "md5": "115f2da3f32411652fb9b8c6710ecd6b",
+      "checksum": "sha256:464926cf1a53055d096ca86e8293a19aa16991c71c5a9e0fe87007bbadd3e028",
+      "sha256": "464926cf1a53055d096ca86e8293a19aa16991c71c5a9e0fe87007bbadd3e028"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-3_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-3_eeg.json",
+      "bytes": 712,
+      "md5": "5e96c5cdd3466f5ec83c31b74518cdbc",
+      "checksum": "sha256:b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595",
+      "sha256": "b0fcebb367c09b693af1e008c9014cfa506469d2fa018b323dbc8649a3282595"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-3_eeg.set",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-3_eeg.set",
+      "bytes": 1743400,
+      "md5": "d9038cf76847c07ea4b96e1783783350",
+      "checksum": "sha256:4d2d8405ec2c4c64af00d1386273896f742bf5e1c7fed89462c673480f0f5051",
+      "sha256": "4d2d8405ec2c4c64af00d1386273896f742bf5e1c7fed89462c673480f0f5051"
+    },
+    {
+      "name": "sub-07/eeg/sub-07_task-motorimagery_run-3_electrodes.tsv",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/sub-07/eeg/sub-07_task-motorimagery_run-3_electrodes.tsv",
+      "bytes": 443,
+      "md5": "3959c37c4499a50cd252ed937d2993b8",
+      "checksum": "sha256:bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57",
+      "sha256": "bbe0286ac64fe1bf458dc0575544e67c0d80f0681c4a3c91d0b1b5514a515d57"
+    },
+    {
+      "name": "task_motorimagery_eeg.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/task_motorimagery_eeg.json",
+      "bytes": 946,
+      "md5": "71607b5b34a686378fd28cb24c49288a",
+      "checksum": "sha256:079f1ac6a325324fa0223a15edc50e20ef2f0d7fa5b570d199b1639dbb2d2924",
+      "sha256": "079f1ac6a325324fa0223a15edc50e20ef2f0d7fa5b570d199b1639dbb2d2924"
+    },
+    {
+      "name": "task_motorimagery_nirs.json",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004022/task_motorimagery_nirs.json",
+      "bytes": 881,
+      "md5": "26fe80422570d155724df812a814ae1d",
+      "checksum": "sha256:9d8774238d4da7a8f61c846fd3226349ff5dd9c33ed0140cbbb5aea0370e5593",
+      "sha256": "9d8774238d4da7a8f61c846fd3226349ff5dd9c33ed0140cbbb5aea0370e5593"
+    }
+  ]
+}
