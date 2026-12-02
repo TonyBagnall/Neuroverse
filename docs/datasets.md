@@ -1,5 +1,8 @@
 # Datasets
 
+Current core selection: **30 MI / 30 Clinical / 30 Cognitive (`90` Core)** in [`eeg.txt`](../eeg.txt), with **115** total open-access scalp EEG problems in [`eeg_114.txt`](../eeg_114.txt) (`90` Core + `24` Extended BCI + `HaaglandenSleepStages` in Extended `Sleep`) and **133** registered archive problems in [`neuroverse/datasets.py`](../neuroverse/datasets.py). All dataset renames (`LowCost -> ImaginedDominantHandRest`, `SitStand -> ImaginedSitStand`, `ShortIntervalTask -> ParkinsonsShortInterval`, `PhotoStimulation -> DementiaPhotic`, `CovidSurvivors -> PostCovidRest`, `AlcoholBandit -> AlcoholUseBandit`, `StrokeMotorImagery -> StrokeHandCues`, `SleepDeprivation -> SleepDeprivationRest`, `FuzzySemantics -> SemanticTargets`, `PsychosisRestFirst/Second -> PsychosisRestCohort1/2`) are mapped in `LEGACY_DATASET_NAMES`.
+
+For the dedicated **90-problem (`30 / 30 / 30`) Core benchmark table** with dimensions and clickable upstream recording sources, see [Core 90 benchmark datasets](core-90-datasets.md).
 For original recording sources, alternative names, dimensions, paper references
 and unresolved source discrepancies, see [Dataset provenance](dataset-provenance.md).
 For the channel and case-metadata sidecar audit, see
@@ -9,7 +12,7 @@ the [Signal scale and flat-channel audit](signal-scale-audit.md).
 Applied signal and metadata corrections are documented in
 [Local data corrections](local-data-corrections.md).
 
-The registry includes 95 additions to the original published benchmark.
+The registry includes 103 additions to the original published benchmark.
 OpenEEGBench sources are prepared using the
 [standalone import tools](openeegbench-import.md).
 The [additional dataset descriptions](additional-datasets.md) document MentalArithmetic,
@@ -25,180 +28,159 @@ collection includes the documented [local corrections](local-data-corrections.md
 The archive is a sub-collection of the
 [Multiverse](https://github.com/aeon-toolkit/multiverse) archive for multivariate time
 series classification, and some of these datasets are also in its benchmark subset,
-Multiverse-core. The local collection now contains 125 prepared
+Multiverse-core. The local collection now contains 133 registered
 classification problems, including the additional preparations described below.
 The primary scalp EEG benchmark list in `eeg.txt` contains 90 open-access problems
 (`30` strict scalp-EEG Motor Imagery tasks in `MI`, `30` `Clinical` tasks, and `30`
-`Cognitive` and affective tasks), within the extended 114-problem open scalp EEG
+`Cognitive` and affective tasks), within the extended 115-problem open scalp EEG
 list in `eeg_114.txt` (which adds `6` executed and pre-movement tasks in `ME`, `8`
-`ERP`, `6` `VEP`, and `4` `Speech` BCI tasks). Both lists exclude the restricted-access
-fibromyalgia cohorts (`FibroLiverpool`, `FibroUEA`), Blink, ButtonPress, Sleep and
-EpilepticSeizures, plus FaceDetection, HandMovementDirection, MatchWords and
-MindReading (MEG), and MotorImagery (ECoG). Their registry entries, archived paper
-results, and local files are retained. See the
+`ERP`, `6` `VEP`, `4` `Speech` BCI tasks, and `1` `Sleep` staging task `HaaglandenSleepStages`). Both lists exclude the restricted-access
+fibromyalgia cohorts (`FibroLiverpool`, `FibroUEA`), Blink, ButtonPress, ClinicalSleepStages,
+EyesOpenShut, FeedbackButton, ImaginedLeftRightHandRest, ImaginedRightHandFeetRest, LongIntervalTask, NBackAudioCondition, Sleep and EpilepticSeizures, plus FaceDetection,
+HandMovementDirection, MatchWords and MindReading (MEG), and MotorImagery (ECoG).
+Their registry entries, archived paper results, and local files are retained. Known shared or overlapping participant cohorts across distinct EEG recordings (`ParkinsonsShortInterval`/`ParkinsonsRestIowa`, `Alzheimers`/`DementiaPhotic`, `AcuteTBIVisualMemory`/`TBIAuditoryOddball`, and others) are tracked in `metadata()["shared_cohort"]` and documented in [Known shared participant cohorts](dataset-provenance.md#known-shared-participant-cohorts). See the
 [study taxonomy and counts](problem-taxonomy.md) and the
 [scalp-EEG MI candidate queue](scalp-mi-candidates.md).
 
 ## Archive datasets
 
 <!-- DATASETS:START -->
-| Dataset | Domain | Study type | Channels | Length | Classes | Subjects | Train | Test | Hz | Availability |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ALSAttention | BCI | ERP | 8 | 256 | 2 | 8 | 14400 | 19200 | 256 | local |
-| AcuteTBIVisualMemory | Med | Clinical | 63 | 2000 | 2 | 86 | 1920 | 660 | 500 | local |
-| AdultSeizures | Med | Clinical | 29 | 2048 | 2 | 14 | 1572 | 591 | 512 | local |
-| AffectiveMusic | Psy | Cognitive | 19 | 4000 | 4 | 31 | 2588 | 904 | 1000 | local |
-| AlcoholBandit | Med | Clinical | 59 | 2000 | 2 | 53 | 1170 | 420 | 500 | local |
-| Alzheimers | Med | Clinical | 19 | 15000 | 3 | 88 | 45 | 43 | 500 | aeon/Zenodo |
-| AlzheimersAuditory | Med | Clinical | 19 | 1000 | 3 | 33 | 2020 | 1000 | 250 | local |
-| ArithmeticDifficulty | Psy | Cognitive | 19 | 1500 | 7 | 18 | 819 | 315 | 250 | local |
-| ArmCoordination | BCI | ME | 64 | 1500 | 2 | 8 | 1498 | 505 | 500 | local |
-| ArmMovements | BCI | ME | 61 | 1536 | 7 | 15 | 4620 | 1680 | 512 | local |
-| AuditoryDeviance | Psy | Cognitive | 30 | 1024 | 2 | 40 | 11934 | 4000 | 1024 | local |
-| BanditGambling | Psy | Cognitive | 63 | 500 | 2 | 23 | 8146 | 2870 | 500 | local |
-| Blink | BCI | &mdash; | 4 | 510 | 2 | &mdash; | 500 | 450 | 255 | aeon/Zenodo |
-| ButtonPress | BCI | &mdash; | 32 | 1000 | 2 | 1 | 120 | 120 | 1000 | aeon/Zenodo |
-| ChildhoodSeizures | Med | Clinical | 17 | 2000 | 2 | 22 | 34045 | 2140 | 200 | local |
-| ClinicalSleepStages | Med | Clinical | 6 | 6000 | 5 | 82 | 64889 | 8803 | 200 | local |
-| CodedFlickerTargets | BCI | VEP | 28 | 1100 | 4 | 12 | 2160 | 720 | 500 | local |
-| CodedSymbols | BCI | VEP | 8 | 16128 | 20 | 30 | 2200 | 800 | 512 | local |
-| CognitiveLoadTasks | Psy | Cognitive | 8 | 1000 | 4 | 40 | 3600 | 1200 | 250 | local |
-| CovidSurvivors | Med | Clinical | 19 | 400 | 2 | 172 | 25319 | 11216 | 200 | local |
-| EpilepticSeizures | Med | &mdash; | 1 | 178 | 2 | &mdash; | 80 | 11420 | 178 | aeon/Zenodo |
-| EyesOpenShut | BCI | Cognitive | 14 | 128 | 2 | &mdash; | 56 | 42 | 128 | aeon/Zenodo |
-| FaceDetection | Psy | &mdash; | 144 | 62 | 2 | &mdash; | 5890 | 3524 | 250 | aeon/Zenodo |
-| FaceStimuli | Psy | Cognitive | 30 | 1024 | 4 | 40 | 9600 | 3200 | 1024 | local |
-| FamilialAlzheimersRest | Med | Clinical | 58 | 4000 | 2 | 43 | 960 | 330 | 1000 | local |
-| FeedbackButton | Psy | Cognitive | 61 | 450 | 2 | 57 | 1700 | 1150 | 500 | aeon/Zenodo |
-| FeetHands | BCI | ME | 64 | 640 | 2 | 105 | 2835 | 1890 | 160 | aeon/Zenodo |
-| FibroLiverpool | Med | &mdash; | 64 | 15360 | 2 | 36 | 15 | 21 | 512 | restricted |
-| FibroUEA | Med | &mdash; | 64 | 15000 | 2 | 41 | 17 | 23 | 500 | restricted |
-| FingerMovements | BCI | ME | 28 | 50 | 2 | &mdash; | 316 | 100 | 100 | aeon/Zenodo |
-| FlankerConflict | Psy | Cognitive | 29 | 500 | 6 | 60 | 12148 | 4050 | 500 | local |
-| FlickerAttention | BCI | VEP | 8 | 512 | 4 | 12 | 576 | 352 | 256 | local |
-| FlickerSymbols | BCI | VEP | 64 | 1500 | 40 | 35 | 6240 | 2160 | 250 | local |
-| FlickerTargets | BCI | VEP | 8 | 1114 | 12 | 10 | 1440 | 360 | 256 | local |
-| FuzzySemantics | Psy | Cognitive | 30 | 200 | 2 | 30 | 8780 | 3191 | 200 | local |
-| GameTargets | BCI | ERP | 8 | 225 | 2 | 22 | 20400 | 6000 | 250 | local |
-| HandMovementDirection | BCI | &mdash; | 10 | 400 | 4 | &mdash; | 160 | 74 | 400 | aeon/Zenodo |
-| ImaginedAnkleRest | BCI | MI | 28 | 1000 | 2 | 6 | 264 | 132 | 250 | local |
-| ImaginedArmMovements | BCI | MI | 61 | 1536 | 7 | 15 | 4620 | 1680 | 512 | local |
-| ImaginedArmTasks | BCI | MI | 17 | 3960 | 10 | 12 | 3240 | 1080 | 1000 | local |
-| ImaginedCommands | BCI | Speech | 64 | 600 | 5 | 15 | 5250 | 750 | 200 | local |
-| ImaginedFeetHands | BCI | MI | 64 | 640 | 2 | 105 | 2835 | 1935 | 160 | aeon/Zenodo |
-| ImaginedFingers | BCI | MI | 60 | 3072 | 5 | 20 | 4481 | 1500 | 512 | local |
-| ImaginedGrasps | BCI | MI | 60 | 1000 | 3 | 15 | 4500 | 2250 | 250 | local |
-| ImaginedGripForce | BCI | MI | 14 | 640 | 3 | 10 | 240 | 60 | 128 | local |
-| ImaginedHandFeetTongue | BCI | MI | 22 | 800 | 4 | 9 | 3456 | 1728 | 200 | local |
-| ImaginedHandFootActions | BCI | MI | 11 | 500 | 8 | 60 | 2727 | 930 | 125 | local |
-| ImaginedHandGestures | BCI | MI | 17 | 3000 | 4 | 11 | 382 | 143 | 500 | local |
-| ImaginedHandMusicTempo | BCI | MI | 19 | 20000 | 2 | 18 | 1698 | 643 | 1000 | local |
-| ImaginedHandPupils | BCI | MI | 32 | 3072 | 2 | 30 | 1150 | 400 | 512 | local |
-| ImaginedHandSides | BCI | MI | 3 | 1125 | 2 | 9 | 3680 | 2840 | 250 | local |
-| ImaginedHandTraining | BCI | MI | 22 | 2560 | 2 | 18 | 5568 | 1588 | 512 | local |
-| ImaginedHandsCrossSession | BCI | MI | 28 | 1000 | 2 | 14 | 2400 | 960 | 250 | local |
-| ImaginedHandsEmbodiment | BCI | MI | 32 | 4997 | 2 | 26 | 798 | 240 | 500 | local |
-| ImaginedHandsFeedback | BCI | MI | 16 | 1250 | 2 | 55 | 6560 | 2240 | 250 | local |
-| ImaginedHandsFeet | BCI | MI | 13 | 1250 | 3 | 4 | 1365 | 435 | 250 | local |
-| ImaginedHandsHaptics | BCI | MI | 32 | 2495 | 2 | 20 | 3083 | 1034 | 500 | local |
-| ImaginedHandsOnline | BCI | MI | 28 | 1000 | 2 | 10 | 2123 | 1519 | 250 | local |
-| ImaginedHandsPhysiology | BCI | MI | 64 | 1536 | 2 | 52 | 7880 | 2640 | 512 | local |
-| ImaginedHandsRobot | BCI | MI | 32 | 1000 | 2 | 12 | 2880 | 2880 | 250 | local |
-| ImaginedHandsStroke | BCI | MI | 29 | 2000 | 2 | 46 | 1400 | 440 | 500 | local |
-| ImaginedLeftRightHand | BCI | MI | 60 | 800 | 2 | 10 | 1260 | 320 | 200 | local |
-| ImaginedLeftRightHandRest | BCI | MI | 24 | 750 | 3 | 1 | 480 | 240 | 250 | local |
-| ImaginedOpenCloseFist | BCI | MI | 64 | 640 | 2 | 105 | 2835 | 1890 | 160 | aeon/Zenodo |
-| ImaginedRightHandFeet | BCI | MI | 16 | 1536 | 2 | 8 | 240 | 80 | 512 | local |
-| ImaginedRightHandFeetRest | BCI | MI | 24 | 750 | 3 | 1 | 150 | 40 | 250 | local |
-| InnerSpeech | BCI | Speech | 128 | 3584 | 4 | 9 | 250 | 200 | 1024 | aeon/Zenodo |
-| InternalAttention | Psy | Cognitive | 32 | 500 | 2 | 20 | 6071 | 2093 | 250 | local |
-| LearningDifficulties | Med | Clinical | 32 | 1024 | 2 | 75 | 1680 | 570 | 256 | local |
-| LongIntervalTask | Med | Clinical | 63 | 4750 | 2 | 139 | 1660 | 1120 | 500 | aeon/Zenodo |
-| LowCost | BCI | MI | 15 | 375 | 2 | 10 | 600 | 600 | 125 | aeon/Zenodo |
-| MatchWords | Psy | &mdash; | 156 | 1500 | 2 | &mdash; | 360 | 360 | 1000 | local |
-| MatchingPennies | Psy | ME | 10 | 10000 | 2 | 7 | 700 | 700 | 5000 | aeon/Zenodo |
-| MentalArithmetic | BCI | Cognitive | 19 | 1000 | 2 | 36 | 1515 | 192 | 200 | local |
-| MigraineRest | Med | Clinical | 128 | 2048 | 2 | 33 | 1920 | 750 | 512 | local |
-| MindReading | BCI | &mdash; | 204 | 200 | 5 | &mdash; | 727 | 653 | 200 | aeon/Zenodo |
-| MoralConflict | Psy | Cognitive | 32 | 512 | 4 | 31 | 2488 | 866 | 512 | local |
-| MotorImagery | BCI | &mdash; | 64 | 3000 | 2 | &mdash; | 278 | 100 | 1000 | aeon/Zenodo |
-| MultitaskWorkload | Psy | Cognitive | 61 | 500 | 3 | 15 | 9834 | 3576 | 250 | local |
-| NBackAudioCondition | Psy | Cognitive | 16 | 600 | 12 | 23 | 11520 | 5040 | 200 | local |
-| NBackDifficulty | Psy | Cognitive | 19 | 375 | 4 | 18 | 5200 | 2000 | 250 | local |
-| NarrativeReward | Psy | Cognitive | 30 | 1000 | 4 | 40 | 4319 | 1440 | 1000 | local |
-| NaturalisticEmotion | Psy | Cognitive | 128 | 1000 | 4 | 9 | 780 | 405 | 250 | local |
-| ObsessiveCompulsiveSymptoms | Med | Clinical | 52 | 2000 | 2 | 35 | 7754 | 2660 | 500 | local |
-| OpenCloseFist | BCI | ME | 64 | 640 | 2 | 105 | 2835 | 1890 | 160 | aeon/Zenodo |
-| ParkinsonsPedalling | Med | Clinical | 63 | 2000 | 2 | 39 | 2123 | 842 | 500 | local |
-| ParkinsonsReinforcement | Med | Clinical | 63 | 2000 | 2 | 56 | 1260 | 420 | 500 | local |
-| ParkinsonsRest | Med | Clinical | 63 | 2000 | 2 | 55 | 1216 | 420 | 500 | local |
-| ParkinsonsRestIowa | Med | Clinical | 60 | 2000 | 2 | 149 | 4598 | 1306 | 500 | local |
-| ParkinsonsRestUCSD | Med | Clinical | 32 | 2048 | 2 | 31 | 1126 | 380 | 512 | local |
-| ParkinsonsWalking | Med | Clinical | 53 | 1000 | 2 | 133 | 6493 | 2100 | 250 | local |
-| PhotoStimulation | Med | Clinical | 19 | 9000 | 3 | 73 | 37 | 36 | 500 | aeon/Zenodo |
-| PostCovidVigilance | Med | Clinical | 127 | 4000 | 2 | 97 | 1800 | 625 | 1000 | local |
-| ProbabilisticFeedback | Psy | Cognitive | 59 | 500 | 4 | 25 | 2877 | 1120 | 500 | local |
-| PronouncedSpeech | BCI | Speech | 128 | 3584 | 4 | 9 | 250 | 200 | 1024 | aeon/Zenodo |
-| PsychosisRestFirst | Med | Clinical | 61 | 4000 | 2 | 82 | 4657 | 1601 | 1000 | local |
-| PsychosisRestSecond | Med | Clinical | 61 | 4000 | 2 | 61 | 3472 | 1239 | 1000 | local |
-| PythonCodeReading | Psy | Cognitive | 32 | 334 | 4 | 61 | 7177 | 2560 | 256 | local |
-| RestingEyeState | BCI | Cognitive | 16 | 5120 | 2 | 19 | 140 | 50 | 512 | local |
-| SchizophreniaConflict | Med | Clinical | 60 | 4000 | 2 | 76 | 1680 | 600 | 1000 | local |
-| SchizophreniaMotion | Med | Clinical | 61 | 3600 | 2 | 40 | 870 | 330 | 1200 | local |
-| SchizophreniaUltimatum | Med | Clinical | 128 | 3072 | 2 | 43 | 768 | 264 | 2048 | local |
-| SelfRegulationSCP1 | BCI | ERP | 6 | 896 | 2 | &mdash; | 268 | 293 | 256 | aeon/Zenodo |
-| SelfRegulationSCP2 | BCI | ERP | 7 | 1152 | 2 | &mdash; | 200 | 180 | 256 | aeon/Zenodo |
-| SentenceViolations | Psy | Cognitive | 29 | 500 | 5 | 64 | 8640 | 2880 | 500 | local |
-| ShortIntervalTask | Med | Clinical | 63 | 2750 | 2 | 139 | 1660 | 1120 | 500 | aeon/Zenodo |
-| SitStand | BCI | MI | 17 | 1250 | 4 | 32 | 3200 | 3200 | 250 | aeon/Zenodo |
-| Sleep | Psy | &mdash; | 1 | 178 | 5 | 82 | 2394 | 1205 | 100 | aeon/Zenodo |
-| SleepDeprivation | Psy | Cognitive | 61 | 2000 | 2 | 68 | 3060 | 1020 | 500 | local |
-| SongFamiliarity | Psy | Cognitive | 32 | 3000 | 2 | 29 | 700 | 750 | 1000 | aeon/Zenodo |
-| SpatialAttention | Psy | Cognitive | 30 | 1024 | 2 | 40 | 9607 | 3200 | 1024 | local |
-| SpellerFlashes | BCI | ERP | 8 | 205 | 2 | 10 | 12600 | 12600 | 256 | local |
-| SternbergMemory | Psy | Cognitive | 69 | 500 | 3 | 23 | 1534 | 558 | 250 | local |
-| StrokeMotorImagery | Med | Clinical | 58 | 4000 | 2 | 18 | 520 | 200 | 1000 | local |
-| SymbolAttention | BCI | ERP | 8 | 256 | 2 | 19 | 521259 | 175180 | 256 | local |
-| TBIAuditoryOddball | Med | Clinical | 61 | 500 | 3 | 87 | 4848 | 1748 | 500 | local |
-| VerbalWorkingMemory | Psy | Cognitive | 19 | 1000 | 6 | 155 | 13910 | 4676 | 500 | local |
-| VideoEmotions | Psy | Cognitive | 25 | 2000 | 8 | 123 | 15629 | 3588 | 200 | local |
-| VisualSpeech | BCI | Speech | 128 | 3584 | 4 | 9 | 250 | 200 | 1024 | aeon/Zenodo |
-| VisualSubjects | BCI | ERP | 16 | 512 | 2 | 64 | 42189 | 18826 | 512 | local |
-| VisualSymmetry | Psy | Cognitive | 64 | 512 | 2 | 24 | 2879 | 960 | 512 | local |
-| WalkingTargets | BCI | ERP | 42 | 100 | 2 | 15 | 3600 | 900 | 100 | local |
-| WirelessFlicker | BCI | VEP | 14 | 640 | 5 | 11 | 1000 | 375 | 128 | local |
-| WordRelatedness | Psy | Cognitive | 30 | 1024 | 2 | 40 | 3600 | 1200 | 1024 | local |
-| ZosterNeuralgiaSleep | Med | Clinical | 19 | 1024 | 2 | 58 | 1290 | 450 | 256 | local |
+| Dataset | Domain | Study type | Recording | Channels | Length | Classes | Subjects | Train | Test | Hz | Availability | Source |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ALSAttention | BCI | ERP | task | 8 | 256 | 2 | 8 | 14400 | 19200 | 256 | local | [BNCI 008-2014 (Riccio 2013)](https://bnci-horizon-2020.eu/database/data-sets) |
+| AcuteTBIVisualMemory | Med | Clinical | task | 63 | 2000 | 2 | 86 | 1920 | 660 | 500 | local | [OpenNeuro ds003523 v1.1.0 (Cavanagh)](https://openneuro.org/datasets/ds003523/versions/1.1.0) |
+| AdultADHDAttention | Med | Clinical | task | 64 | 768 | 2 | 56 | 3780 | 1260 | 512 | local | [Zenodo 21472774 ATTLAPSE (Horakova 2026)](https://doi.org/10.5281/zenodo.21472774) |
+| AdultSeizures | Med | Clinical | other | 29 | 2048 | 2 | 14 | 1572 | 591 | 512 | local | [PhysioNet siena-scalp-eeg v1.0.0 (Detti 2020)](https://physionet.org/content/siena-scalp-eeg/1.0.0/) |
+| AffectiveMusic | Psy | Cognitive | task | 19 | 4000 | 4 | 31 | 2588 | 904 | 1000 | local | [OpenNeuro ds002721 v1.0.3 (Daly 2020)](https://openneuro.org/datasets/ds002721/versions/1.0.3) |
+| AlcoholUseBandit | Med | Clinical | task | 59 | 2000 | 2 | 53 | 1170 | 420 | 500 | local | [OpenNeuro ds004595 v1.0.0 (Campbell & Cavanagh)](https://openneuro.org/datasets/ds004595/versions/1.0.0) |
+| Alzheimers | Med | Clinical | resting (closed) | 19 | 15000 | 3 | 88 | 45 | 43 | 500 | aeon/Zenodo | [OpenNeuro ds004504 (Miltiadous 2023)](https://openneuro.org/datasets/ds004504) |
+| AlzheimersAuditory | Med | Clinical | task | 19 | 1000 | 3 | 33 | 2020 | 1000 | 250 | local | [OpenNeuro ds005048 v1.0.1 (Lahijanian 2024)](https://openneuro.org/datasets/ds005048/versions/1.0.1) |
+| ArithmeticDifficulty | Psy | Cognitive | task | 19 | 1500 | 7 | 18 | 819 | 315 | 250 | local | [OpenNeuro ds007262 v1.1.0 (Barras & Booth)](https://openneuro.org/datasets/ds007262/versions/1.1.0) |
+| ArmCoordination | BCI | ME | task | 64 | 1500 | 2 | 8 | 1498 | 505 | 500 | local | [Zenodo 10229480 (Kueper 2024)](https://doi.org/10.5281/zenodo.10229480) |
+| ArmMovements | BCI | ME | task | 61 | 1536 | 7 | 15 | 4620 | 1680 | 512 | local | [Zenodo 834976 (Ofner 2017)](https://doi.org/10.5281/zenodo.834976) |
+| AuditoryDeviance | Psy | Cognitive | task | 30 | 1024 | 2 | 40 | 11934 | 4000 | 1024 | local | [ERP CORE MMN / OpenNeuro ds003064 v1.0.0](https://doi.org/10.18115/D5JW4R) |
+| BanditGambling | Psy | Cognitive | task | 63 | 500 | 2 | 23 | 8146 | 2870 | 500 | local | [OpenNeuro ds003458 v1.1.0 (Cavanagh)](https://openneuro.org/datasets/ds003458/versions/1.1.0) |
+| Blink | BCI | &mdash; | task | 4 | 510 | 2 | &mdash; | 500 | 450 | 255 | aeon/Zenodo | [GitHub Kelvin9811/EEG-Blink-dataset](https://github.com/Kelvin9811/EEG-Blink-dataset) |
+| ButtonPress | BCI | &mdash; | task | 32 | 1000 | 2 | 1 | 120 | 120 | 1000 | aeon/Zenodo | [Zenodo 15522930 (Rushbrooke 2026)](https://zenodo.org/records/15522930) |
+| ChildhoodSeizures | Med | Clinical | other | 17 | 2000 | 2 | 22 | 34045 | 2140 | 200 | local | [PhysioNet chbmit v1.0.0 (CHB-MIT)](https://physionet.org/content/chbmit/1.0.0/) |
+| ClinicalSleepStages | Med | &mdash; | sleep | 6 | 6000 | 5 | 82 | 64889 | 8803 | 200 | local | [ISRUC-Sleep Subgroup I (Khalighi 2016)](https://sleeptight.isr.uc.pt/) |
+| CodedFlickerTargets | BCI | VEP | task | 28 | 1100 | 4 | 12 | 2160 | 720 | 500 | local | [Zenodo 8255618 (Castillos 2023)](https://doi.org/10.5281/zenodo.8255618) |
+| CodedSymbols | BCI | VEP | task | 8 | 16128 | 20 | 30 | 2200 | 800 | 512 | local | [Radboud 9txv-z787 v3 (Thielen 2021)](https://doi.org/10.34973/9txv-z787) |
+| CognitiveLoadTasks | Psy | Cognitive | task | 8 | 1000 | 4 | 40 | 3600 | 1200 | 250 | local | [Mendeley pxysmjn3j2 v3 (Nirabi CLATEEG)](https://doi.org/10.17632/pxysmjn3j2.3) |
+| DementiaPhotic | Med | Clinical | other | 19 | 9000 | 3 | 73 | 37 | 36 | 500 | aeon/Zenodo | [OpenNeuro ds006036 v1.0.2 (Ntetska 2025)](https://openneuro.org/datasets/ds006036/versions/1.0.2) |
+| DepressionRest | Med | Clinical | resting (mixed) | 63 | 1000 | 2 | 121 | 2700 | 930 | 500 | local | [OpenNeuro ds003478 v1.1.0 (Cavanagh 2019)](https://openneuro.org/datasets/ds003478/versions/1.1.0) |
+| EpilepticSeizures | Med | &mdash; | other | 1 | 178 | 2 | &mdash; | 80 | 11420 | 178 | aeon/Zenodo | [UCI 388 / Bonn EEG (Andrzejak 2001)](https://archive.ics.uci.edu/dataset/388/epileptic+seizure+recognition) |
+| EyesOpenShut | BCI | &mdash; | resting (mixed) | 14 | 128 | 2 | &mdash; | 56 | 42 | 128 | aeon/Zenodo | [UCI 264 EEG Eye State (Roesler 2013)](https://doi.org/10.24432/C57G7J) |
+| FaceDetection | Psy | &mdash; | task | 144 | 62 | 2 | &mdash; | 5890 | 3524 | 250 | aeon/Zenodo | [Kaggle Decoding the Human Brain (MEG)](https://www.kaggle.com/c/decoding-the-human-brain/data) |
+| FaceStimuli | Psy | Cognitive | task | 30 | 1024 | 4 | 40 | 9600 | 3200 | 1024 | local | [ERP CORE N170 / OpenNeuro ds003061 v1.0.0](https://doi.org/10.18115/D5JW4R) |
+| FamilialAlzheimersRest | Med | Clinical | resting (closed) | 58 | 4000 | 2 | 43 | 960 | 330 | 1000 | local | [OpenNeuro ds007427 v1.0.2 (Antioquia PSEN1)](https://openneuro.org/datasets/ds007427/versions/1.0.2) |
+| FeedbackButton | Psy | &mdash; | task | 61 | 450 | 2 | 57 | 1700 | 1150 | 500 | aeon/Zenodo | [Zenodo 18957700 (Rushbrooke 2026)](https://zenodo.org/records/18957700) |
+| FeetHands | BCI | ME | task | 64 | 640 | 2 | 105 | 2835 | 1890 | 160 | aeon/Zenodo | [PhysioNet eegmmidb v1.0.0](https://physionet.org/content/eegmmidb/1.0.0/) |
+| FibroLiverpool | Med | &mdash; | resting (open) | 64 | 15360 | 2 | 36 | 15 | 21 | 512 | restricted | Univ. of Liverpool FMS cohort (restricted) |
+| FibroUEA | Med | &mdash; | resting (unknown) | 64 | 15000 | 2 | 41 | 17 | 23 | 500 | restricted | UEA FMS/VR cohort (restricted) |
+| FingerMovements | BCI | ME | task | 28 | 50 | 2 | &mdash; | 316 | 100 | 100 | aeon/Zenodo | [BCI Comp II Dataset IV (Blankertz 2002)](https://www.bbci.de/competition/ii/berlin_desc.html) |
+| FlankerConflict | Psy | Cognitive | task | 29 | 500 | 6 | 60 | 12148 | 4050 | 500 | local | [OpenNeuro ds005866 v1.0.1 (Holcomb & Emmorey)](https://openneuro.org/datasets/ds005866/versions/1.0.1) |
+| FlickerAttention | BCI | VEP | task | 8 | 512 | 4 | 12 | 576 | 352 | 256 | local | [Zenodo 2392979 (Kalunga 2016)](https://doi.org/10.5281/zenodo.2392979) |
+| FlickerSymbols | BCI | VEP | task | 64 | 1500 | 40 | 35 | 6240 | 2160 | 250 | local | [Zenodo 14865172 / Tsinghua SSVEP (Wang 2016)](https://doi.org/10.5281/zenodo.14865172) |
+| FlickerTargets | BCI | VEP | task | 8 | 1114 | 12 | 10 | 1440 | 360 | 256 | local | [PLOS ONE 12JFPM SSVEP (Nakanishi 2015)](https://doi.org/10.1371/journal.pone.0140703) |
+| GameTargets | BCI | ERP | task | 8 | 225 | 2 | 22 | 20400 | 6000 | 250 | local | [Zenodo 17225966 (BrainForm 2025)](https://doi.org/10.5281/zenodo.17225966) |
+| HaaglandenSleepStages | Med | Sleep | sleep | 4 | 2560 | 5 | 151 | 2260 | 760 | 256 | local | [PhysioNet hmc-sleep-staging v1.1 (Alvarez-Estevez 2021)](https://physionet.org/content/hmc-sleep-staging/1.1/) |
+| HandMovementDirection | BCI | &mdash; | task | 10 | 400 | 4 | &mdash; | 160 | 74 | 400 | aeon/Zenodo | [BCI Comp IV Dataset 3 (MEG)](https://www.bbci.de/competition/iv/desc_3.pdf) |
+| IllusoryMovement | Psy | Cognitive | task | 16 | 1500 | 2 | 20 | 3168 | 1080 | 500 | local | [OpenNeuro ds003343 v2.0.1 (Schneider 2021)](https://openneuro.org/datasets/ds003343/versions/2.0.1) |
+| ImaginedAnkleRest | BCI | MI | task | 28 | 1000 | 2 | 6 | 264 | 132 | 250 | local | [Zenodo 14672334 (Polo-Hortiguela 2025)](https://doi.org/10.5281/zenodo.14672334) |
+| ImaginedArmGraspElbow | BCI | MI | task | 32 | 2960 | 3 | 12 | 2160 | 720 | 1000 | local | [Zenodo 18967205 / Dryad 6qs86 (Tavakolan 2017)](https://zenodo.org/records/18967205) |
+| ImaginedArmMovements | BCI | MI | task | 61 | 1536 | 7 | 15 | 4620 | 1680 | 512 | local | [Zenodo 834976 (Ofner 2017)](https://doi.org/10.5281/zenodo.834976) |
+| ImaginedArmTasks | BCI | MI | task | 17 | 3960 | 10 | 12 | 3240 | 1080 | 1000 | local | [Figshare 5579461 v1 (Zhang 2017)](https://doi.org/10.6084/m9.figshare.5579461.v1) |
+| ImaginedCommands | BCI | Speech | task | 64 | 600 | 5 | 15 | 5250 | 750 | 200 | local | [OSF pq7vb (BCI Comp 2020 Track 3)](https://osf.io/pq7vb/) |
+| ImaginedDominantHandRest | BCI | MI | task | 15 | 375 | 2 | 10 | 600 | 600 | 125 | aeon/Zenodo | [OpenNeuro ds003810 (Peterson 2022)](https://openneuro.org/datasets/ds003810) |
+| ImaginedFeetHands | BCI | MI | task | 64 | 640 | 2 | 106 | 2835 | 1935 | 160 | aeon/Zenodo | [PhysioNet eegmmidb v1.0.0](https://physionet.org/content/eegmmidb/1.0.0/) |
+| ImaginedFingers | BCI | MI | task | 60 | 3072 | 5 | 20 | 4481 | 1500 | 512 | local | [OpenNeuro ds008446 v1.0.1 (Damm 2026)](https://openneuro.org/datasets/ds008446/versions/1.0.1) |
+| ImaginedGrasps | BCI | MI | task | 60 | 1000 | 3 | 15 | 4500 | 2250 | 250 | local | [OSF pq7vb (BCI Comp 2020 Track 4)](https://osf.io/pq7vb/) |
+| ImaginedGripForce | BCI | MI | task | 14 | 640 | 3 | 10 | 240 | 60 | 128 | local | [Figshare 25773342 v1 (Martinez-Peon 2024)](https://doi.org/10.6084/m9.figshare.25773342.v1) |
+| ImaginedHandFeetTongue | BCI | MI | task | 22 | 800 | 4 | 9 | 3456 | 1728 | 200 | local | [BNCI 001-2014 (BCI Comp IV 2a)](https://bnci-horizon-2020.eu/database/data-sets) |
+| ImaginedHandFootActions | BCI | MI | task | 11 | 500 | 8 | 60 | 2727 | 930 | 125 | local | [Mendeley x8psbz3f6x v2 (MILimbEEG)](https://doi.org/10.17632/x8psbz3f6x.2) |
+| ImaginedHandGestures | BCI | MI | task | 17 | 3000 | 4 | 11 | 382 | 143 | 500 | local | [Zenodo 12804784 (MOVING 2024)](https://doi.org/10.5281/zenodo.12804784) |
+| ImaginedHandMusicTempo | BCI | MI | task | 19 | 20000 | 2 | 18 | 1698 | 643 | 1000 | local | [OpenNeuro ds002720 v1.0.1 (Daly 2020)](https://openneuro.org/datasets/ds002720/versions/1.0.1) |
+| ImaginedHandPupils | BCI | MI | task | 32 | 3072 | 2 | 30 | 1150 | 400 | 512 | local | [Harvard Dataverse DVN/28932 (Rozado 2015)](https://doi.org/10.7910/DVN/28932) |
+| ImaginedHandSides | BCI | MI | task | 3 | 1125 | 2 | 9 | 3680 | 2840 | 250 | local | [BNCI 004-2014 (BCI Comp IV 2b)](https://bnci-horizon-2020.eu/database/data-sets) |
+| ImaginedHandTraining | BCI | MI | task | 22 | 2560 | 2 | 18 | 5568 | 1588 | 512 | local | [Zenodo 10694880 (Kumar 2024)](https://doi.org/10.5281/zenodo.10694880) |
+| ImaginedHandsCrossSession | BCI | MI | task | 28 | 1000 | 2 | 14 | 2400 | 960 | 250 | local | [Harvard Dataverse DVN/251NOW (Pan 2023)](https://doi.org/10.7910/DVN/251NOW) |
+| ImaginedHandsEmbodiment | BCI | MI | task | 32 | 4997 | 2 | 26 | 798 | 240 | 500 | local | [Zenodo 8086086 (Vagaja 2023)](https://doi.org/10.5281/zenodo.8086086) |
+| ImaginedHandsFeedback | BCI | MI | task | 16 | 1250 | 2 | 55 | 6560 | 2240 | 250 | local | [DataverseNL Z7ZVOD (Leeuwis 2021)](https://doi.org/10.34894/Z7ZVOD) |
+| ImaginedHandsFeet | BCI | MI | task | 13 | 1250 | 3 | 4 | 1365 | 435 | 250 | local | [Zenodo 16534752 (Zhou 2016)](https://doi.org/10.5281/zenodo.16534752) |
+| ImaginedHandsHaptics | BCI | MI | task | 32 | 2495 | 2 | 20 | 3083 | 1034 | 500 | local | [Zenodo 7664069 (Batista 2022 NeuRow)](https://doi.org/10.5281/zenodo.7664069) |
+| ImaginedHandsOnline | BCI | MI | task | 28 | 1000 | 2 | 10 | 2123 | 1519 | 250 | local | [Harvard Dataverse DVN/GH74ZG (Pan 2025)](https://doi.org/10.7910/DVN/GH74ZG) |
+| ImaginedHandsPhysiology | BCI | MI | task | 64 | 1536 | 2 | 52 | 7880 | 2640 | 512 | local | [GigaDB 100295 (Cho 2017)](https://doi.org/10.5524/100295) |
+| ImaginedHandsRobot | BCI | MI | task | 32 | 1000 | 2 | 12 | 2880 | 2880 | 250 | local | [Zenodo 5882500 (Farabbi 2020)](https://doi.org/10.5281/zenodo.5882500) |
+| ImaginedHandsStroke | BCI | MI | task | 29 | 2000 | 2 | 46 | 1400 | 440 | 500 | local | [Figshare 21679035 v5 (Liu 2024)](https://doi.org/10.6084/m9.figshare.21679035.v5) |
+| ImaginedLeftRightHand | BCI | MI | task | 60 | 800 | 2 | 10 | 1260 | 320 | 200 | local | [Harvard Dataverse DVN/27306 (Weibo 2014)](https://doi.org/10.7910/DVN/27306) |
+| ImaginedLeftRightHandRest | BCI | &mdash; | task | 24 | 750 | 3 | 1 | 480 | 240 | 250 | local | [Zenodo 18087806 (NeuroTUM 2025 P2)](https://doi.org/10.5281/zenodo.18087806) |
+| ImaginedLimbActions | BCI | MI | task | 18 | 2500 | 4 | 7 | 600 | 240 | 500 | local | [OpenNeuro ds004022 v1.0.0 (Lee 2022)](https://openneuro.org/datasets/ds004022/versions/1.0.0) |
+| ImaginedOpenCloseFist | BCI | MI | task | 64 | 640 | 2 | 105 | 2835 | 1890 | 160 | aeon/Zenodo | [PhysioNet eegmmidb v1.0.0](https://physionet.org/content/eegmmidb/1.0.0/) |
+| ImaginedRightHandFeet | BCI | MI | task | 16 | 1536 | 2 | 8 | 240 | 80 | 512 | local | [Zenodo 806023 (Barachant 2012 AlexMI)](https://doi.org/10.5281/zenodo.806023) |
+| ImaginedRightHandFeetRest | BCI | &mdash; | task | 24 | 750 | 3 | 1 | 150 | 40 | 250 | local | [Zenodo 18087806 (NeuroTUM 2025 P1)](https://doi.org/10.5281/zenodo.18087806) |
+| ImaginedSitStand | BCI | MI | task | 17 | 1250 | 4 | 32 | 3200 | 3200 | 250 | aeon/Zenodo | [OpenNeuro ds005342 (Triana-Guzman 2024)](https://openneuro.org/datasets/ds005342) |
+| InnerSpeech | BCI | Speech | task | 128 | 3584 | 4 | 9 | 250 | 200 | 1024 | aeon/Zenodo | [OpenNeuro ds003626 v2.1.0 (Nieto 2022)](https://openneuro.org/datasets/ds003626/versions/2.1.0) |
+| InternalAttention | Psy | Cognitive | task | 32 | 500 | 2 | 20 | 6071 | 2093 | 250 | local | [OpenNeuro ds002691 v1.1.0 (Delorme)](https://openneuro.org/datasets/ds002691/versions/1.1.0) |
+| LearningDifficulties | Med | Clinical | resting (open) | 32 | 1024 | 2 | 75 | 1680 | 570 | 256 | local | [OpenNeuro ds006260 v1.0.1 (Corona-Gonzalez)](https://openneuro.org/datasets/ds006260/versions/1.0.1) |
+| LongIntervalTask | Med | &mdash; | task | 63 | 4750 | 2 | 139 | 1660 | 1120 | 500 | aeon/Zenodo | [OpenNeuro ds004579 (Singh 2023, 7 s)](https://openneuro.org/datasets/ds004579) |
+| MatchWords | Psy | &mdash; | task | 156 | 1500 | 2 | &mdash; | 360 | 360 | 1000 | local | [OpenNeuro ds004276 v1.0.0 (MEG)](https://openneuro.org/datasets/ds004276/versions/1.0.0) |
+| MatchingPennies | Psy | ME | task | 10 | 10000 | 2 | 7 | 700 | 700 | 5000 | aeon/Zenodo | [GIN sappelhoff/eeg-matchingpennies (2018)](https://gin.g-node.org/sappelhoff/eeg_matchingpennies) |
+| MentalArithmetic | BCI | Cognitive | task | 19 | 1000 | 2 | 36 | 1515 | 192 | 200 | local | [PhysioNet eegmat v1.0.0 (Zyma 2019)](https://physionet.org/content/eegmat/1.0.0/) |
+| MigraineRest | Med | Clinical | resting (open) | 128 | 2048 | 2 | 33 | 1920 | 750 | 512 | local | [CMU KiltHub 12636731 (Chamanzar 2020)](https://doi.org/10.1184/R1/12636731) |
+| MindReading | BCI | &mdash; | task | 204 | 200 | 5 | &mdash; | 727 | 653 | 200 | aeon/Zenodo | [ICANN/PASCAL2 Mind Reading 2011 (MEG)](https://research.cs.aalto.fi/pml/info/Klami11meg2.shtml) |
+| MoralConflict | Psy | Cognitive | task | 32 | 512 | 4 | 31 | 2488 | 866 | 512 | local | [OpenNeuro ds004860 v1.0.0](https://openneuro.org/datasets/ds004860/versions/1.0.0) |
+| MotorImagery | BCI | &mdash; | task | 64 | 3000 | 2 | &mdash; | 278 | 100 | 1000 | aeon/Zenodo | [BCI Comp III Dataset I (ECoG)](https://www.bbci.de/competition/iii/desc_I.html) |
+| MultitaskWorkload | Psy | Cognitive | task | 61 | 500 | 3 | 15 | 9834 | 3576 | 250 | local | [Zenodo 5055046 (Hinss Neuroergonomics 2021)](https://doi.org/10.5281/zenodo.5055046) |
+| NBackAudioCondition | Psy | &mdash; | task | 16 | 600 | 12 | 23 | 11520 | 5040 | 200 | local | [Tremmel direct deposit (public DOI pending)](nback-location.md) |
+| NBackDifficulty | Psy | Cognitive | task | 19 | 375 | 4 | 18 | 5200 | 2000 | 250 | local | [OpenNeuro ds007169 v1.0.5 (Barras & Booth)](https://openneuro.org/datasets/ds007169/versions/1.0.5) |
+| NarrativeReward | Psy | Cognitive | task | 30 | 1000 | 4 | 40 | 4319 | 1440 | 1000 | local | [OpenNeuro ds007968 v1.0.0 (MacEwan Univ.)](https://openneuro.org/datasets/ds007968/versions/1.0.0) |
+| NaturalisticEmotion | Psy | Cognitive | task | 128 | 1000 | 4 | 9 | 780 | 405 | 250 | local | [OpenNeuro ds003751 v1.0.6 (Mishra DENS)](https://openneuro.org/datasets/ds003751/versions/1.0.6) |
+| ObsessiveCompulsiveSymptoms | Med | Clinical | task | 52 | 2000 | 2 | 35 | 7754 | 2660 | 500 | local | [PRED+CT d008 (Gruendler 2009)](https://predict.cs.unm.edu/downloads.php) |
+| OpenCloseFist | BCI | ME | task | 64 | 640 | 2 | 105 | 2835 | 1890 | 160 | aeon/Zenodo | [PhysioNet eegmmidb v1.0.0](https://physionet.org/content/eegmmidb/1.0.0/) |
+| ParkinsonsPedalling | Med | Clinical | task | 63 | 2000 | 2 | 39 | 2123 | 842 | 500 | local | [PRED+CT d011 (Singh 2020)](https://predict.cs.unm.edu/downloads.php) |
+| ParkinsonsReinforcement | Med | Clinical | task | 63 | 2000 | 2 | 56 | 1260 | 420 | 500 | local | [OpenNeuro ds003506 v1.1.0 (Brown 2020)](https://openneuro.org/datasets/ds003506/versions/1.1.0) |
+| ParkinsonsRest | Med | Clinical | resting (mixed) | 63 | 2000 | 2 | 55 | 1216 | 420 | 500 | local | [PRED+CT d002 / OpenNeuro ds003490 (Cavanagh 2018)](https://openneuro.org/datasets/ds003490/versions/1.1.0) |
+| ParkinsonsRestIowa | Med | Clinical | resting (open) | 60 | 2000 | 2 | 149 | 4598 | 1306 | 500 | local | [OpenNeuro ds004584 v1.0.0 (Singh Iowa)](https://openneuro.org/datasets/ds004584/versions/1.0.0) |
+| ParkinsonsRestUCSD | Med | Clinical | resting (open) | 32 | 2048 | 2 | 31 | 1126 | 380 | 512 | local | [OpenNeuro ds002778 v1.0.5 (Rockhill UCSD)](https://openneuro.org/datasets/ds002778/versions/1.0.5) |
+| ParkinsonsShortInterval | Med | Clinical | task | 63 | 2750 | 2 | 139 | 1660 | 1120 | 500 | aeon/Zenodo | [OpenNeuro ds004579 (Singh 2023, 3 s)](https://openneuro.org/datasets/ds004579) |
+| ParkinsonsWalking | Med | Clinical | task | 53 | 1000 | 2 | 133 | 6493 | 2100 | 250 | local | [OpenNeuro ds007526 v1.0.2 (Katzir PD-EEG)](https://openneuro.org/datasets/ds007526/versions/1.0.2) |
+| PostCovidRest | Med | Clinical | resting (closed) | 19 | 400 | 2 | 172 | 25319 | 11216 | 200 | local | [OpenNeuro ds007823 / ds008082](https://openneuro.org/datasets/ds008082) |
+| PostCovidVigilance | Med | Clinical | task | 127 | 4000 | 2 | 97 | 1800 | 625 | 1000 | local | [OpenNeuro ds007605 v1.0.0 (Neumann EPOC)](https://openneuro.org/datasets/ds007605/versions/1.0.0) |
+| ProbabilisticFeedback | Psy | Cognitive | task | 59 | 500 | 4 | 25 | 2877 | 1120 | 500 | local | [OpenNeuro ds003753 v1.1.0 (Brown 2022)](https://openneuro.org/datasets/ds003753/versions/1.1.0) |
+| PronouncedSpeech | BCI | Speech | task | 128 | 3584 | 4 | 9 | 250 | 200 | 1024 | aeon/Zenodo | [OpenNeuro ds003626 v2.1.0 (Nieto 2022)](https://openneuro.org/datasets/ds003626/versions/2.1.0) |
+| PsychosisRestCohort1 | Med | Clinical | resting (open) | 61 | 4000 | 2 | 82 | 4657 | 1601 | 1000 | local | [OpenNeuro ds003944 v1.0.1 (Phalen FEP 1)](https://openneuro.org/datasets/ds003944/versions/1.0.1) |
+| PsychosisRestCohort2 | Med | Clinical | resting (open) | 61 | 4000 | 2 | 61 | 3472 | 1239 | 1000 | local | [OpenNeuro ds003947 v1.0.1 (Phalen FEP 2)](https://openneuro.org/datasets/ds003947/versions/1.0.1) |
+| PythonCodeReading | Psy | Cognitive | task | 32 | 334 | 4 | 61 | 7177 | 2560 | 256 | local | [OpenNeuro ds004771 v1.0.0 (Kuo & Prat)](https://openneuro.org/datasets/ds004771/versions/1.0.0) |
+| RestingEyeState | BCI | Cognitive | resting (mixed) | 16 | 5120 | 2 | 19 | 140 | 50 | 512 | local | [Zenodo 2605110 (Rodrigues 2017 Alpha Waves)](https://doi.org/10.5281/zenodo.2605110) |
+| SchizophreniaConflict | Med | Clinical | task | 60 | 4000 | 2 | 76 | 1680 | 600 | 1000 | local | [PRED+CT d004 (Albrecht 2019)](https://predict.cs.unm.edu/downloads.php) |
+| SchizophreniaMotion | Med | Clinical | task | 61 | 3600 | 2 | 40 | 870 | 330 | 1200 | local | [OpenNeuro ds004367 v1.0.2 (Rouy Meta-RDK)](https://openneuro.org/datasets/ds004367/versions/1.0.2) |
+| SchizophreniaUltimatum | Med | Clinical | task | 128 | 3072 | 2 | 43 | 768 | 264 | 2048 | local | [OpenNeuro ds004000 v1.0.0 (Padee Fribourg)](https://openneuro.org/datasets/ds004000/versions/1.0.0) |
+| SelfRegulationSCP1 | BCI | ERP | task | 6 | 896 | 2 | &mdash; | 268 | 293 | 256 | aeon/Zenodo | [BCI Comp II Dataset Ia (Birbaumer 1999)](https://www.bbci.de/competition/ii/tuebingen_desc_i.html) |
+| SelfRegulationSCP2 | BCI | ERP | task | 7 | 1152 | 2 | &mdash; | 200 | 180 | 256 | aeon/Zenodo | [BCI Comp II Dataset Ib (Birbaumer 1999)](https://www.bbci.de/competition/ii/tuebingen_desc_ii.html) |
+| SemanticTargets | Psy | Cognitive | task | 30 | 200 | 2 | 30 | 8780 | 3191 | 200 | local | [OpenNeuro ds005383 v1.0.0 (TMNRED)](https://openneuro.org/datasets/ds005383/versions/1.0.0) |
+| SentenceViolations | Psy | Cognitive | task | 29 | 500 | 5 | 64 | 8640 | 2880 | 500 | local | [OpenNeuro ds008711 v1.0.0 (Holcomb SDSU)](https://openneuro.org/datasets/ds008711/versions/1.0.0) |
+| Sleep | Psy | &mdash; | sleep | 1 | 178 | 5 | 82 | 2394 | 1205 | 100 | aeon/Zenodo | [PhysioNet sleep-edfx / TF-C SleepEEG](https://physionet.org/content/sleep-edfx/) |
+| SleepDeprivationRest | Psy | Cognitive | resting (open) | 61 | 2000 | 2 | 68 | 3060 | 1020 | 500 | local | [OpenNeuro ds004902 v1.0.8 (Xiang 2024)](https://openneuro.org/datasets/ds004902/versions/1.0.8) |
+| SongFamiliarity | Psy | Cognitive | task | 32 | 3000 | 2 | 29 | 700 | 750 | 1000 | aeon/Zenodo | [OpenNeuro ds005876 (Girard 2025)](https://openneuro.org/datasets/ds005876) |
+| SpatialAttention | Psy | Cognitive | task | 30 | 1024 | 2 | 40 | 9607 | 3200 | 1024 | local | [ERP CORE N2pc / OpenNeuro ds003065 v1.0.0](https://doi.org/10.18115/D5JW4R) |
+| SpellerFlashes | BCI | ERP | task | 8 | 205 | 2 | 10 | 12600 | 12600 | 256 | local | [BNCI 003-2015 (Guger 2009)](https://bnci-horizon-2020.eu/database/data-sets) |
+| SternbergMemory | Psy | Cognitive | task | 69 | 500 | 3 | 23 | 1534 | 558 | 250 | local | [OpenNeuro ds004117 v1.0.1 (Onton & Makeig)](https://openneuro.org/datasets/ds004117/versions/1.0.1) |
+| StrokeHandCues | Med | Clinical | task | 58 | 4000 | 2 | 18 | 520 | 200 | 1000 | local | [Zenodo 19599466 (Pardo-Garcia 2026)](https://doi.org/10.5281/zenodo.19599466) |
+| StylisedFaceEmotion | Psy | Cognitive | task | 28 | 450 | 3 | 26 | 5700 | 2100 | 500 | local | [OpenNeuro ds004324 v1.0.0 (Barradas Chacon 2023)](https://openneuro.org/datasets/ds004324/versions/1.0.0) |
+| SymbolAttention | BCI | ERP | task | 8 | 256 | 2 | 19 | 521259 | 175180 | 256 | local | [OpenNeuro ds003190 v1.0.1 (Chailloux 2020)](https://openneuro.org/datasets/ds003190/versions/1.0.1) |
+| TBIAuditoryOddball | Med | Clinical | task | 61 | 500 | 3 | 87 | 4848 | 1748 | 500 | local | [OpenNeuro ds003522 v1.1.0 (Cavanagh & Quinn)](https://openneuro.org/datasets/ds003522/versions/1.1.0) |
+| TaskStress | Psy | Cognitive | task | 32 | 640 | 4 | 40 | 1800 | 600 | 128 | local | [Figshare 14562090 v1 (Ghosh 2022 SAM40)](https://doi.org/10.6084/m9.figshare.14562090.v1) |
+| VerbalWorkingMemory | Psy | Cognitive | task | 19 | 1000 | 6 | 155 | 13910 | 4676 | 500 | local | [OpenNeuro ds003655 v1.0.2 (Pavlov & Kotchoubey)](https://openneuro.org/datasets/ds003655/versions/1.0.2) |
+| VideoEmotions | Psy | Cognitive | task | 25 | 2000 | 8 | 123 | 15629 | 3588 | 200 | local | [Synapse syn50614194 (FACED)](https://www.synapse.org/Synapse:syn50614194) |
+| VisualSpeech | BCI | Speech | task | 128 | 3584 | 4 | 9 | 250 | 200 | 1024 | aeon/Zenodo | [OpenNeuro ds003626 v2.1.0 (Nieto 2022)](https://openneuro.org/datasets/ds003626/versions/2.1.0) |
+| VisualSubjects | BCI | ERP | task | 16 | 512 | 2 | 64 | 42189 | 18826 | 512 | local | [Zenodo 3266223 (Korczowski 2019 BI2014a)](https://doi.org/10.5281/zenodo.3266223) |
+| VisualSymmetry | Psy | Cognitive | task | 64 | 512 | 2 | 24 | 2879 | 960 | 512 | local | [OpenNeuro ds004347 v1.0.0 (Makin SPN1)](https://openneuro.org/datasets/ds004347/versions/1.0.0) |
+| WalkingTargets | BCI | ERP | task | 42 | 100 | 2 | 15 | 3600 | 900 | 100 | local | [OSF pq7vb (BCI Comp 2020 Track 5)](https://osf.io/pq7vb/) |
+| WirelessFlicker | BCI | VEP | task | 14 | 640 | 5 | 11 | 1000 | 375 | 128 | local | [Figshare 3413851 v3 (MAMEM III)](https://doi.org/10.6084/m9.figshare.3413851.v3) |
+| WordRelatedness | Psy | Cognitive | task | 30 | 1024 | 2 | 40 | 3600 | 1200 | 1024 | local | [ERP CORE N400 / OpenNeuro ds003068 v1.0.0](https://doi.org/10.18115/D5JW4R) |
+| ZosterNeuralgiaSleep | Med | Clinical | sleep | 19 | 1024 | 2 | 58 | 1290 | 450 | 256 | local | [OpenNeuro ds007181 v1.0.1 (Li ZAN PSG)](https://openneuro.org/datasets/ds007181/versions/1.0.1) |
 <!-- DATASETS:END -->
-
-### SymbolAttention
-
-Classify attended versus non-target symbol flashes. Original **Chailloux2020**, OpenNeuro `ds003190` v1.0.1, CC0. Nineteen participants and 56 available sessions; 521,259 train / 175,180 test cases, 8 EEG channels, 256 samples at 256 Hz. Split by whole participants (14 train / 5 test). Overlapping one-second flash epochs remain within recordings; no subject crosses partitions. Native values are preserved in float64, with microvolt interpretation explicitly inferred. Exclude one proven copied recording, two no-flash placeholders and 179 flashes without a target marker; preserve source evidence.
-
-Files: `D:/Data/EEG/SymbolAttention/`, approximately 27.83 GB with sidecars. See [source identity, metadata and validation](symbol-attention-preparation.md).
-
-### ArmCoordination
-
-Classify **executed right-arm-only versus both-arm reaching**. Original **Kueper2024**, Zenodo `10229480`, CC BY 4.0; eight healthy participants, 49 physical recordings. 1,498 train / 505 test cases, 64 EEG channels, 1,500 samples at 500 Hz, from two seconds before to one second after motion onset. Six participants train / two test, with no shared people. Preserve all 2,003 native onsets with error/event flags; this is condition classification rather than the paper's movement-versus-rest task. Explicit native microvolt calibration is applied in float64. XP01's fourth unilateral file continues interrupted set 3 rather than adding a complete set.
-
-Files: `D:/Data/EEG/ArmCoordination/`, approximately 3.65 GB with sidecars. See [native participants, sensors, flags and preprocessing](arm-coordination-preparation.md).
-
-
-
-### WalkingTargets
-
-Classify attended target versus non-target visual stimuli while walking on a treadmill. Original BCI Competition 2020 Track 5 / BCIComp2020WalkingERP, 15 participants, 3,600 train / 900 test cases, 42 EEG channels (32 scalp and 10 ear), 100 samples at 100 Hz. Official training and validation are merged; all 15 participants intentionally occur in both partitions. Four globally flat ear electrodes were removed, with source-to-case audit. Native numeric values are retained; microvolt units are inferred. Original OSF data licence CC BY 4.0.
-
-Files: `D:/Data/EEG/WalkingTargets/`. See [preparation, metadata and provenance](walking-targets-preparation.md).
-
-
-
-Domain is medical (Med), brain-computer interface (BCI) or psychology (Psy). Subjects is
-blank where the local participant count is not established. FaceDetection,
-HandMovementDirection, MindReading and MatchWords are MEG. Availability distinguishes
-automatic aeon/Zenodo downloads, local preparations and restricted access. The table
-is written from `neuroverse.datasets.metadata()` when the leaderboards are rebuilt.
-Sampling frequency is blank where it has not been supplied.
 
 ## Additional local preparations
 
@@ -519,8 +501,8 @@ conflicting CC0/CC BY metadata are preserved and documented. See
 - **ChildhoodSeizures:** seizure versus background EEG; CHB-MIT, 22 known people,
   17 bipolar derivations and ten-second windows at 200 Hz. These three sources
   are described in [Additional EEG datasets](additional-datasets.md).
-- **CovidSurvivors:** COVID-survivor versus close-contact cohort membership,
-  using 19 channels and two-second windows at 200 Hz. The local split retains
+- **PostCovidRest** *(formerly `CovidSurvivors`)*: COVID-survivor versus close-contact cohort membership
+  during eyes-closed resting EEG, using 19 channels and two-second windows at 200 Hz. The local split retains
   172 participants; the target is cohort membership.
 - **MatchWords:** semantic-relatedness Yes/No judgements following auditory
   words, from [OpenNeuro ds004276](https://openneuro.org/datasets/ds004276/versions/1.0.0).
@@ -579,26 +561,32 @@ from neuroverse.datasets import (
     local_only,
     metadata,
     neuroverse,
-    neuroverse_76,
+    neuroverse_90,
+    neuroverse_114,
     neuroverse_open,
     neuroverse_paper,
 )
 
-len(neuroverse)        # 85, the full archive registry
-len(neuroverse_76)     # 76, the selected scalp EEG benchmark study
+len(neuroverse)        # 128, the full archive registry
+len(neuroverse_90)     # 90, the primary 30/30/30 scalp EEG benchmark (neuroverse_study)
+len(neuroverse_114)    # 114, the extended open-access scalp EEG study
 len(neuroverse_paper)  # 30, the original Rushbrooke et al. (2026) subset
-len(local_only)        # 55, prepared additions without automatic aeon downloads
+len(local_only)        # 98, prepared additions without automatic aeon downloads
 len(neuroverse_open)   # 28, open Zenodo downloads (aeon's 'eeg2026')
-by_type("MI")          # 35 motor imagery problems in neuroverse_76
+by_type("MI")          # 30 strict scalp-EEG motor imagery problems
+by_type("Clinical")    # 30 open-access clinical scalp-EEG problems
+by_type("Cognitive")   # 30 open-access cognitive and affective scalp-EEG problems
 by_domain("Med")       # all registered medical problems
 metadata()             # the table above as a DataFrame
 ```
 
 `neuroverse_open` is the 28-problem automatic-download subset, matching aeon's
-`eeg2026`. `local_only` contains 55 additional preparations to load from local
-`.ts` files. FibroLiverpool and FibroUEA require research access through Tony
-Bagnall. `neuroverse_paper` identifies the original 30; `neuroverse_76` defines the
-76 scalp EEG problems evaluated on the active leaderboard.
+`eeg2026`. `local_only` contains 98 additional preparations to load from local
+`.ts` files (across `D:/Data/EEG/` and `C:/Data/EEG/`). FibroLiverpool and FibroUEA
+require research access through Tony Bagnall and are excluded from the active 90/114
+open-access lists while retained in `neuroverse_paper`. `neuroverse_90` (`neuroverse_study`)
+defines the primary symmetric `30 / 30 / 30` scalp EEG benchmark, and `neuroverse_114`
+defines the extended 114-problem scalp EEG study evaluated on the active leaderboard.
 
 ## Downloading and loading
 
@@ -930,21 +918,21 @@ Fixed whole-subject 75/25 split (`01-09,11,12,14,17,18,19` TRAIN; `10,13,15,16,2
 
 Original source [OpenNeuro ds008446 v1.0.1](https://doi.org/10.18112/openneuro.ds008446.v1.0.1), CC0-1.0. Array-aligned case tables, sensor sidecars, source receipts and full numeric validation accompany `D:/Data/EEG/ImaginedFingers`. See [source lock](damm2026-source-lock.json), [conversion result](damm2026-conversion-result.json) and [scalp MI candidate queue](scalp-mi-candidates.md).
 
-### PsychosisRestFirst
+### PsychosisRestCohort1
 
 Salisbury, Curtis and Coffman (2022) / OpenNeuro `ds003944` v1.0.1. 82 participants; 4657 training and 1601 test cases, 61 channels x 4000 samples at 1000 Hz. Classes: `healthy_control`, `first_episode_psychosis`.
 
 Participant diagnosis classification from resting-state scalp EEG (`sub-1448`..`sub-2223`; 31 healthy controls and 51 first-episode schizophrenia-spectrum psychosis patients). Fixed whole-subject 75/25 split within each diagnostic group (`61` TRAIN / `21` TEST). The 61 scalp EEG channels (`type == "EEG"` in native header order; `VEOG`, `HEOG`, `ECG` and `StimTrak` excluded) are converted from calibrated BrainVision microvolts in `float64` across non-overlapping 4-second windows inside continuous non-zero segments, with no added filtering, resampling, demeaning or rereferencing and zero sensors removed under the flat-sensor policy (`std <= 1e-7 uV`).
 
-Original source [OpenNeuro ds003944 v1.0.1](https://doi.org/10.18112/openneuro.ds003944.v1.0.1), CC0-1.0. Zero shared participant IDs and zero shared case hashes with `PsychosisRestSecond` ([cross-cohort audit](psychosis-cross-cohort-identity-audit.json)). Array-aligned case tables, sensor sidecars and validation accompany `D:/Data/EEG/PsychosisRestFirst`. See [source lock](ds003944-diagnosis-source-lock.json) and [conversion result](ds003944-diagnosis-conversion-result.json).
+Original source [OpenNeuro ds003944 v1.0.1](https://doi.org/10.18112/openneuro.ds003944.v1.0.1), CC0-1.0. Zero shared participant IDs and zero shared case hashes with `PsychosisRestCohort2` ([cross-cohort audit](psychosis-cross-cohort-identity-audit.json)). Array-aligned case tables, sensor sidecars and validation accompany `D:/Data/EEG/PsychosisRestCohort1`. See [source lock](ds003944-diagnosis-source-lock.json) and [conversion result](ds003944-diagnosis-conversion-result.json).
 
-### PsychosisRestSecond
+### PsychosisRestCohort2
 
 Salisbury, Curtis and Coffman (2022) / OpenNeuro `ds003947` v1.0.1. 61 participants; 3472 training and 1239 test cases, 61 channels x 4000 samples at 1000 Hz. Classes: `healthy_control`, `first_episode_psychosis`.
 
-Independent second cohort (`sub-2235A`..`sub-2581A`; 30 healthy controls and 31 first-episode psychosis patients), disjoint from `PsychosisRestFirst`. Fixed whole-subject 75/25 split within each diagnostic group (`45` TRAIN / `16` TEST). Identical 61-channel scalp EEG selection and non-overlapping 4-second windowing at native 1000 Hz in calibrated `float64` microvolts, with zero flat sensors removed and no extra DSP.
+Independent second cohort (`sub-2235A`..`sub-2581A`; 30 healthy controls and 31 first-episode psychosis patients), disjoint from `PsychosisRestCohort1`. Fixed whole-subject 75/25 split within each diagnostic group (`45` TRAIN / `16` TEST). Identical 61-channel scalp EEG selection and non-overlapping 4-second windowing at native 1000 Hz in calibrated `float64` microvolts, with zero flat sensors removed and no extra DSP.
 
-Original source [OpenNeuro ds003947 v1.0.1](https://doi.org/10.18112/openneuro.ds003947.v1.0.1), CC0-1.0. Array-aligned case tables, sensor sidecars and validation accompany `D:/Data/EEG/PsychosisRestSecond`. See [source lock](ds003947-diagnosis-source-lock.json), [conversion result](ds003947-diagnosis-conversion-result.json) and [cross-cohort audit](psychosis-cross-cohort-identity-audit.json).
+Original source [OpenNeuro ds003947 v1.0.1](https://doi.org/10.18112/openneuro.ds003947.v1.0.1), CC0-1.0. Array-aligned case tables, sensor sidecars and validation accompany `D:/Data/EEG/PsychosisRestCohort2`. See [source lock](ds003947-diagnosis-source-lock.json), [conversion result](ds003947-diagnosis-conversion-result.json) and [cross-cohort audit](psychosis-cross-cohort-identity-audit.json).
 
 ### ParkinsonsWalking
 
@@ -1018,7 +1006,7 @@ Four-class circumplex emotion classification (`valence >= 5.0` vs `< 5.0` and `a
 
 Original source [OpenNeuro ds003751 v1.0.6](https://doi.org/10.18112/openneuro.ds003751.v1.0.6), CC0-1.0 (`dataset_description.json`; `ODbL-1.0` in root `LICENSE`). See [cognitive plan](cognitive-group-a-plan.md), [source lock](ds003751-cognitive-source-lock.json) and [conversion result](ds003751-cognitive-conversion-result.json).
 
-### SleepDeprivation
+### SleepDeprivationRest
 
 Xiang, Fan, Bai, Lv and Lei (2024) / Southwest University / OpenNeuro `ds004902` v1.0.8. 68 participants; 3060 training and 1020 test cases, 61 channels x 2000 samples at 500 Hz. Classes: `normal_sleep`, `sleep_deprived`.
 
@@ -1034,11 +1022,11 @@ Four-class Python code comprehension ERP classification across 61 programmers (`
 
 Original source [OpenNeuro ds004771 v1.0.0](https://doi.org/10.18112/openneuro.ds004771.v1.0.0), CC0-1.0. See [cognitive Group B plan](cognitive-group-b-plan.md), [source lock](ds004771-cognitive-source-lock.json) and [conversion result](ds004771-cognitive-conversion-result.json).
 
-### FuzzySemantics
+### SemanticTargets
 
 TMNRED / OpenNeuro `ds005383` v1.0.0. 30 participants; 8780 training and 3191 test cases, 30 channels x 200 samples at 200 Hz. Classes: `semantic_target`, `non_target`.
 
-Binary fuzzy semantic target versus non-target classification during Chinese natural reading RSVP across 30 participants (`22` TRAIN / `8` TEST whole-subject split). Epochs span `[-0.2, 0.8) s` (`200` samples at native 200 Hz) across the 30 scalp EEG channels (`Status` trigger channel excluded) in calibrated `float64` microvolts with zero flat sensors removed. Prepared in `D:/Data/EEG/FuzzySemantics`.
+Binary fuzzy semantic target versus non-target classification during Chinese natural reading RSVP across 30 participants (`22` TRAIN / `8` TEST whole-subject split). Epochs span `[-0.2, 0.8) s` (`200` samples at native 200 Hz) across the 30 scalp EEG channels (`Status` trigger channel excluded) in calibrated `float64` microvolts with zero flat sensors removed. Prepared in `D:/Data/EEG/SemanticTargets`.
 
 Original source [OpenNeuro ds005383 v1.0.0](https://doi.org/10.18112/openneuro.ds005383.v1.0.0), CC0-1.0. See [cognitive Group B plan](cognitive-group-b-plan.md), [source lock](ds005383-cognitive-source-lock.json) and [conversion result](ds005383-cognitive-conversion-result.json).
 
@@ -1161,3 +1149,27 @@ OpenNeuro `ds007427` v1.0.2. 43 participants; 960 training and 330 test cases, 5
 Binary autosomal-dominant familial Alzheimer's disease resting-state classification across the Antioquia `PSEN1-E280A` kindred (`27` asymptomatic `PSEN1-E280A` mutation carriers `sub-G1*` vs `16` matched non-carrier family controls `sub-G2*`, `32` TRAIN / `11` TEST stratified whole-subject split; derivatives-only sporadic rows and lone raw `sub-CTR011` excluded for protocol homogeneity). Extracts 30 non-overlapping 4.0-second (`4000`-sample) eyes-closed resting windows (`task-rest`) per participant decoded from raw BrainVision recordings across the uniform 58 Neuroscan scalp EEG channels (`HEO` and `VEO` excluded) at native 1000 Hz in calibrated `float64` microvolts with zero flat sensors removed. Prepared in `C:/Data/EEG/FamilialAlzheimersRest` as an open-access replacement for restricted `FibroUEA` in the 30-problem `Clinical` benchmark.
 
 Original source [OpenNeuro ds007427 v1.0.2](https://doi.org/10.18112/openneuro.ds007427.v1.0.2), CC0-1.0. See [source lock](ds007427-diagnosis-source-lock.json) and [conversion result](ds007427-diagnosis-conversion-result.json).
+
+### IllusoryMovement
+
+Schneider et al. (2021) / CHUV & University of Lausanne / OpenNeuro `ds003343` v2.0.1. 20 participants; 3168 training and 1080 test cases, 16 channels x 1500 samples at 500 Hz. Classes: `illusory_movement`, `sham_vibration`.
+
+Binary somatosensory kinesthetic illusion classification comparing wrist-flexor tendon vibration (`illusory_movement`, trigger `82`) against control bone vibration (`sham_vibration`, trigger `62`) across all 20 healthy participants (`59` runs; `15` TRAIN `sub-13`..`sub-29`, `5` TEST `sub-30`..`sub-34` whole-subject split, exact 50/50 class balance in both splits). Extracts non-overlapping 3.0-second (`1500`-sample) vibration epochs (`1 s` ramp-up + `1 s` plateau + `1 s` ramp-down) at native 500 Hz across the 16 g.tec 10-10 sensorimotor scalp EEG channels (`Fz`..`CP4`, referenced to right earlobe; `TRIG1`..`TRIG3` and `STATUS` excluded), 100% cross-verified sample-for-sample against embedded `STATUS` hardware triggers in calibrated `float64` microvolts with zero flat sensors removed. Prepared in `C:/Data/EEG/IllusoryMovement` as an open-access multi-subject replacement for unresolved-provenance `FeedbackButton` in the 30-problem `Cognitive` benchmark.
+
+Original source [OpenNeuro ds003343 v2.0.1](https://doi.org/10.18112/openneuro.ds003343.v2.0.1), CC0-1.0. See [cognitive replacements plan](cognitive-replacements-plan.md), [source lock](ds003343-cognitive-source-lock.json) and [conversion result](ds003343-cognitive-conversion-result.json).
+
+### StylisedFaceEmotion
+
+Barradas Chacon, Brunner and Wriessnegger (2023) / Graz University of Technology / OpenNeuro `ds004324` v1.0.0 (`ToonFaces`). 26 participants; 5700 training and 2100 test cases, 28 channels x 450 samples at 500 Hz. Classes: `original_face`, `scrambled_face`, `stylised_toon_face`.
+
+Three-class affective visual face-transformation classification comparing AffectNet emotional photographs (`original_face`, `img/*`), 3x3 grid-scrambled low-level controls (`scrambled_face`, `sf/*`), and neural style-transfer exaggerated emotional faces (`stylised_toon_face`, `toon/*`) during active Self-Assessment Manikin (`SAM`) affective-rating RSVP Block 1 across all 26 healthy participants (`19` TRAIN `sub-01`..`sub-19`, `7` TEST `sub-20`..`sub-26` whole-subject split; `300` unique non-repeated stimuli per participant, exact 1/3 class balance in both splits). Extracts non-overlapping 0.90-second (`450`-sample, `[0, 900 ms)`) stimulus-locked epochs at native 500 Hz across the 28 Brain Products LiveAmp extended 10-20 scalp EEG channels (`Fp1`..`Fp2`; `4` EOG, `ECG`, `GSR`, 3-axis accelerometer, and `MkIdx` excluded) in calibrated `float64` microvolts with per-trial per-channel mean subtraction (removing standing DC-coupled LiveAmp electrode half-cell offsets without filtering or rereferencing) and zero flat sensors removed. Prepared in `C:/Data/EEG/StylisedFaceEmotion` as an open-access multi-subject replacement for single-subject `EyesOpenShut` in the 30-problem `Cognitive` benchmark.
+
+Original source [OpenNeuro ds004324 v1.0.0](https://doi.org/10.18112/openneuro.ds004324.v1.0.0), CC0-1.0. See [cognitive replacements plan](cognitive-replacements-plan.md), [source lock](ds004324-cognitive-source-lock.json) and [conversion result](ds004324-cognitive-conversion-result.json).
+
+### HaaglandenSleepStages
+
+Alvarez-Estevez and Rijsman (2021) / Haaglanden Medisch Centrum (The Hague) / PhysioNet `hmc-sleep-staging` v1.1. 151 participants; 2260 training and 760 test cases, 4 channels x 2560 samples at 256 Hz. Classes: `Wake`, `N1`, `N2`, `N3`, `REM`.
+
+Five-class clinical AASM sleep staging across all 151 adult sleep-disorder patients referred for overnight polysomnography (`SN001`..`SN154`; `113` TRAIN `SN001`..`SN115`, `38` TEST `SN116`..`SN154` deterministic whole-patient split). Retains all 4 uniform mastoid-referenced scalp EEG derivations (`F4-M1`, `C4-M1`, `O2-M1`, `C3-M2`; `EMG chin`, `EOG E1-M2`, `EOG E2-M2`, and `ECG` excluded) at native 256 Hz in calibrated `float64` microvolts with zero flat sensors removed and no added DSP. Extracts the central 10.0-second (`2560`-sample, `[onset + 10 s, onset + 20 s)`) window strictly inside each expert-scored 30-second AASM epoch, selecting 20 non-overlapping epochs per patient via deterministic largest-remainder proportional stage allocation and evenly spaced mid-quantile sampling across the night so natural sleep-stage priors match across both splits. Prepared in `C:/Data/EEG/HaaglandenSleepStages` as an open-access (`CC-BY-4.0`), tractable replacement for oversized `ClinicalSleepStages` (`ISRUC-Sleep`, `73,692` cases) in the 30-problem `Clinical` benchmark.
+
+Original source [PhysioNet hmc-sleep-staging v1.1](https://doi.org/10.13026/t79q-fr32), CC-BY-4.0. See [Haaglanden sleep plan](haaglanden-sleep-plan.md), [source lock](hmc-sleep-source-lock.json) and [conversion result](hmc-sleep-conversion-result.json).

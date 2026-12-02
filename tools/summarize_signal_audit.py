@@ -14,7 +14,7 @@ from tools.audit_signal_scale import THRESHOLD,dump,masks,quantiles
 def summarize(root=Path('.openeegbench/signal-audit'),output=Path('docs')):
     rows=[];candidates=[];details=[];snapshots=[];nonfinite=0;total_cases=0;total_pairs=0
     retired=['Blink','EpilepticSeizures','Sleep']
-    documented_volts={'CodedSymbols','CovidSurvivors','ImaginedLeftRightHand','ImaginedRightHandFeet'}
+    documented_volts={'CodedSymbols','PostCovidRest','ImaginedLeftRightHand','ImaginedRightHandFeet'}
     meg={'FaceDetection','HandMovementDirection','MindReading','MatchWords'}
     expected=metadata()
     for name in neuroverse:

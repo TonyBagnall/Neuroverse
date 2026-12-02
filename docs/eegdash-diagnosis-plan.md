@@ -38,9 +38,9 @@ both partitions. Original channel/SET/FDT metadata and unit uncertainty retained
 
 ## Exclusions and overlap checks
 
-- Alzheimers, PhotoStimulation and CovidSurvivors already exist. Do not add their
+- Alzheimers, DementiaPhotic (formerly PhotoStimulation) and PostCovidRest already exist. Do not add their
   EEGDash mirrors or newer source releases as independent problems.
-- ds004579 is already the source of LongIntervalTask/ShortIntervalTask.
+- ds004579 is already the source of LongIntervalTask/ParkinsonsShortInterval.
 - Mumtaz MDD remains excluded because of known cross-ID copied waveforms.
 - ds003800 appears related to ds005048; treat it as a possible earlier release,
   not an additional independent dementia problem without recording comparison.

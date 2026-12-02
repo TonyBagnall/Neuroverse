@@ -1831,7 +1831,7 @@ def _build_spec(key: str, cache_root: Path) -> tuple[dict, callable, Path, str]:
         train, _ = whole_subject_split(intact_pts)
         labels = {v[0]: v[1] for v in SLEEP_LABELS.values()}
         spec = dict(
-            name='SleepDeprivation',
+            name='SleepDeprivationRest',
             source='Xiang, Fan, Bai, Lv & Lei / Southwest University / OpenNeuro ds004902 v1.0.8',
             cache='CognitiveGroupA/ds004902',
             hz=500,
@@ -1958,7 +1958,7 @@ def main() -> None:
             'cognitive_load_tasks': 'CognitiveLoadTasks',
             'sternberg_memory': 'SternbergMemory',
             'naturalistic_emotion': 'NaturalisticEmotion',
-            'sleep_deprivation': 'SleepDeprivation',
+            'sleep_deprivation': 'SleepDeprivationRest',
         }[key]
         if target.exists():
             print(f'Skipping already-exported {target.name}; verifying manifest...', flush=True)

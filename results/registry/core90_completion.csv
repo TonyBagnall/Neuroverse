@@ -1,0 +1,131 @@
+classifier,paradigm,variant,MI,Clinical,Cognitive,total_of_90,missing_by_state
+ATCNet-NB,EEG-DL,False,30,30,30,90,
+Arsenal,TSML,False,30,30,30,90,
+AttentionBaseNet-NB,EEG-DL,False,30,30,30,90,
+BDTCN-NB,EEG-DL,False,30,30,30,90,
+CBraMod-FT,EEG-FM,False,30,30,30,90,
+CSP-SVM-MOABB,EEG-Classical,False,30,30,30,90,
+CoSpectraLR-NB,EEG-Classical,False,30,30,30,90,
+DE-LR,EEG-Classical,False,30,30,30,90,
+DE-SVM,EEG-Classical,False,30,30,30,90,
+DLCSP-shLDA-MOABB,EEG-Classical,False,30,30,30,90,
+EEGITNet-NB,EEG-DL,False,30,30,30,90,
+EEGInceptionERP-NB,EEG-DL,False,30,30,30,90,
+EEGInceptionMI-NB,EEG-DL,False,30,30,30,90,
+EEGNeX-NB,EEG-DL,False,30,30,30,90,
+FBCSP-SVM-MOABB,EEG-Classical,False,30,30,30,90,
+FBTRCA,EEG-Classical,False,30,30,30,90,
+FgMDM-MOABB,EEG-Classical,False,30,30,30,90,
+GCNsNet-NB,EEG-DL,False,30,30,30,90,
+IT,TSML,False,30,30,30,90,
+LaBraM-FT,EEG-FM,False,30,30,30,90,
+LogVar-LDA-MOABB,EEG-Classical,False,30,30,30,90,
+MRHydra,TSML,False,30,30,30,90,
+MSCFormer-NB,EEG-DL,False,30,30,30,90,
+MSVTNet-NB,EEG-DL,False,30,30,30,90,
+QUANT,TSML,False,30,30,30,90,
+RDST,TSML,False,30,30,30,90,
+REVE-FT,EEG-FM,False,30,30,30,90,
+SyncNet-NB,EEG-DL,False,30,30,30,90,
+TCFormer-NB,EEG-DL,False,30,30,30,90,
+TMSANet-NB,EEG-DL,False,30,30,30,90,
+TSEN-MOABB,EEG-Classical,False,30,30,30,90,
+TSLR-NB,EEG-Classical,False,30,30,30,90,
+TSSVM-MOABB,EEG-Classical,False,30,30,30,90,
+TSception-NB,EEG-DL,False,30,30,30,90,
+XdawnTSLR-NB,EEG-Classical,False,30,30,30,90,
+CSP+LDA-BP140,EEG-Classical,True,30,30,29,89,1 pending
+CSP+LDA-BP830,EEG-Classical,True,30,30,29,89,1 pending
+CSP+SVM-BP140,EEG-Classical,True,30,30,29,89,1 pending
+CSP+SVM-BP830,EEG-Classical,True,30,30,29,89,1 pending
+DrCIF-500,TSML,False,29,30,30,89,1 running
+HC2-noTDE-500-pc,TSML,False,29,30,30,89,1 unscheduled
+LogVar-SVM-MOABB,EEG-Classical,False,29,30,30,89,1 failed
+RiemannianKNN-LWF,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianKNN-LWF-BP140,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianKNN-LWF-BP830,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianKNN-OAS-BP140,EEG-Classical,False,30,30,29,89,1 pending
+RiemannianKNN-OAS-BP830,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianMDM-LWF,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianMDM-LWF-BP140,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianMDM-LWF-BP830,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianMDM-OAS-BP140,EEG-Classical,True,30,30,29,89,1 pending
+RiemannianMDM-OAS-BP830,EEG-Classical,True,30,30,29,89,1 pending
+STC-aeon,TSML,False,29,30,30,89,1 failed
+CTNet-NB,EEG-DL,False,30,30,28,88,2 pending
+Catch22,TSML,False,29,29,30,88,2 failed
+Deep4Net-NB,EEG-DL,False,30,28,30,88,2 pending
+SPARCNet-NB,EEG-DL,False,30,28,30,88,2 pending
+ShallowFBCSPNet-NB,EEG-DL,False,30,28,30,88,2 pending
+EEGConformer-NB,EEG-DL,False,30,27,30,87,3 pending
+EEGNet-NB,EEG-DL,False,30,29,28,87,3 pending
+CBraMod-FT-random,EEG-FM,True,28,28,30,86,4 pending
+CSP-LDA-MOABB,EEG-Classical,False,28,28,30,86,4 pending
+EEGMiner-NB,EEG-DL,False,28,28,30,86,4 pending
+ERPCov-MDM-MOABB,EEG-Classical,False,28,28,30,86,4 pending
+LogisticRegression,Tabular,False,28,28,30,86,4 unscheduled
+MDM-MOABB,EEG-Classical,False,28,28,30,86,4 pending
+RandomForest,Tabular,False,28,28,30,86,4 unscheduled
+SVM,Tabular,False,28,28,30,86,4 unscheduled
+TSLR-MOABB,EEG-Classical,False,28,28,30,86,4 pending
+xDAWN-LDA-MOABB,EEG-Classical,False,28,28,30,86,4 pending
+RiemannianKNN-OAS,EEG-Classical,True,28,28,29,85,"4 unscheduled, 1 pending"
+RiemannianMDM-OAS,EEG-Classical,True,28,28,29,85,"4 unscheduled, 1 pending"
+TRCA-BP640,EEG-Classical,False,30,28,27,85,5 pending
+TemplateCCA-BP640,EEG-Classical,False,30,28,27,85,5 pending
+XdawnCov-MDM-MOABB,EEG-Classical,False,28,28,29,85,"4 pending, 1 failed"
+LUNA-FT,EEG-FM,False,29,25,30,84,"4 queued, 2 submitted"
+XdawnCov-TS-SVM-MOABB,EEG-Classical,False,27,28,29,84,"4 pending, 2 failed"
+CNN,TSML,False,30,27,26,83,7 pending
+RotationForest,Tabular,False,26,25,29,80,"8 failed, 2 submitted"
+EEGSimpleConv-NB,EEG-DL,False,29,19,29,77,"9 pending, 4 queued"
+TRACE,EEG-Classical,False,29,26,20,75,"7 failed, 5 running, 3 pending"
+LaBraM-FT-random,EEG-FM,True,24,20,30,74,"8 queued, 4 pending, 3 unscheduled, 1 waiting"
+DrCIF,TSML,False,28,25,20,73,"13 failed, 2 queued, 2 unscheduled"
+LITETime-MV,TSML,False,27,23,23,73,"5 pending, 4 failed, 4 queued, 4 running"
+BrainModule-NB,EEG-DL,False,28,16,27,71,"13 pending, 6 queued"
+ContraWR-NB,EEG-DL,False,28,16,27,71,19 queued
+EEGTCNet-NB,EEG-DL,False,28,16,27,71,19 queued
+FBCNet-NB,EEG-DL,False,28,16,27,71,19 queued
+FBMSNet-NB,EEG-DL,False,28,16,27,71,19 queued
+IFNet-NB,EEG-DL,False,28,16,27,71,19 queued
+SCCNet-NB,EEG-DL,False,28,16,27,71,19 queued
+SincShallowNet-NB,EEG-DL,False,28,16,27,71,19 queued
+TDE,TSML,False,28,23,20,71,"17 failed, 2 queued"
+TIDNet-NB,EEG-DL,False,28,16,27,71,19 queued
+HC2-500-pc,TSML,True,27,23,20,70,20 unscheduled
+AUG-TANG-SVM-MOABB,EEG-Classical,False,24,21,20,65,"17 failed, 5 pending, 3 running"
+FreshPRINCE,TSML,False,21,9,21,51,"35 running, 2 unscheduled, 1 failed, 1 submitted"
+XDAWN,EEG-Classical,True,27,11,6,44,46 queued
+CSP+LDA,EEG-Classical,True,26,11,6,43,47 queued
+CSP+SVM,EEG-Classical,True,26,11,6,43,47 queued
+RiemannianKNN,EEG-Classical,True,27,10,6,43,"46 queued, 1 waiting"
+RiemannianMDM,EEG-Classical,True,26,8,6,40,"49 queued, 1 waiting"
+CBraMod,EEG-FM,True,26,8,5,39,51 unscheduled
+CBraMod-random,EEG-FM,True,26,8,5,39,51 unscheduled
+LaBraM,EEG-FM,True,22,7,5,34,56 unscheduled
+LaBraM-random,EEG-FM,True,22,7,5,34,56 unscheduled
+MiniROCKET,TSML,False,7,3,4,14,76 unscheduled
+ROCKET,TSML,False,7,3,3,13,77 queued
+HC2,TSML,False,3,2,1,6,38 queued
+AttnSleep-NB,,False,0,0,0,0,90 queued
+CNN-norm,,False,0,0,0,0,44 queued
+DeepConvNet,,False,0,0,0,0,90 queued
+DeepSleepNet-NB,,False,0,0,0,0,90 queued
+DisjointCNN,,False,0,0,0,0,44 queued
+EEGConformer,,False,0,0,0,0,90 queued
+EEGNet,EEG-DL,True,0,0,0,0,90 queued
+Encoder,,False,0,0,0,0,44 queued
+FCNN,,False,0,0,0,0,44 queued
+H-InceptionTime,,False,0,0,0,0,44 queued
+HybridNet-NB,,False,0,0,0,0,90 queued
+IT-norm,,False,0,0,0,0,44 queued
+LITETime-MV-norm,,False,0,0,0,0,44 queued
+MEDFormer-NB,,False,0,0,0,0,90 queued
+MLP,,False,0,0,0,0,44 queued
+MultiRocketHydra,,False,0,0,0,0,90 queued
+ResNet,,False,0,0,0,0,44 queued
+SeizureTransformer-NB,,False,0,0,0,0,90 queued
+SleepStagerBlanco2020-NB,,False,0,0,0,0,90 queued
+TCN-NB,,False,0,0,0,0,90 queued
+USleep-NB,,False,0,0,0,0,90 queued

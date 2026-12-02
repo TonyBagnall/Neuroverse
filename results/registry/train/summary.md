@@ -3,13 +3,13 @@
 `trainResample0.csv` for Arsenal, DrCIF, DrCIF-500, STC-aeon, TDE, TRACE on every dataset. Only experiments
 with train_files = true count. The test registry is one level up.
 
-Built 2026-11-15 17:32 from `D:/Results/EEG` by `tools/results_registry.py build`. Regenerate rather than edit.
+Built 2026-12-02 08:37 from `D:/Results/EEG` by `tools/results_registry.py build`. Regenerate rather than edit.
 
-Cluster snapshots: hali 2026-11-15 17:31, iridis 2026-11-15 08:33
+Cluster snapshots: hali 2026-11-20 09:05, iridis 2026-12-02 08:37
 
 - Expected cells: 540
-- On the desktop: 390 (72.2%)
-- Missing: 150
+- On the desktop: 489 (90.6%)
+- Missing: 51
 
 ## Missing cells by state
 
@@ -22,24 +22,19 @@ cluster runs it (Hali experiments count only after `refresh hali`).
 
 | state | cells |
 | :--- | ---: |
-| running | 71 |
-| queued | 35 |
-| submitted | 16 |
-| unscheduled | 14 |
-| pending | 10 |
-| waiting | 2 |
-| failed | 2 |
+| failed | 37 |
+| running | 5 |
+| queued | 4 |
+| pending | 3 |
+| unscheduled | 2 |
 
 ## Classifiers with missing cells
 
-| classifier | on desktop | expected | running | pending | submitted | waiting | queued | failed | unscheduled |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| TRACE | 48 | 90 | 27 | 9 | 0 | 0 | 2 | 2 | 2 |
-| DrCIF | 49 | 90 | 0 | 0 | 11 | 1 | 25 | 0 | 4 |
-| TDE | 61 | 90 | 23 | 1 | 1 | 0 | 2 | 0 | 2 |
-| DrCIF-500 | 66 | 90 | 16 | 0 | 4 | 0 | 2 | 0 | 2 |
-| STC-aeon | 81 | 90 | 5 | 0 | 0 | 0 | 2 | 0 | 2 |
-| Arsenal | 85 | 90 | 0 | 0 | 0 | 1 | 2 | 0 | 2 |
+| classifier | on desktop | expected | running | pending | queued | failed | unscheduled |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TDE | 71 | 90 | 0 | 0 | 2 | 17 | 0 |
+| DrCIF | 73 | 90 | 0 | 0 | 2 | 13 | 2 |
+| TRACE | 75 | 90 | 5 | 3 | 0 | 7 | 0 |
 
 ## Use
 

@@ -9,7 +9,7 @@
   "timepoints": 3960,
   "classes": 10,
   "frequency": 1000,
-  "size_GB": 5.027820908,
+  "size_GB": 5.027849364,
   "licence": "CC-BY-4.0",
   "validation": {
     "partitions": {
@@ -92,9 +92,11 @@
     },
     "aeon_scope": "All cases exact .ts readback; aeon load/variance/fit/predict on 3 cases per class per partition",
     "channel_order_verified_all_recordings": false,
-    "source_sensor_identity": "Unresolved: native ChannelNames empty. Every file has17 source columns, preserved as ordinals; no anatomical order verified",
+    "source_sensor_identity": "Recovered 17 EGI GSN-HydroCel-32 channel labels (E1..E16, E28; nearest 10-05 sites in anatomical_name) from Zhang, Yong & Menon (2017) and MOABB Zhang2017",
     "source_column_order_preserved_all_recordings": true,
-    "anatomical_channel_order_consistency": null
+    "anatomical_channel_order_consistency": null,
+    "anatomical_channel_names_verified": false,
+    "recovered_channel_names_populated": true
   },
   "channel_quality": {
     "threshold_std_uV": 1e-07,
@@ -137,6 +139,27 @@
       0
     ],
     "source_channel_names": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E28"
+    ],
+    "removed_indices": [],
+    "policy": "Remove sensor globally if any retained trial has std <= 1e-7 uV",
+    "native_source_column_ids": [
       "source_column_00",
       "source_column_01",
       "source_column_02",
@@ -154,8 +177,6 @@
       "source_column_14",
       "source_column_15",
       "source_column_16"
-    ],
-    "removed_indices": [],
-    "policy": "Remove sensor globally if any retained trial has std <= 1e-7 uV"
+    ]
   }
 }

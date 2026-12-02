@@ -1,7 +1,7 @@
 {
-  "dataset": "PsychosisRestFirst",
+  "dataset": "PsychosisRestCohort1",
   "source_key": "psychosis1",
-  "path": "D:\\Data\\EEG\\PsychosisRestFirst",
+  "path": "D:\\Data\\EEG\\PsychosisRestCohort1",
   "train_cases": 4657,
   "test_cases": 1601,
   "subjects": 82,

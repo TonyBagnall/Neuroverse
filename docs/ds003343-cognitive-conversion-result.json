@@ -1,0 +1,180 @@
+{
+  "dataset": "IllusoryMovement",
+  "source_key": "ds003343",
+  "path": "C:\\Data\\EEG\\IllusoryMovement",
+  "train_cases": 3168,
+  "test_cases": 1080,
+  "subjects": 20,
+  "channels": 16,
+  "timepoints": 1500,
+  "classes": 2,
+  "frequency": 500,
+  "size_GB": 1.937341884,
+  "licence": "CC0-1.0",
+  "validation": {
+    "partitions": {
+      "TRAIN": {
+        "cases": 3168,
+        "shape": [
+          3168,
+          16,
+          1500
+        ],
+        "class_counts": {
+          "2": 1584,
+          "1": 1584
+        },
+        "subjects": [
+          "sub-13",
+          "sub-14",
+          "sub-15",
+          "sub-16",
+          "sub-17",
+          "sub-18",
+          "sub-19",
+          "sub-20",
+          "sub-21",
+          "sub-22",
+          "sub-23",
+          "sub-24",
+          "sub-25",
+          "sub-27",
+          "sub-29"
+        ],
+        "exact_float64_roundtrip": true,
+        "metadata_rows_verified": true,
+        "finite": true,
+        "exact_constant_pairs": 0,
+        "aeon_tiny_nonconstant_pairs": 0,
+        "within_split_duplicate_cases": 0,
+        "median_channel_sd_uV": 14.696043331419247,
+        "p05_channel_sd_uV": 9.382019463972428,
+        "p95_channel_sd_uV": 36.70110491518689,
+        "max_abs_uV": 9220.763244912818,
+        "cases_max_abs_gt_1000_uV": 95,
+        "fraction_cases_max_abs_gt_1000_uV": 0.029987373737373736,
+        "amplitude_sd_bounds_uV": [
+          0.5,
+          500.0
+        ],
+        "amplitude_excursion_threshold_uV": 1000.0
+      },
+      "TEST": {
+        "cases": 1080,
+        "shape": [
+          1080,
+          16,
+          1500
+        ],
+        "class_counts": {
+          "2": 540,
+          "1": 540
+        },
+        "subjects": [
+          "sub-30",
+          "sub-31",
+          "sub-32",
+          "sub-33",
+          "sub-34"
+        ],
+        "exact_float64_roundtrip": true,
+        "metadata_rows_verified": true,
+        "finite": true,
+        "exact_constant_pairs": 0,
+        "aeon_tiny_nonconstant_pairs": 0,
+        "within_split_duplicate_cases": 0,
+        "median_channel_sd_uV": 15.58566123373331,
+        "p05_channel_sd_uV": 9.965110105803497,
+        "p95_channel_sd_uV": 127.82963788488834,
+        "max_abs_uV": 16383.507812470663,
+        "cases_max_abs_gt_1000_uV": 337,
+        "fraction_cases_max_abs_gt_1000_uV": 0.31203703703703706,
+        "amplitude_sd_bounds_uV": [
+          0.5,
+          500.0
+        ],
+        "amplitude_excursion_threshold_uV": 1000.0
+      }
+    },
+    "shared_subjects": [],
+    "cross_split_duplicate_cases": 0,
+    "cross_split_overlapping_intervals": 0,
+    "aeon": {
+      "load_fit_predict": true,
+      "train_cases": 6,
+      "test_cases": 6
+    },
+    "aeon_scope": "All cases exact .ts readback; aeon load/variance/fit/predict on 3 cases per class per partition",
+    "channel_order_verified_all_recordings": true,
+    "source_sensor_identity": "Native MAT header, BIDS/EDF or SET/GDF labels; Castillos explicit named intersection"
+  },
+  "channel_quality": {
+    "threshold_std_uV": 1e-07,
+    "constant_case_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "effectively_flat_case_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_channel_names": [
+      "Fz",
+      "FC3",
+      "FC1",
+      "FCz",
+      "FC2",
+      "FC4",
+      "C3",
+      "C1",
+      "Cz",
+      "C2",
+      "C4",
+      "CP3",
+      "CP1",
+      "CPz",
+      "CP2",
+      "CP4"
+    ],
+    "removed_indices": [],
+    "policy": "Remove sensor globally if any retained trial has std <= 1e-7 uV"
+  },
+  "physical_path": "C:\\Data\\EEG\\IllusoryMovement",
+  "cache_purged": true,
+  "storage": {
+    "physical_root": "C:\\Data\\EEG",
+    "used_overflow": true,
+    "d_free_gb_before": 4.032,
+    "d_free_gb_after": 4.032,
+    "c_free_gb_before": 120.926,
+    "c_free_gb_after": 118.991
+  }
+}

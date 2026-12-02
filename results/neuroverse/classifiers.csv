@@ -32,6 +32,7 @@ EEGConformer-NB,DeepLearning,EEGConformer-NB
 EEGInceptionERP-NB,DeepLearning,EEGInceptionERP-NB
 EEGInceptionMI-NB,DeepLearning,EEGInceptionMI-NB
 EEGITNet-NB,DeepLearning,EEGITNet-NB
+EEGMiner-NB,DeepLearning,EEGMiner-NB
 EEGNet-NB,DeepLearning,EEGNet-NB
 EEGNeX-NB,DeepLearning,EEGNeX-NB
 EEGSimpleConv-NB,DeepLearning,EEGSimpleConv-NB
@@ -56,6 +57,7 @@ LITETime-MV,DeepLearning,LITETime-MV
 LogisticRegression,Tabular,LogisticRegression
 LogVar-LDA-MOABB,FeatureBased,LogVar-LDA-MOABB
 LogVar-SVM-MOABB,FeatureBased,LogVar-SVM-MOABB
+LUNA-FT,DeepLearning,LUNA-FT
 MDM-MOABB,DistanceBased,MDM-MOABB
 MiniROCKET,ConvolutionBased,MiniROCKET
 MRHydra,ConvolutionBased,MRHydra
@@ -64,6 +66,7 @@ MSVTNet-NB,DeepLearning,MSVTNet-NB
 QUANT,IntervalBased,QUANT
 RandomForest,Tabular,RandomForest
 RDST,ShapeletBased,RDST
+REVE-FT,DeepLearning,REVE-FT
 RiemannianKNN,DistanceBased,RiemannianKNN
 RiemannianKNN-LWF,DistanceBased,RiemannianKNN-LWF
 RiemannianKNN-LWF-BP140,DistanceBased,RiemannianKNN-LWF-BP140

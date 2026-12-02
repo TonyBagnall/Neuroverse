@@ -55,7 +55,7 @@ Execute sequentially in the order below (compact sources first, large streamed s
 - **Cohort & Target**: 18 participants (`9` chronic MCA stroke vs `9` healthy controls; recover exact participant-to-group mapping from original README / metadata and pin in source lock). Target is **stroke vs control diagnosis** (`1 = chronic_mca_stroke`, `2 = healthy_control`), retaining motor-imagery cue identity in `cases_*.parquet` / `*_rows.tsv`.
 - **Protocol**: Native 59 scalp EEG channels at 1,000 Hz (exclude EOG/EMG/trigger channels). Extract non-overlapping task-period windows (e.g. 4.0 s / 4,000 samples, capped at **40** clean trials per participant if needed so `.ts` stays compact). Stratified 75/25 whole-subject split (`6` stroke + `6` control `TRAIN`, `3` stroke + `3` control `TEST`).
 
-### `#3` `AlcoholBandit` (OpenNeuro `ds004595` v1.0.0 / EEGDash `on004595`)
+### `#3` `AlcoholUseBandit` (OpenNeuro `ds004595` v1.0.0 / EEGDash `on004595`)
 - **Source**: OpenNeuro `ds004595` v1.0.0 (`CC0-1.0`, ~8.5 GB; Campbell et al., Cavanagh lab).
 - **Cohort & Target**: 53 participants (`27` `AUD` hazardous drinking / alcohol-use group vs `26` `CTRL` controls from `participants.tsv` `GROUP`). Document clearly in sidecars whether `GROUP == AUD` reflects AUDIT/hazardous-drinking clinical screening criteria per the original README/paper.
 - **Protocol**: ~66 native channels at 500 Hz; keep scalp EEG channels only (exclude VEOG/HEOG/ECG/XYZ). Extract up to **30** clean non-overlapping 4.0 s (2,000-sample) task windows per participant from the 3-armed bandit recording. Stratified 75/25 whole-subject split.

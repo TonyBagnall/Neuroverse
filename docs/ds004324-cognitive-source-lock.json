@@ -1,0 +1,1122 @@
+{
+  "dataset": "ds004324",
+  "source_record_id": "ds004324",
+  "source_revision": "OpenNeuro ds004324 v1.0.0, Git 84f272c4ef5d0db8e8ff6aaf72b7423420828d27",
+  "original_ref": "1.0.0",
+  "original_commit": "84f272c4ef5d0db8e8ff6aaf72b7423420828d27",
+  "eegdash_id": "on004324",
+  "licence": "CC0-1.0",
+  "licence_evidence": "Original pinned dataset_description.json License=CC0",
+  "source_urls": [
+    "https://openneuro.org/datasets/ds004324/versions/1.0.0"
+  ],
+  "metadata_archive_sha256": "8853cced2e1be84583bd6d79e1f28d9c0bd38759dcc29fb6400f57ce25e7d531",
+  "files": [
+    {
+      "name": "CHANGES",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/CHANGES",
+      "bytes": 53,
+      "checksum": "sha256:cd56519d8a0839037682cdb1a4f2d7130c97c459e461b3a2d126dc214a63b647",
+      "sha256": "cd56519d8a0839037682cdb1a4f2d7130c97c459e461b3a2d126dc214a63b647",
+      "git_blob_sha1": "e1747de512014fb5b1e80a9239cb0f917b3ebf47"
+    },
+    {
+      "name": "README",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/README",
+      "bytes": 1911,
+      "checksum": "sha256:8a6fa5e73327cf1142cf44c7c5ecc1d5b38246a1bf18e38bbd81c8cdd49f1f94",
+      "sha256": "8a6fa5e73327cf1142cf44c7c5ecc1d5b38246a1bf18e38bbd81c8cdd49f1f94",
+      "git_blob_sha1": "a6dba89f4cc2748fd46de563402026f4308222b1"
+    },
+    {
+      "name": "dataset_description.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/dataset_description.json",
+      "bytes": 261,
+      "checksum": "sha256:8026ada4087e1c847e4a834afbbb659f043528f28286668ba4f6cfc4300098ed",
+      "sha256": "8026ada4087e1c847e4a834afbbb659f043528f28286668ba4f6cfc4300098ed",
+      "git_blob_sha1": "103a698760917ba816393c3e7ca611d698da374e"
+    },
+    {
+      "name": "participants.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/participants.json",
+      "bytes": 553,
+      "checksum": "sha256:0893aafca56524606e2de362e5f90cb81395c39bd552af7aa5fe46fbdec931bf",
+      "sha256": "0893aafca56524606e2de362e5f90cb81395c39bd552af7aa5fe46fbdec931bf",
+      "git_blob_sha1": "de061dfc242fc7ad149db1314a3e3b37ce8322cd"
+    },
+    {
+      "name": "participants.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/participants.tsv",
+      "bytes": 525,
+      "checksum": "sha256:8f79c0a30b825ad36ed5e31312560c9ac5e47c738d40d17d4d6b24d612464d81",
+      "sha256": "8f79c0a30b825ad36ed5e31312560c9ac5e47c738d40d17d4d6b24d612464d81",
+      "git_blob_sha1": "247d4dcf48fe084c76c9e4c8d25c5e1ed8c12b30"
+    },
+    {
+      "name": "sub-01/ses-01/eeg/sub-01_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-01/ses-01/eeg/sub-01_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 91140814,
+      "checksum": "sha256:7d2aaaeb9e278d6efb56e32511a1fdc62834cdfd08553a908826f1ff3e623198",
+      "git_blob_sha1": "c5f1caff410b4a86ed3e4308ec3429aab8bfa001",
+      "git_annex_pointer": "../../../.git/annex/objects/mm/Zm/SHA256E-s91140814--7d2aaaeb9e278d6efb56e32511a1fdc62834cdfd08553a908826f1ff3e623198.edf/SHA256E-s91140814--7d2aaaeb9e278d6efb56e32511a1fdc62834cdfd08553a908826f1ff3e623198.edf",
+      "sha256": "7d2aaaeb9e278d6efb56e32511a1fdc62834cdfd08553a908826f1ff3e623198"
+    },
+    {
+      "name": "sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:a850868d707b97f13e47a5f4189d7326891f93cf7b657b69d8a974daf1d6924f",
+      "sha256": "a850868d707b97f13e47a5f4189d7326891f93cf7b657b69d8a974daf1d6924f",
+      "git_blob_sha1": "b89ec85c6059e904d7f0f78058684dca629742ae"
+    },
+    {
+      "name": "sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-01/ses-01/eeg/sub-01_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26174,
+      "checksum": "sha256:7e569a0280e1ea334bb0a4049f523082eb7d53cd1fd0fa8f4855b9cf89fbb221",
+      "sha256": "7e569a0280e1ea334bb0a4049f523082eb7d53cd1fd0fa8f4855b9cf89fbb221",
+      "git_blob_sha1": "0beeaa775a36a1ef7d89f534026afd48874b0440"
+    },
+    {
+      "name": "sub-02/ses-01/eeg/sub-02_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-02/ses-01/eeg/sub-02_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 93008400,
+      "checksum": "sha256:9073a121ecaccb586f0f924f4d3db28b9401d4ccc19ab0d7ed3709e20c6eaa49",
+      "git_blob_sha1": "acad8f612a9a2aae08ca15413cdb3c1bddda2e2c",
+      "git_annex_pointer": "../../../.git/annex/objects/JV/WK/SHA256E-s93008400--9073a121ecaccb586f0f924f4d3db28b9401d4ccc19ab0d7ed3709e20c6eaa49.edf/SHA256E-s93008400--9073a121ecaccb586f0f924f4d3db28b9401d4ccc19ab0d7ed3709e20c6eaa49.edf",
+      "sha256": "9073a121ecaccb586f0f924f4d3db28b9401d4ccc19ab0d7ed3709e20c6eaa49"
+    },
+    {
+      "name": "sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:713bd013b5ea1d9f8bdae0e5c72610cdc1f7d4fdd98c6ecdaf406842af6c4ec7",
+      "sha256": "713bd013b5ea1d9f8bdae0e5c72610cdc1f7d4fdd98c6ecdaf406842af6c4ec7",
+      "git_blob_sha1": "e00420d6b8962dd6d2c5fbcbeaa3ad5d3de67856"
+    },
+    {
+      "name": "sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-02/ses-01/eeg/sub-02_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26246,
+      "checksum": "sha256:4f80b836c2fe97ddf59c450c2af0740cbc0daeda71e7e19b26fc64907ce0c048",
+      "sha256": "4f80b836c2fe97ddf59c450c2af0740cbc0daeda71e7e19b26fc64907ce0c048",
+      "git_blob_sha1": "769f2cd7c5d32557e6502f979155a0e460e1d796"
+    },
+    {
+      "name": "sub-03/ses-01/eeg/sub-03_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-03/ses-01/eeg/sub-03_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 110464612,
+      "checksum": "sha256:f8ef5a70f8c35f7560ed2d601e21872657fec74cb750d64bdc04e6ccb7169dbe",
+      "git_blob_sha1": "cf355dc95fa7cd5522dc1d1e24fe961e6a0059e3",
+      "git_annex_pointer": "../../../.git/annex/objects/49/p5/SHA256E-s110464612--f8ef5a70f8c35f7560ed2d601e21872657fec74cb750d64bdc04e6ccb7169dbe.edf/SHA256E-s110464612--f8ef5a70f8c35f7560ed2d601e21872657fec74cb750d64bdc04e6ccb7169dbe.edf",
+      "sha256": "f8ef5a70f8c35f7560ed2d601e21872657fec74cb750d64bdc04e6ccb7169dbe"
+    },
+    {
+      "name": "sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:a3f668affd4a4e291d700b7e97180c7064d97d153b05f110ddc102532c8087e8",
+      "sha256": "a3f668affd4a4e291d700b7e97180c7064d97d153b05f110ddc102532c8087e8",
+      "git_blob_sha1": "cc0c0c65c4a00104b98dc002bac9e9195cc223d6"
+    },
+    {
+      "name": "sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-03/ses-01/eeg/sub-03_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26316,
+      "checksum": "sha256:d1b0595a8efa3995625e1f1e6ca3378efe802c5154fd72be3f6079ae6c18581b",
+      "sha256": "d1b0595a8efa3995625e1f1e6ca3378efe802c5154fd72be3f6079ae6c18581b",
+      "git_blob_sha1": "7902f883be7741abd38c82c106cb8d1851fae6a2"
+    },
+    {
+      "name": "sub-04/ses-01/eeg/sub-04_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-04/ses-01/eeg/sub-04_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 98115676,
+      "checksum": "sha256:3ac3499a2b9161888a7809cb05768db330f88490a1603fe6ac5719c3a6f29ceb",
+      "git_blob_sha1": "75f02ea4435f6bae2d38127c12d5bdfe17618f55",
+      "git_annex_pointer": "../../../.git/annex/objects/Kx/V8/SHA256E-s98115676--3ac3499a2b9161888a7809cb05768db330f88490a1603fe6ac5719c3a6f29ceb.edf/SHA256E-s98115676--3ac3499a2b9161888a7809cb05768db330f88490a1603fe6ac5719c3a6f29ceb.edf",
+      "sha256": "3ac3499a2b9161888a7809cb05768db330f88490a1603fe6ac5719c3a6f29ceb"
+    },
+    {
+      "name": "sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:9a9c4a89f7010e66a4238800f92c9a458331b3df6a89947d2be8af9d3077ba04",
+      "sha256": "9a9c4a89f7010e66a4238800f92c9a458331b3df6a89947d2be8af9d3077ba04",
+      "git_blob_sha1": "0ecd0de0e53bcef6eb8d5e66a63f5101398d5803"
+    },
+    {
+      "name": "sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-04/ses-01/eeg/sub-04_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26253,
+      "checksum": "sha256:19450be3893db9ef5902f7414a34da05a43bc0e24e0a0d2a429ade1126483936",
+      "sha256": "19450be3893db9ef5902f7414a34da05a43bc0e24e0a0d2a429ade1126483936",
+      "git_blob_sha1": "faf36ebc065196d40d0fb399d3e63e9c93ec5eea"
+    },
+    {
+      "name": "sub-05/ses-01/eeg/sub-05_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-05/ses-01/eeg/sub-05_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 120298024,
+      "checksum": "sha256:664d618856ce22f835396de686ca29c35dc4ba19d1ceba1c568ab4055c1987e8",
+      "git_blob_sha1": "ed746e765041dd3a8567ada81c1eba10f1634eeb",
+      "git_annex_pointer": "../../../.git/annex/objects/KP/W0/SHA256E-s120298024--664d618856ce22f835396de686ca29c35dc4ba19d1ceba1c568ab4055c1987e8.edf/SHA256E-s120298024--664d618856ce22f835396de686ca29c35dc4ba19d1ceba1c568ab4055c1987e8.edf",
+      "sha256": "664d618856ce22f835396de686ca29c35dc4ba19d1ceba1c568ab4055c1987e8"
+    },
+    {
+      "name": "sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:aea90edd92e074c0d574269481f3f0e66f7e7c8bdac92321773c787ad59435a8",
+      "sha256": "aea90edd92e074c0d574269481f3f0e66f7e7c8bdac92321773c787ad59435a8",
+      "git_blob_sha1": "435d5179f78538c874dd4e380bffc3131198a281"
+    },
+    {
+      "name": "sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-05/ses-01/eeg/sub-05_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26365,
+      "checksum": "sha256:71cda43e46a8cb84968efea2d4f3c8c84bb029b7cf0ac29b0d5fce6708b91cfd",
+      "sha256": "71cda43e46a8cb84968efea2d4f3c8c84bb029b7cf0ac29b0d5fce6708b91cfd",
+      "git_blob_sha1": "50b1e9312b02200bcabb5cae8d4ba91a81797c82"
+    },
+    {
+      "name": "sub-06/ses-01/eeg/sub-06_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-06/ses-01/eeg/sub-06_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 92703488,
+      "checksum": "sha256:4f920fed05314ccc1dcffc9e5256cf004ebed0c2d29b7ac0cb80198bd37387fa",
+      "git_blob_sha1": "f17f59272f9e8fe23378cfe75fe29827843a9ce9",
+      "git_annex_pointer": "../../../.git/annex/objects/vf/j7/SHA256E-s92703488--4f920fed05314ccc1dcffc9e5256cf004ebed0c2d29b7ac0cb80198bd37387fa.edf/SHA256E-s92703488--4f920fed05314ccc1dcffc9e5256cf004ebed0c2d29b7ac0cb80198bd37387fa.edf",
+      "sha256": "4f920fed05314ccc1dcffc9e5256cf004ebed0c2d29b7ac0cb80198bd37387fa"
+    },
+    {
+      "name": "sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:525528e4abe0f2b09d84dba2f4b5c3ec2bbd5d4196b9cc1b5f2545a61f385777",
+      "sha256": "525528e4abe0f2b09d84dba2f4b5c3ec2bbd5d4196b9cc1b5f2545a61f385777",
+      "git_blob_sha1": "7e262558899d1fe88eaa42e016be708cf227fafe"
+    },
+    {
+      "name": "sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-06/ses-01/eeg/sub-06_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26204,
+      "checksum": "sha256:cdf03754973a222c83fc2781c52634e70f513c03182c2e7f206969f4a653c9a0",
+      "sha256": "cdf03754973a222c83fc2781c52634e70f513c03182c2e7f206969f4a653c9a0",
+      "git_blob_sha1": "3f63b7290d05e55c7127db7857da82116f744a21"
+    },
+    {
+      "name": "sub-07/ses-01/eeg/sub-07_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-07/ses-01/eeg/sub-07_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 87672440,
+      "checksum": "sha256:c27254c951c1888cb5d50c155c348cf1a90d60f10feaf4c82042ba1874fb7581",
+      "git_blob_sha1": "0ceca62bc0f89c77c691175650994aa632f667cc",
+      "git_annex_pointer": "../../../.git/annex/objects/xg/Xz/SHA256E-s87672440--c27254c951c1888cb5d50c155c348cf1a90d60f10feaf4c82042ba1874fb7581.edf/SHA256E-s87672440--c27254c951c1888cb5d50c155c348cf1a90d60f10feaf4c82042ba1874fb7581.edf",
+      "sha256": "c27254c951c1888cb5d50c155c348cf1a90d60f10feaf4c82042ba1874fb7581"
+    },
+    {
+      "name": "sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:9271fdef9ec4c1cf5f9e4679fbf2025e166cac95c3ddb50f7d50db04b1b34073",
+      "sha256": "9271fdef9ec4c1cf5f9e4679fbf2025e166cac95c3ddb50f7d50db04b1b34073",
+      "git_blob_sha1": "d2ed97274be62904836136f92649cc4b42e0a3fe"
+    },
+    {
+      "name": "sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-07/ses-01/eeg/sub-07_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 25673,
+      "checksum": "sha256:70537a5d8d874c15ab825fdf1251c1c7e4b42facee0df266176d39688b232451",
+      "sha256": "70537a5d8d874c15ab825fdf1251c1c7e4b42facee0df266176d39688b232451",
+      "git_blob_sha1": "b4436c641bdeca06efae5d9015d1164f54a1b8de"
+    },
+    {
+      "name": "sub-08/ses-01/eeg/sub-08_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-08/ses-01/eeg/sub-08_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 82908190,
+      "checksum": "sha256:e0b2f476a0f9881873090bf3c8163afbf8cca7744f683cf3833ca459971de407",
+      "git_blob_sha1": "2c3a07228409076a5d87486c085aba66cbd61d23",
+      "git_annex_pointer": "../../../.git/annex/objects/1z/3j/SHA256E-s82908190--e0b2f476a0f9881873090bf3c8163afbf8cca7744f683cf3833ca459971de407.edf/SHA256E-s82908190--e0b2f476a0f9881873090bf3c8163afbf8cca7744f683cf3833ca459971de407.edf",
+      "sha256": "e0b2f476a0f9881873090bf3c8163afbf8cca7744f683cf3833ca459971de407"
+    },
+    {
+      "name": "sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:15163112f4b718a5c19b1517529ccc7857a764dc5944bea1e0791452ecb1829a",
+      "sha256": "15163112f4b718a5c19b1517529ccc7857a764dc5944bea1e0791452ecb1829a",
+      "git_blob_sha1": "2b93743ecf4072dbf64d651350af8a5ee4069593"
+    },
+    {
+      "name": "sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-08/ses-01/eeg/sub-08_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26093,
+      "checksum": "sha256:44fd3a8bf85a4a575f7340c4ead0f91d1a72c6d3204521d4b59427391ec0a3f1",
+      "sha256": "44fd3a8bf85a4a575f7340c4ead0f91d1a72c6d3204521d4b59427391ec0a3f1",
+      "git_blob_sha1": "a47391ac3a6ee97ec24cf8fbf028466ad342b4f4"
+    },
+    {
+      "name": "sub-09/ses-01/eeg/sub-09_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-09/ses-01/eeg/sub-09_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 105433564,
+      "checksum": "sha256:4d15ca1aa54a5838c4ae835bab9c20b3bee54e7522de12ea45c6595f98c3e75e",
+      "git_blob_sha1": "5da22f58ceecc06ab2a1570680eda1af515af3c6",
+      "git_annex_pointer": "../../../.git/annex/objects/zq/3j/SHA256E-s105433564--4d15ca1aa54a5838c4ae835bab9c20b3bee54e7522de12ea45c6595f98c3e75e.edf/SHA256E-s105433564--4d15ca1aa54a5838c4ae835bab9c20b3bee54e7522de12ea45c6595f98c3e75e.edf",
+      "sha256": "4d15ca1aa54a5838c4ae835bab9c20b3bee54e7522de12ea45c6595f98c3e75e"
+    },
+    {
+      "name": "sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:9b31167d68154878275394ece1526b56255fbc4216c42688fe06aaf3a9a85a93",
+      "sha256": "9b31167d68154878275394ece1526b56255fbc4216c42688fe06aaf3a9a85a93",
+      "git_blob_sha1": "c3edb1dfc249ced0578581c52d20e9e35ef39b61"
+    },
+    {
+      "name": "sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-09/ses-01/eeg/sub-09_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26288,
+      "checksum": "sha256:a724ed57795fbd291cdd7f05b5c34489b06143a0531d54dde6dfb2a08eb94ebe",
+      "sha256": "a724ed57795fbd291cdd7f05b5c34489b06143a0531d54dde6dfb2a08eb94ebe",
+      "git_blob_sha1": "f738b57440c557e2343f234a5e598aa2b363de6d"
+    },
+    {
+      "name": "sub-10/ses-01/eeg/sub-10_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-10/ses-01/eeg/sub-10_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 77419774,
+      "checksum": "sha256:4bd4bb5fc732b208f6e10a2e02080d0a7bca8aad469f8c525fad2fba8b77ec17",
+      "git_blob_sha1": "0ba7e56bf83938df63c710a8b444985bbc770fe9",
+      "git_annex_pointer": "../../../.git/annex/objects/JF/Jm/SHA256E-s77419774--4bd4bb5fc732b208f6e10a2e02080d0a7bca8aad469f8c525fad2fba8b77ec17.edf/SHA256E-s77419774--4bd4bb5fc732b208f6e10a2e02080d0a7bca8aad469f8c525fad2fba8b77ec17.edf",
+      "sha256": "4bd4bb5fc732b208f6e10a2e02080d0a7bca8aad469f8c525fad2fba8b77ec17"
+    },
+    {
+      "name": "sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:e315cf080dc1aaa3c11abf8bfb90babb35d77ba6166c8d1907ed9f7a001e06fb",
+      "sha256": "e315cf080dc1aaa3c11abf8bfb90babb35d77ba6166c8d1907ed9f7a001e06fb",
+      "git_blob_sha1": "16a75a37103530929918a80ab3b2eef5fd2ed623"
+    },
+    {
+      "name": "sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-10/ses-01/eeg/sub-10_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 25898,
+      "checksum": "sha256:995bfb28dfe574f67a425aae6ec6940aba28df5200328cd6eb08dddafb820b1d",
+      "sha256": "995bfb28dfe574f67a425aae6ec6940aba28df5200328cd6eb08dddafb820b1d",
+      "git_blob_sha1": "5b4535d6e9c7ed9fb4a7339bd0aa3727bdb8735e"
+    },
+    {
+      "name": "sub-11/ses-01/eeg/sub-11_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-11/ses-01/eeg/sub-11_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 94837872,
+      "checksum": "sha256:0aa44ed9f039f19a7baaeae48962ebb8c69b531220ff9928a2b8d9cf32e22621",
+      "git_blob_sha1": "6ccff2bd04512428b0299033ae46333cfe1ab204",
+      "git_annex_pointer": "../../../.git/annex/objects/wj/wx/SHA256E-s94837872--0aa44ed9f039f19a7baaeae48962ebb8c69b531220ff9928a2b8d9cf32e22621.edf/SHA256E-s94837872--0aa44ed9f039f19a7baaeae48962ebb8c69b531220ff9928a2b8d9cf32e22621.edf",
+      "sha256": "0aa44ed9f039f19a7baaeae48962ebb8c69b531220ff9928a2b8d9cf32e22621"
+    },
+    {
+      "name": "sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:063bc4bdc2b65a92af1d57cb2f1d07f7e37403bb5a87720df350f09f4701463a",
+      "sha256": "063bc4bdc2b65a92af1d57cb2f1d07f7e37403bb5a87720df350f09f4701463a",
+      "git_blob_sha1": "4144d7eafa71f4636aca4bd3db97e9ee821b8f15"
+    },
+    {
+      "name": "sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-11/ses-01/eeg/sub-11_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26286,
+      "checksum": "sha256:aec20acb1870c4360c0cc3ed714a9f480ef32e169aea9f76b65f8e53637cefb6",
+      "sha256": "aec20acb1870c4360c0cc3ed714a9f480ef32e169aea9f76b65f8e53637cefb6",
+      "git_blob_sha1": "6b4da876eec53c1ee0c2f477f233c14ff2546bbe"
+    },
+    {
+      "name": "sub-12/ses-01/eeg/sub-12_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-12/ses-01/eeg/sub-12_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 112294084,
+      "checksum": "sha256:8bf09a7e63820cbaf88225a7b0bd1f8773c8aff8626b2dde0acfa72810341867",
+      "git_blob_sha1": "e14e1f5f33b7481044e8368e3decf0dab586d1e7",
+      "git_annex_pointer": "../../../.git/annex/objects/ZM/X4/SHA256E-s112294084--8bf09a7e63820cbaf88225a7b0bd1f8773c8aff8626b2dde0acfa72810341867.edf/SHA256E-s112294084--8bf09a7e63820cbaf88225a7b0bd1f8773c8aff8626b2dde0acfa72810341867.edf",
+      "sha256": "8bf09a7e63820cbaf88225a7b0bd1f8773c8aff8626b2dde0acfa72810341867"
+    },
+    {
+      "name": "sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:27562350537bc02dc40c3cc5e156a9fbe197055565e669dfd7fa37d6cdf84f7c",
+      "sha256": "27562350537bc02dc40c3cc5e156a9fbe197055565e669dfd7fa37d6cdf84f7c",
+      "git_blob_sha1": "40aa8da472df5929947c214e0f2d0569024ea3a8"
+    },
+    {
+      "name": "sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-12/ses-01/eeg/sub-12_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26285,
+      "checksum": "sha256:37a60ac884f23e4735e7c07cec123613fc043cdbd141258f60ab38fbf4a44688",
+      "sha256": "37a60ac884f23e4735e7c07cec123613fc043cdbd141258f60ab38fbf4a44688",
+      "git_blob_sha1": "3d2c2a838fc18c88345441ade42a7039e2cc8429"
+    },
+    {
+      "name": "sub-13/ses-01/eeg/sub-13_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-13/ses-01/eeg/sub-13_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 111455576,
+      "checksum": "sha256:c96a1d995a72cc47e0bfcea0018f38e78732b0afc2e24aec7676eecec7ef48d3",
+      "git_blob_sha1": "718dcab8d498d3a5fc846ee108da7f47c1cad73f",
+      "git_annex_pointer": "../../../.git/annex/objects/fj/8G/SHA256E-s111455576--c96a1d995a72cc47e0bfcea0018f38e78732b0afc2e24aec7676eecec7ef48d3.edf/SHA256E-s111455576--c96a1d995a72cc47e0bfcea0018f38e78732b0afc2e24aec7676eecec7ef48d3.edf",
+      "sha256": "c96a1d995a72cc47e0bfcea0018f38e78732b0afc2e24aec7676eecec7ef48d3"
+    },
+    {
+      "name": "sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:7fc38d361c0f09f05846a2aa90f20b69c4ea44e36b044371d1c4c6a60d5ab294",
+      "sha256": "7fc38d361c0f09f05846a2aa90f20b69c4ea44e36b044371d1c4c6a60d5ab294",
+      "git_blob_sha1": "b63bc3593a2f0874e825057d4898ae2ce05e782d"
+    },
+    {
+      "name": "sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-13/ses-01/eeg/sub-13_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26323,
+      "checksum": "sha256:6878597da31b7587cbab1b4753654fbe91784336697156c7a0bc6f0f2ab18880",
+      "sha256": "6878597da31b7587cbab1b4753654fbe91784336697156c7a0bc6f0f2ab18880",
+      "git_blob_sha1": "ceabe3b064c59df8dc59973aa0f9d4babbca06df"
+    },
+    {
+      "name": "sub-14/ses-01/eeg/sub-14_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-14/ses-01/eeg/sub-14_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 85309372,
+      "checksum": "sha256:3649e2d886a29cdc818deea3da7eb4b579abe1743508592953a1da17efae5623",
+      "git_blob_sha1": "4fae525bb4aa0e0a68fea228d884f301fa1b9fd8",
+      "git_annex_pointer": "../../../.git/annex/objects/mX/3j/SHA256E-s85309372--3649e2d886a29cdc818deea3da7eb4b579abe1743508592953a1da17efae5623.edf/SHA256E-s85309372--3649e2d886a29cdc818deea3da7eb4b579abe1743508592953a1da17efae5623.edf",
+      "sha256": "3649e2d886a29cdc818deea3da7eb4b579abe1743508592953a1da17efae5623"
+    },
+    {
+      "name": "sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:193287ba03f48f4d393060adde3de9757b638a0f732b6656d5edcb1b601c0f15",
+      "sha256": "193287ba03f48f4d393060adde3de9757b638a0f732b6656d5edcb1b601c0f15",
+      "git_blob_sha1": "2928a9494a233a4e785834a8faa19d4f314df9c5"
+    },
+    {
+      "name": "sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-14/ses-01/eeg/sub-14_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26117,
+      "checksum": "sha256:ee60d456614038bbf3f5868034fd72a470c0164015ee3822dc25e937d601eabe",
+      "sha256": "ee60d456614038bbf3f5868034fd72a470c0164015ee3822dc25e937d601eabe",
+      "git_blob_sha1": "33eef692ade6a1e93490edbd3f2b696b5c4722e4"
+    },
+    {
+      "name": "sub-15/ses-01/eeg/sub-15_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-15/ses-01/eeg/sub-15_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 131160514,
+      "checksum": "sha256:24044d3b097a07284813334131af06ef5d3cf932cacf23d34017175fb9626d09",
+      "git_blob_sha1": "8b4fb42df65c69c32578a381225a03b6ac9d20e6",
+      "git_annex_pointer": "../../../.git/annex/objects/qz/FM/SHA256E-s131160514--24044d3b097a07284813334131af06ef5d3cf932cacf23d34017175fb9626d09.edf/SHA256E-s131160514--24044d3b097a07284813334131af06ef5d3cf932cacf23d34017175fb9626d09.edf",
+      "sha256": "24044d3b097a07284813334131af06ef5d3cf932cacf23d34017175fb9626d09"
+    },
+    {
+      "name": "sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:eee8922303502c14c3b14b4cc5a8f1c12174d13b2fe6ebfba783817f319c7ec1",
+      "sha256": "eee8922303502c14c3b14b4cc5a8f1c12174d13b2fe6ebfba783817f319c7ec1",
+      "git_blob_sha1": "101d33f4041c3c9bf6dce6446796090dc51910c7"
+    },
+    {
+      "name": "sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-15/ses-01/eeg/sub-15_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26284,
+      "checksum": "sha256:8cae27dae67264d234424bca07ef134d2103d58d31752cb07aaee41df30aeed6",
+      "sha256": "8cae27dae67264d234424bca07ef134d2103d58d31752cb07aaee41df30aeed6",
+      "git_blob_sha1": "39f6f9ace946d00ba88c67a16493f5eaa28f0ad8"
+    },
+    {
+      "name": "sub-16/ses-01/eeg/sub-16_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-16/ses-01/eeg/sub-16_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 89158886,
+      "checksum": "sha256:f4b334f1fc5dd8b4e1c61c6dd93f9becf7734b7924d2a30f25ea4dfc742270e5",
+      "git_blob_sha1": "078ddf427651c279c5ee6efbb91dee2319dfff01",
+      "git_annex_pointer": "../../../.git/annex/objects/kj/kf/SHA256E-s89158886--f4b334f1fc5dd8b4e1c61c6dd93f9becf7734b7924d2a30f25ea4dfc742270e5.edf/SHA256E-s89158886--f4b334f1fc5dd8b4e1c61c6dd93f9becf7734b7924d2a30f25ea4dfc742270e5.edf",
+      "sha256": "f4b334f1fc5dd8b4e1c61c6dd93f9becf7734b7924d2a30f25ea4dfc742270e5"
+    },
+    {
+      "name": "sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:a3e2d5b0afae388138484bab2c498286ef8628f732761c5d458203e180e47c0f",
+      "sha256": "a3e2d5b0afae388138484bab2c498286ef8628f732761c5d458203e180e47c0f",
+      "git_blob_sha1": "b114377a0c1bca29c4c7f666fde6831a2ba669b0"
+    },
+    {
+      "name": "sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-16/ses-01/eeg/sub-16_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26202,
+      "checksum": "sha256:e91beea14bcc030a6d59fda3a16fba297baf1ad5794aca55600657672cc0d466",
+      "sha256": "e91beea14bcc030a6d59fda3a16fba297baf1ad5794aca55600657672cc0d466",
+      "git_blob_sha1": "1972f73809613d9cb12c8f76bd83e5d40de70ae8"
+    },
+    {
+      "name": "sub-17/ses-01/eeg/sub-17_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-17/ses-01/eeg/sub-17_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 82641392,
+      "checksum": "sha256:8d24131a69f172bcb92e96d211171ecf3939015bd9042ff77450ff099a27cbb4",
+      "git_blob_sha1": "4d21bed7eb9182bb7bb8e817e7f39ceee1d5e02f",
+      "git_annex_pointer": "../../../.git/annex/objects/gQ/fP/SHA256E-s82641392--8d24131a69f172bcb92e96d211171ecf3939015bd9042ff77450ff099a27cbb4.edf/SHA256E-s82641392--8d24131a69f172bcb92e96d211171ecf3939015bd9042ff77450ff099a27cbb4.edf",
+      "sha256": "8d24131a69f172bcb92e96d211171ecf3939015bd9042ff77450ff099a27cbb4"
+    },
+    {
+      "name": "sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:b7ba9d56edeec5536510a057574609c1ab36b2175bf9faa268ce030a2c845104",
+      "sha256": "b7ba9d56edeec5536510a057574609c1ab36b2175bf9faa268ce030a2c845104",
+      "git_blob_sha1": "d8e267a5a7334f92db3fc7e2cf9db1cfcbb796da"
+    },
+    {
+      "name": "sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-17/ses-01/eeg/sub-17_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26048,
+      "checksum": "sha256:e1ac3cffda6b4049375aecccf2cf043184e7e677a99ed7d4d3febdab5afa8865",
+      "sha256": "e1ac3cffda6b4049375aecccf2cf043184e7e677a99ed7d4d3febdab5afa8865",
+      "git_blob_sha1": "9f4462f5e1ed8033d4678e484997e512c9c68402"
+    },
+    {
+      "name": "sub-18/ses-01/eeg/sub-18_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-18/ses-01/eeg/sub-18_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 77839028,
+      "checksum": "sha256:5359b53ee6568e21a8e3d504338f7ece6e13768c0d3b8414b291e479d6237d5b",
+      "git_blob_sha1": "53e945ec8dd3e7ee48e47ab03f02d3c9f2688a02",
+      "git_annex_pointer": "../../../.git/annex/objects/0m/v6/SHA256E-s77839028--5359b53ee6568e21a8e3d504338f7ece6e13768c0d3b8414b291e479d6237d5b.edf/SHA256E-s77839028--5359b53ee6568e21a8e3d504338f7ece6e13768c0d3b8414b291e479d6237d5b.edf",
+      "sha256": "5359b53ee6568e21a8e3d504338f7ece6e13768c0d3b8414b291e479d6237d5b"
+    },
+    {
+      "name": "sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:cc3c9db1a1468a2349d80d6bdbc1f4671540a089a58dfaeb26393e4f51e60846",
+      "sha256": "cc3c9db1a1468a2349d80d6bdbc1f4671540a089a58dfaeb26393e4f51e60846",
+      "git_blob_sha1": "618eb6d79a4331d1e15185e2d0d230996ce0f011"
+    },
+    {
+      "name": "sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-18/ses-01/eeg/sub-18_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 25852,
+      "checksum": "sha256:dfdad529329dc5d542f2fb0db7b1018601ffafa8949b38d3376af43069182d73",
+      "sha256": "dfdad529329dc5d542f2fb0db7b1018601ffafa8949b38d3376af43069182d73",
+      "git_blob_sha1": "7ce38f216199d88646f85b64129f0c0606d73843"
+    },
+    {
+      "name": "sub-19/ses-01/eeg/sub-19_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-19/ses-01/eeg/sub-19_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 140231646,
+      "checksum": "sha256:dbf99e8be0cf16d2c9a1115fb395dfad03d389f05fa6d46487d515fb6f873b35",
+      "git_blob_sha1": "9e05547ddaa8a53bb286dac19f31a758cb049eca",
+      "git_annex_pointer": "../../../.git/annex/objects/68/f9/SHA256E-s140231646--dbf99e8be0cf16d2c9a1115fb395dfad03d389f05fa6d46487d515fb6f873b35.edf/SHA256E-s140231646--dbf99e8be0cf16d2c9a1115fb395dfad03d389f05fa6d46487d515fb6f873b35.edf",
+      "sha256": "dbf99e8be0cf16d2c9a1115fb395dfad03d389f05fa6d46487d515fb6f873b35"
+    },
+    {
+      "name": "sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:aa2b04ae6baa1d636e67feaf84811b34609932a7d67c785dc6471e2056a48bd6",
+      "sha256": "aa2b04ae6baa1d636e67feaf84811b34609932a7d67c785dc6471e2056a48bd6",
+      "git_blob_sha1": "24e151e21a5097bef6cc83c7d5a87891468db296"
+    },
+    {
+      "name": "sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-19/ses-01/eeg/sub-19_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26529,
+      "checksum": "sha256:08ddac2c018188cacb8a15cf935d31ab362c17aeabad0bf6958d523d878c6dc8",
+      "sha256": "08ddac2c018188cacb8a15cf935d31ab362c17aeabad0bf6958d523d878c6dc8",
+      "git_blob_sha1": "33d227fb07e41a2f87ac6a7f4a97fdfa5e27fe60"
+    },
+    {
+      "name": "sub-20/ses-01/eeg/sub-20_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-20/ses-01/eeg/sub-20_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 112065400,
+      "checksum": "sha256:aadb49e85a4e88728938cdbcbd3d84d4a64d648a65f945ae4147159898416807",
+      "git_blob_sha1": "739eebe1bca5424693814730a96e9e6b18317088",
+      "git_annex_pointer": "../../../.git/annex/objects/F5/m0/SHA256E-s112065400--aadb49e85a4e88728938cdbcbd3d84d4a64d648a65f945ae4147159898416807.edf/SHA256E-s112065400--aadb49e85a4e88728938cdbcbd3d84d4a64d648a65f945ae4147159898416807.edf",
+      "sha256": "aadb49e85a4e88728938cdbcbd3d84d4a64d648a65f945ae4147159898416807"
+    },
+    {
+      "name": "sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:918b2d4d45b6c60d8e655645dda753b60bc85f7054ccb5318c7946236b94051f",
+      "sha256": "918b2d4d45b6c60d8e655645dda753b60bc85f7054ccb5318c7946236b94051f",
+      "git_blob_sha1": "87713ca33a3071070f036f48e4393abcd6490c45"
+    },
+    {
+      "name": "sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-20/ses-01/eeg/sub-20_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26397,
+      "checksum": "sha256:f366eb2f96699871ada66b48f4a799c62c9907b53543333b8ca39c3c518e21ff",
+      "sha256": "f366eb2f96699871ada66b48f4a799c62c9907b53543333b8ca39c3c518e21ff",
+      "git_blob_sha1": "a2bcac1fe63c95dae1a2f62dd52748a58885fc9c"
+    },
+    {
+      "name": "sub-21/ses-01/eeg/sub-21_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-21/ses-01/eeg/sub-21_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 77191090,
+      "checksum": "sha256:0beab7004215c7228e580ae28209fc7d29f9e153d9932107f24110901b12ad8f",
+      "git_blob_sha1": "ca24aa6fd6c34ed12617d1ac48cd8338a04bfda2",
+      "git_annex_pointer": "../../../.git/annex/objects/5x/W7/SHA256E-s77191090--0beab7004215c7228e580ae28209fc7d29f9e153d9932107f24110901b12ad8f.edf/SHA256E-s77191090--0beab7004215c7228e580ae28209fc7d29f9e153d9932107f24110901b12ad8f.edf",
+      "sha256": "0beab7004215c7228e580ae28209fc7d29f9e153d9932107f24110901b12ad8f"
+    },
+    {
+      "name": "sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:70c2b8f68c702071a8dcd301eae4ac61043b3cbff3d24ab055ce1bf3ec20ff9b",
+      "sha256": "70c2b8f68c702071a8dcd301eae4ac61043b3cbff3d24ab055ce1bf3ec20ff9b",
+      "git_blob_sha1": "0dca6831954dd0be68fff5b526941a385023bb98"
+    },
+    {
+      "name": "sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-21/ses-01/eeg/sub-21_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 25884,
+      "checksum": "sha256:3b9b6779b5ca82dbbac651fafb58c2450431c219910424bd9436fc727654f998",
+      "sha256": "3b9b6779b5ca82dbbac651fafb58c2450431c219910424bd9436fc727654f998",
+      "git_blob_sha1": "8b47aac7417ecccff6344dbe3ae42e475164524c"
+    },
+    {
+      "name": "sub-22/ses-01/eeg/sub-22_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-22/ses-01/eeg/sub-22_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 87024502,
+      "checksum": "sha256:5cf0028078cce4f4fd92e38ca32409e75926321b875254d307bd24afc3b537b1",
+      "git_blob_sha1": "5b1fc1ae543668a7647921fd53151dab07c18894",
+      "git_annex_pointer": "../../../.git/annex/objects/pK/w3/SHA256E-s87024502--5cf0028078cce4f4fd92e38ca32409e75926321b875254d307bd24afc3b537b1.edf/SHA256E-s87024502--5cf0028078cce4f4fd92e38ca32409e75926321b875254d307bd24afc3b537b1.edf",
+      "sha256": "5cf0028078cce4f4fd92e38ca32409e75926321b875254d307bd24afc3b537b1"
+    },
+    {
+      "name": "sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:a70e56c422c66ac184764e6d795eb8d3a65fb2e7d943a12401e61cfde4db0680",
+      "sha256": "a70e56c422c66ac184764e6d795eb8d3a65fb2e7d943a12401e61cfde4db0680",
+      "git_blob_sha1": "39a84755d3e712acba1a4ea9843cfebbcb717de4"
+    },
+    {
+      "name": "sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-22/ses-01/eeg/sub-22_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26140,
+      "checksum": "sha256:c3cf15c1ebcf7b552327549a37a11363a3b716e9dd84cd713ff9cafe683b124e",
+      "sha256": "c3cf15c1ebcf7b552327549a37a11363a3b716e9dd84cd713ff9cafe683b124e",
+      "git_blob_sha1": "2b7056d7a616e45bcf47a5d043673b4d94dae688"
+    },
+    {
+      "name": "sub-23/ses-01/eeg/sub-23_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-23/ses-01/eeg/sub-23_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 86833932,
+      "checksum": "sha256:d29f524055e0ebfdb6a3680d8ec5d8ca92cb9a4c1afeafbd4a8c833d4cac7291",
+      "git_blob_sha1": "e75ab3727971f5cd078ed9c3ed3a3a4413410fd6",
+      "git_annex_pointer": "../../../.git/annex/objects/JW/XM/SHA256E-s86833932--d29f524055e0ebfdb6a3680d8ec5d8ca92cb9a4c1afeafbd4a8c833d4cac7291.edf/SHA256E-s86833932--d29f524055e0ebfdb6a3680d8ec5d8ca92cb9a4c1afeafbd4a8c833d4cac7291.edf",
+      "sha256": "d29f524055e0ebfdb6a3680d8ec5d8ca92cb9a4c1afeafbd4a8c833d4cac7291"
+    },
+    {
+      "name": "sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:6fc35a9c8d363aaddb7f70248c333a56141dea18775553f328e1ef020276a648",
+      "sha256": "6fc35a9c8d363aaddb7f70248c333a56141dea18775553f328e1ef020276a648",
+      "git_blob_sha1": "4616b4b703515fe39260f3ef19528701e12c285a"
+    },
+    {
+      "name": "sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-23/ses-01/eeg/sub-23_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26151,
+      "checksum": "sha256:86e403e19528e1249181294fd56bad5abda47f5d00e12e11876f13d2d68e95e3",
+      "sha256": "86e403e19528e1249181294fd56bad5abda47f5d00e12e11876f13d2d68e95e3",
+      "git_blob_sha1": "57cb11e0f09781f7615518d9f3d9cf14092ae502"
+    },
+    {
+      "name": "sub-24/ses-01/eeg/sub-24_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-24/ses-01/eeg/sub-24_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 120793506,
+      "checksum": "sha256:103affd151e014f7980ade5b9abe8a455493b9e4f0db6c8229719a56795bd429",
+      "git_blob_sha1": "5fadb788a596e063019ab0a1029a24a5c4a8c9ae",
+      "git_annex_pointer": "../../../.git/annex/objects/1P/88/SHA256E-s120793506--103affd151e014f7980ade5b9abe8a455493b9e4f0db6c8229719a56795bd429.edf/SHA256E-s120793506--103affd151e014f7980ade5b9abe8a455493b9e4f0db6c8229719a56795bd429.edf",
+      "sha256": "103affd151e014f7980ade5b9abe8a455493b9e4f0db6c8229719a56795bd429"
+    },
+    {
+      "name": "sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:0752010030ca82774d70aecd196361262818730495d604b32389d8f48b1b71b7",
+      "sha256": "0752010030ca82774d70aecd196361262818730495d604b32389d8f48b1b71b7",
+      "git_blob_sha1": "b311cb1644118e16bbbe07ea619213e3319f9083"
+    },
+    {
+      "name": "sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-24/ses-01/eeg/sub-24_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26520,
+      "checksum": "sha256:a3975bd6a22510c8560a2e3c576c78ba22ab568113fb5f89ff37a8d3740b451e",
+      "sha256": "a3975bd6a22510c8560a2e3c576c78ba22ab568113fb5f89ff37a8d3740b451e",
+      "git_blob_sha1": "da8366cf7ee7cc711cbc3994b6eed63093d88287"
+    },
+    {
+      "name": "sub-25/ses-01/eeg/sub-25_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-25/ses-01/eeg/sub-25_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 104671284,
+      "checksum": "sha256:0fbcc96181d7f707c3084ba2fc22ed9a0ad24e6d1617877d8c858514738f1936",
+      "git_blob_sha1": "a3be0fc847719cbe409282379e8e12ccc9df9c1b",
+      "git_annex_pointer": "../../../.git/annex/objects/MV/vg/SHA256E-s104671284--0fbcc96181d7f707c3084ba2fc22ed9a0ad24e6d1617877d8c858514738f1936.edf/SHA256E-s104671284--0fbcc96181d7f707c3084ba2fc22ed9a0ad24e6d1617877d8c858514738f1936.edf",
+      "sha256": "0fbcc96181d7f707c3084ba2fc22ed9a0ad24e6d1617877d8c858514738f1936"
+    },
+    {
+      "name": "sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:ce17d717ede512a23edadbf1ade4f19d533615e6067e9013589f12bf910b5162",
+      "sha256": "ce17d717ede512a23edadbf1ade4f19d533615e6067e9013589f12bf910b5162",
+      "git_blob_sha1": "b8a9572bb8ed87dfbcaa5fcef531fb7652e6cd29"
+    },
+    {
+      "name": "sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-25/ses-01/eeg/sub-25_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26238,
+      "checksum": "sha256:86f737e2b77f51ceaa3208973f693a828e46ac8a541bde765628c6672a882d42",
+      "sha256": "86f737e2b77f51ceaa3208973f693a828e46ac8a541bde765628c6672a882d42",
+      "git_blob_sha1": "e299c2bb28e087be869e3ddf3dd19bce4b9730f0"
+    },
+    {
+      "name": "sub-26/ses-01/eeg/sub-26_ses-01_space-CapTrak_electrodes.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-26/ses-01/eeg/sub-26_ses-01_space-CapTrak_electrodes.tsv",
+      "bytes": 1997,
+      "checksum": "sha256:ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "sha256": "ae617c0fc0a8028980406a29a1ab8bdf5dc14718654767bf4abc1568ad42f319",
+      "git_blob_sha1": "36aa76b2f40a620252aa47ccf94d13acc9ddd1b1"
+    },
+    {
+      "name": "sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_channels.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_channels.tsv",
+      "bytes": 2248,
+      "checksum": "sha256:e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "sha256": "e1e5309cae86cd833a9a2e1c312b1a8bde013a90ad95239717c1a1bb6a65e85f",
+      "git_blob_sha1": "c21ca942567d03639c907a037adb0479540ea2df"
+    },
+    {
+      "name": "sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_eeg.edf",
+      "url": "https://s3.amazonaws.com/openneuro.org/ds004324/sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_eeg.edf",
+      "bytes": 164205352,
+      "checksum": "sha256:a848704cefc6b7093b0c2c6ef3110e9ad665dfa075fcd0ddfb296b6a59cf9f50",
+      "git_blob_sha1": "7df20b59f00f995d72e5f81c2f610d30e2284b29",
+      "git_annex_pointer": "../../../.git/annex/objects/ff/5w/SHA256E-s164205352--a848704cefc6b7093b0c2c6ef3110e9ad665dfa075fcd0ddfb296b6a59cf9f50.edf/SHA256E-s164205352--a848704cefc6b7093b0c2c6ef3110e9ad665dfa075fcd0ddfb296b6a59cf9f50.edf",
+      "sha256": "a848704cefc6b7093b0c2c6ef3110e9ad665dfa075fcd0ddfb296b6a59cf9f50"
+    },
+    {
+      "name": "sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_eeg.json",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_eeg.json",
+      "bytes": 496,
+      "checksum": "sha256:10df92cdaac2759e9aacce3dfc4a58c3528d3ea25761e0d8e3c888cabb30ddd4",
+      "sha256": "10df92cdaac2759e9aacce3dfc4a58c3528d3ea25761e0d8e3c888cabb30ddd4",
+      "git_blob_sha1": "95d285f32c0b5ab4bbc71e71092e8548186919d9"
+    },
+    {
+      "name": "sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_events.tsv",
+      "url": "https://raw.githubusercontent.com/OpenNeuroDatasets/ds004324/84f272c4ef5d0db8e8ff6aaf72b7423420828d27/sub-26/ses-01/eeg/sub-26_ses-01_task-RSVP_run-01_events.tsv",
+      "bytes": 26514,
+      "checksum": "sha256:81a1a0fd8e711781cd245817a71c416478f46e8187bbc25e4c8372b1798aedef",
+      "sha256": "81a1a0fd8e711781cd245817a71c416478f46e8187bbc25e4c8372b1798aedef",
+      "git_blob_sha1": "b8313a55c69b678ddf8a46a1c06467afa1318626"
+    }
+  ]
+}

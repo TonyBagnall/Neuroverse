@@ -1,7 +1,7 @@
 {
-  "dataset": "AlcoholBandit",
+  "dataset": "AlcoholUseBandit",
   "source_key": "ds004595",
-  "path": "D:\\Data\\EEG\\AlcoholBandit",
+  "path": "D:\\Data\\EEG\\AlcoholUseBandit",
   "train_cases": 1170,
   "test_cases": 420,
   "subjects": 53,

@@ -1,12 +1,12 @@
 # Results registry
 
-Built 2026-11-15 17:32 from `D:/Results/EEG` by `tools/results_registry.py build`. Regenerate rather than edit.
+Built 2026-12-02 08:37 from `D:/Results/EEG` by `tools/results_registry.py build`. Regenerate rather than edit.
 
-Cluster snapshots: hali 2026-11-15 17:31, iridis 2026-11-15 08:33
+Cluster snapshots: hali 2026-11-20 09:05, iridis 2026-12-02 08:37
 
-- Expected cells: 9776
-- On the desktop: 7481 (76.5%)
-- Missing: 2295
+- Expected cells: 11600
+- On the desktop: 9014 (77.7%)
+- Missing: 2586
 
 ## Missing cells by state
 
@@ -19,128 +19,109 @@ cluster runs it (Hali experiments count only after `refresh hali`).
 
 | state | cells |
 | :--- | ---: |
-| queued | 863 |
-| unscheduled | 755 |
-| pending | 467 |
-| running | 127 |
-| submitted | 57 |
-| failed | 17 |
-| waiting | 9 |
+| queued | 2004 |
+| unscheduled | 337 |
+| pending | 120 |
+| failed | 73 |
+| running | 47 |
+| submitted | 3 |
+| waiting | 2 |
 
 ## Classifiers with missing cells
 
 | classifier | on desktop | expected | running | pending | submitted | waiting | queued | failed | unscheduled |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| MultiRocketHydra | 0 | 88 | 0 | 0 | 0 | 0 | 88 | 0 | 0 |
-| ROCKET | 15 | 90 | 0 | 0 | 0 | 0 | 73 | 0 | 2 |
-| MiniROCKET | 17 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 73 |
-| FreshPRINCE | 21 | 90 | 0 | 67 | 0 | 0 | 0 | 0 | 2 |
-| LaBraM | 38 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 52 |
-| LaBraM-random | 38 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 52 |
-| EEGNet | 0 | 50 | 0 | 0 | 0 | 1 | 49 | 0 | 0 |
-| DeepConvNet | 0 | 50 | 0 | 0 | 0 | 0 | 50 | 0 | 0 |
-| EEGConformer | 0 | 50 | 0 | 0 | 0 | 0 | 50 | 0 | 0 |
-| LITETime-MV | 42 | 90 | 0 | 0 | 8 | 0 | 38 | 0 | 2 |
-| RiemannianMDM | 46 | 90 | 1 | 0 | 0 | 2 | 39 | 0 | 2 |
-| CBraMod-random | 46 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 44 |
-| CBraMod | 46 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 44 |
-| AUG-TANG-SVM-MOABB | 48 | 90 | 15 | 13 | 1 | 0 | 2 | 9 | 2 |
-| XDAWN | 48 | 90 | 2 | 0 | 0 | 0 | 38 | 0 | 2 |
-| TRACE | 48 | 90 | 27 | 9 | 0 | 0 | 2 | 2 | 2 |
-| CSP+SVM | 49 | 90 | 0 | 0 | 0 | 0 | 39 | 0 | 2 |
-| CSP+LDA | 49 | 90 | 0 | 0 | 0 | 0 | 39 | 0 | 2 |
-| RiemannianKNN | 49 | 90 | 0 | 0 | 0 | 1 | 38 | 0 | 2 |
-| SVM | 49 | 90 | 1 | 0 | 0 | 0 | 0 | 0 | 40 |
-| DrCIF | 49 | 90 | 0 | 0 | 11 | 1 | 25 | 0 | 4 |
-| LogisticRegression | 50 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
-| RiemannianMDM-OAS | 50 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
-| RiemannianKNN-OAS | 50 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
-| RandomForest | 50 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 40 |
-| CNN | 50 | 90 | 0 | 0 | 0 | 0 | 38 | 0 | 2 |
-| HC2-500-pc | 52 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 38 |
-| TDE | 61 | 90 | 23 | 1 | 1 | 0 | 2 | 0 | 2 |
-| TSception-NB | 62 | 90 | 0 | 0 | 13 | 0 | 13 | 0 | 2 |
-| HC2-noTDE-500-pc | 62 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
-| LaBraM-FT | 63 | 90 | 0 | 5 | 0 | 0 | 2 | 0 | 20 |
-| LaBraM-FT-random | 63 | 90 | 0 | 4 | 0 | 0 | 3 | 0 | 20 |
-| RotationForest | 63 | 90 | 21 | 0 | 1 | 0 | 2 | 1 | 2 |
-| DrCIF-500 | 66 | 90 | 16 | 0 | 4 | 0 | 2 | 0 | 2 |
-| IT | 69 | 90 | 4 | 5 | 0 | 0 | 9 | 1 | 2 |
-| Catch22 | 74 | 90 | 2 | 0 | 7 | 3 | 2 | 0 | 2 |
-| xDAWN-LDA-MOABB | 77 | 90 | 0 | 8 | 0 | 0 | 2 | 1 | 2 |
-| LogVar-SVM-MOABB | 77 | 90 | 0 | 8 | 1 | 0 | 2 | 0 | 2 |
-| FBCSP-SVM-MOABB | 77 | 90 | 1 | 8 | 0 | 0 | 2 | 0 | 2 |
-| EEGNet-NB | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| ERPCov-MDM-MOABB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| CSP+LDA-BP830 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| AttentionBaseNet-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| BDTCN-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| EEGTCNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| ATCNet-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| XdawnCov-MDM-MOABB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| TCFormer-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| SincShallowNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| RiemannianKNN-OAS-BP830 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| RiemannianKNN-LWF | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| MSVTNet-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| RiemannianKNN-LWF-BP830 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| RiemannianKNN-OAS-BP140 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| MSCFormer-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| EEGConformer-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| EEGInceptionMI-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| EEGInceptionERP-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| EEGSimpleConv-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| EEGNeX-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| FBCNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| FBMSNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| CSP+SVM-BP140 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| CSP+SVM-BP830 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| CSP-LDA-MOABB | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| EEGITNet-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| ContraWR-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| CTNet-NB | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| Deep4Net-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| DLCSP-shLDA-MOABB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| CSP+LDA-BP140 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| BrainModule-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| IFNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| RiemannianKNN-LWF-BP140 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| GCNsNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| MDM-MOABB | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| RDST | 78 | 90 | 8 | 0 | 0 | 0 | 2 | 0 | 2 |
-| LogVar-LDA-MOABB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| ShallowFBCSPNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| TSEN-MOABB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| TIDNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| SyncNet-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| TMSANet-NB | 78 | 90 | 0 | 8 | 0 | 0 | 2 | 0 | 2 |
-| RiemannianMDM-LWF-BP140 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| RiemannianMDM-OAS-BP140 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| RiemannianMDM-LWF | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| RiemannianMDM-LWF-BP830 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| RiemannianMDM-OAS-BP830 | 78 | 90 | 0 | 10 | 0 | 0 | 0 | 0 | 2 |
-| SPARCNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| SCCNet-NB | 78 | 90 | 0 | 0 | 0 | 0 | 10 | 0 | 2 |
-| QUANT | 81 | 90 | 0 | 0 | 5 | 0 | 2 | 0 | 2 |
-| STC-aeon | 81 | 90 | 5 | 0 | 0 | 0 | 2 | 0 | 2 |
-| MRHydra | 81 | 90 | 0 | 0 | 3 | 0 | 2 | 2 | 2 |
-| CBraMod-FT-random | 84 | 90 | 0 | 2 | 0 | 0 | 2 | 0 | 2 |
-| XdawnTSLR-NB | 84 | 90 | 0 | 3 | 0 | 0 | 0 | 1 | 2 |
-| XdawnCov-TS-SVM-MOABB | 84 | 90 | 1 | 0 | 1 | 0 | 2 | 0 | 2 |
-| FBTRCA | 84 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 2 |
-| DE-LR | 85 | 90 | 0 | 3 | 0 | 0 | 0 | 0 | 2 |
-| DE-SVM | 85 | 90 | 0 | 3 | 0 | 0 | 0 | 0 | 2 |
-| CBraMod-FT | 85 | 90 | 0 | 1 | 0 | 0 | 2 | 0 | 2 |
-| Arsenal | 85 | 90 | 0 | 0 | 0 | 1 | 2 | 0 | 2 |
-| CoSpectraLR-NB | 85 | 90 | 0 | 3 | 0 | 0 | 0 | 0 | 2 |
-| TSLR-NB | 85 | 90 | 0 | 3 | 0 | 0 | 0 | 0 | 2 |
-| TSLR-MOABB | 85 | 90 | 0 | 3 | 0 | 0 | 0 | 0 | 2 |
-| FgMDM-MOABB | 85 | 90 | 0 | 0 | 1 | 0 | 2 | 0 | 2 |
-| CSP-SVM-MOABB | 86 | 90 | 0 | 0 | 0 | 0 | 2 | 0 | 2 |
-| TemplateCCA-BP640 | 86 | 90 | 0 | 2 | 0 | 0 | 0 | 0 | 2 |
-| TRCA-BP640 | 86 | 90 | 0 | 2 | 0 | 0 | 0 | 0 | 2 |
-| TSSVM-MOABB | 86 | 90 | 0 | 0 | 0 | 0 | 2 | 0 | 2 |
-| EEGMiner-NB | 86 | 88 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| AttnSleep-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| EEGNet | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| EEGConformer | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| DeepConvNet | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| DeepSleepNet-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| SleepStagerBlanco2020-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| SeizureTransformer-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| USleep-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| MultiRocketHydra | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| MEDFormer-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| HybridNet-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| TCN-NB | 0 | 90 | 0 | 0 | 0 | 0 | 90 | 0 | 0 |
+| ROCKET | 13 | 90 | 0 | 0 | 0 | 0 | 77 | 0 | 0 |
+| MiniROCKET | 14 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 76 |
+| LaBraM-random | 34 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 56 |
+| LaBraM | 34 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 56 |
+| CBraMod-random | 39 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 51 |
+| CBraMod | 39 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 51 |
+| RiemannianMDM | 40 | 90 | 0 | 0 | 0 | 1 | 49 | 0 | 0 |
+| CSP+LDA | 43 | 90 | 0 | 0 | 0 | 0 | 47 | 0 | 0 |
+| CSP+SVM | 43 | 90 | 0 | 0 | 0 | 0 | 47 | 0 | 0 |
+| RiemannianKNN | 43 | 90 | 0 | 0 | 0 | 1 | 46 | 0 | 0 |
+| XDAWN | 44 | 90 | 0 | 0 | 0 | 0 | 46 | 0 | 0 |
+| FCNN | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| LITETime-MV-norm | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| DisjointCNN | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| CNN-norm | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| IT-norm | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| MLP | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| H-InceptionTime | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| Encoder | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| ResNet | 0 | 44 | 0 | 0 | 0 | 0 | 44 | 0 | 0 |
+| FreshPRINCE | 51 | 90 | 35 | 0 | 1 | 0 | 0 | 1 | 2 |
+| HC2 | 6 | 44 | 0 | 0 | 0 | 0 | 38 | 0 | 0 |
+| AUG-TANG-SVM-MOABB | 65 | 90 | 3 | 5 | 0 | 0 | 0 | 17 | 0 |
+| HC2-500-pc | 70 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |
+| SCCNet-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| EEGTCNet-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| TDE | 71 | 90 | 0 | 0 | 0 | 0 | 2 | 17 | 0 |
+| FBMSNet-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| ContraWR-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| BrainModule-NB | 71 | 90 | 0 | 13 | 0 | 0 | 6 | 0 | 0 |
+| FBCNet-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| TIDNet-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| IFNet-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| SincShallowNet-NB | 71 | 90 | 0 | 0 | 0 | 0 | 19 | 0 | 0 |
+| LITETime-MV | 73 | 90 | 4 | 5 | 0 | 0 | 4 | 4 | 0 |
+| DrCIF | 73 | 90 | 0 | 0 | 0 | 0 | 2 | 13 | 2 |
+| TRACE | 75 | 90 | 5 | 3 | 0 | 0 | 0 | 7 | 0 |
+| EEGSimpleConv-NB | 77 | 90 | 0 | 9 | 0 | 0 | 4 | 0 | 0 |
+| LaBraM-FT-random | 77 | 90 | 0 | 2 | 0 | 0 | 8 | 0 | 3 |
+| RotationForest | 80 | 90 | 0 | 0 | 2 | 0 | 0 | 8 | 0 |
+| CNN | 83 | 90 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| XdawnCov-TS-SVM-MOABB | 84 | 90 | 0 | 4 | 0 | 0 | 0 | 2 | 0 |
+| RiemannianKNN-OAS | 85 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 4 |
+| TemplateCCA-BP640 | 85 | 90 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
+| TRCA-BP640 | 85 | 90 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianMDM-OAS | 85 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 4 |
+| XdawnCov-MDM-MOABB | 85 | 90 | 0 | 4 | 0 | 0 | 0 | 1 | 0 |
+| xDAWN-LDA-MOABB | 86 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| TSLR-MOABB | 86 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| EEGMiner-NB | 86 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| SVM | 86 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| LogisticRegression | 86 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| RandomForest | 86 | 90 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| ERPCov-MDM-MOABB | 86 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| MDM-MOABB | 86 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| CSP-LDA-MOABB | 86 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| CBraMod-FT-random | 86 | 90 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| EEGNet-NB | 87 | 90 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| EEGConformer-NB | 87 | 90 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| CTNet-NB | 88 | 90 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Deep4Net-NB | 88 | 90 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| Catch22 | 88 | 90 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| SPARCNet-NB | 88 | 90 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| ShallowFBCSPNet-NB | 88 | 90 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| CSP+SVM-BP140 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| CSP+LDA-BP140 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| CSP+LDA-BP830 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| CSP+SVM-BP830 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| LogVar-SVM-MOABB | 89 | 90 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| RiemannianKNN-LWF | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianMDM-OAS-BP140 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianKNN-LWF-BP830 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianMDM-LWF-BP830 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianMDM-OAS-BP830 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianKNN-LWF-BP140 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianKNN-OAS-BP140 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianKNN-OAS-BP830 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianMDM-LWF | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| RiemannianMDM-LWF-BP140 | 89 | 90 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ## Use
 

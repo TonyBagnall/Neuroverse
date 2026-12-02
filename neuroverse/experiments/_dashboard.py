@@ -3,11 +3,11 @@
 Generates three self-contained pages sharing a common navigation bar, an
 interactive browser-side Result Downloader modal, and a clean visual design:
 
-- ``leaderboard.html`` (and ``index.html``): defaults to the **12 Headline
-  Classifiers** on the symmetric **Core 90 (30 MI + 30 Clinical + 30 Cognitive)**
-  benchmark, with one-click expansion to all **81 distinct canonical classifiers**
-  (or all **109 configurations**) and to the extended **114-problem scalp EEG**
-  tabs (``All 114``, ``BCI``, ``ME``, ``ERP``, ``VEP``, ``Speech``).
+- ``leaderboard.html`` (and ``index.html``): defaults to the **16 Primary-Study
+  Headline Classifiers** on the symmetric **Core 90 (30 MI + 30 Clinical + 30 Cognitive)**
+  benchmark, with the **full 86-classifier Expanded Leaderboard** directly below
+  and one-click switching to **all 118 configurations** and the extended
+  **115-problem scalp EEG** tabs (``All 115``, ``BCI``, ``ME``, ``ERP``, ``VEP``, ``Speech``, ``Sleep``).
 - ``matrix.html``: interactive problem-by-classifier score heatmap grouped by
   problem type and algorithm paradigm, with metric switching, row-normalised or
   baseline-gain shading, and per-cell multi-metric tooltips.
@@ -45,7 +45,7 @@ from neuroverse.estimators import (
     estimator_info,
 )
 
-PRIMARY_METRICS = ("balacc", "accuracy", "auroc", "logloss")
+PRIMARY_METRICS = ("accuracy", "balacc", "auroc", "logloss")
 LOWER_IS_BETTER = frozenset({"logloss"})
 
 PARADIGM_ORDER = ("TSML", "EEG-Classical", "EEG-DL", "EEG-FM", "Tabular")
@@ -55,7 +55,7 @@ _HEADLINE_SET = frozenset(HEADLINE_ESTIMATORS)
 def compute_league_table(
     datasets: list[str],
     frames: dict[str, pd.DataFrame],
-    primary_metric: str = "balacc",
+    primary_metric: str = "accuracy",
     min_coverage_ratio: float = 0.8,
     mode: str = "common_block",
     exclude: tuple[str, ...] = ("Default",),
@@ -70,7 +70,7 @@ def compute_league_table(
         Selected problem names defining the scope of the table.
     frames : dict of str -> pd.DataFrame
         Metric matrices indexed by dataset with one column per estimator.
-    primary_metric : str, default="balacc"
+    primary_metric : str, default="accuracy"
         Metric used for coverage admission, mean rank, wins, and top-5 counts.
     min_coverage_ratio : float, default=0.8
         Minimum fraction of evaluated ``datasets`` an estimator must cover in
@@ -89,7 +89,7 @@ def compute_league_table(
         (excluding non-canonical preprocessing, tree-count, probe, and
         random-weight control variants).
     headline_only : bool, default=False
-        When True, restrict the league to :data:`HEADLINE_ESTIMATORS` (12
+        When True, restrict the league to :data:`HEADLINE_ESTIMATORS` (16
         primary classifiers).
 
     Returns
@@ -233,7 +233,7 @@ def study_leaderboard_markdown(
     headline_tbl, common_head = compute_league_table(
         neuroverse_study,
         frames,
-        primary_metric="balacc",
+        primary_metric="accuracy",
         min_coverage_ratio=min_coverage_ratio,
         headline_only=True,
     )
@@ -241,22 +241,22 @@ def study_leaderboard_markdown(
         return "No common-block results available."
 
     lines = [
-        f"#### Headline Leaderboard: Core 90 Scalp EEG Benchmark (30 MI + 30 Clinical + 30 Cognitive)",
+        "#### Headline Leaderboard: 16 Primary Study Classifiers on Core 90 (30 MI + 30 Clinical + 30 Cognitive)",
         "",
-        "| # | Classifier | Family | Cov. | Mean Rank | Balanced Acc | Accuracy | AUROC | Log Loss &darr; | Wins |",
-        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| # | Classifier | Paradigm | Family | Cov. | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins |",
+        "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     best_vals = {
         "mean_rank": headline_tbl["mean_rank"].min(),
-        "balacc": headline_tbl["balacc"].max(),
         "accuracy": headline_tbl["accuracy"].max(),
+        "balacc": headline_tbl["balacc"].max(),
         "auroc": headline_tbl["auroc"].max(),
         "logloss": headline_tbl["logloss"].min(),
     }
 
     def fmt_pct(val: float, best: float) -> str:
         if pd.isna(val):
-            return "&mdash;"
+            return "-"
         txt = f"{100.0 * val:.2f}%"
         return f"**{txt}**" if np.isclose(val, best, atol=1e-6) else txt
 
@@ -264,31 +264,31 @@ def study_leaderboard_markdown(
         rk = f"{row['mean_rank']:.2f}"
         if np.isclose(row["mean_rank"], best_vals["mean_rank"], atol=1e-6):
             rk = f"**{rk}**"
-        auroc_txt = "&mdash;" if pd.isna(row.get("auroc")) else (
+        auroc_txt = "-" if pd.isna(row.get("auroc")) else (
             f"**{row['auroc']:.4f}**"
             if np.isclose(row["auroc"], best_vals["auroc"], atol=1e-6)
             else f"{row['auroc']:.4f}"
         )
-        ll_txt = "&mdash;" if pd.isna(row.get("logloss")) else (
+        ll_txt = "-" if pd.isna(row.get("logloss")) else (
             f"**{row['logloss']:.3f}**"
             if np.isclose(row["logloss"], best_vals["logloss"], atol=1e-6)
             else f"{row['logloss']:.3f}"
         )
         lines.append(
-            f"| {int(row['position'])} | `{row['estimator']}` | {row['tsml_family']} "
+            f"| {int(row['position'])} | `{row['estimator']}` | {row['paradigm_label']} | {row['tsml_family']} "
             f"| {int(row['coverage'])}/{int(row['scope_problems'])} | {rk} "
-            f"| {fmt_pct(row['balacc'], best_vals['balacc'])} "
             f"| {fmt_pct(row['accuracy'], best_vals['accuracy'])} "
+            f"| {fmt_pct(row['balacc'], best_vals['balacc'])} "
             f"| {auroc_txt} | {ll_txt} | {int(row['wins'])} |"
         )
 
-    head_cols = [c for c in HEADLINE_ESTIMATORS if c in frames["balacc"].columns]
-    n_eval_head = int(frames["balacc"].reindex(neuroverse_study)[head_cols].notna().any(axis=1).sum())
+    head_cols = [c for c in HEADLINE_ESTIMATORS if c in frames["accuracy"].columns]
+    n_eval_head = int(frames["accuracy"].reindex(neuroverse_study)[head_cols].notna().any(axis=1).sum())
     min_cov_head = math.ceil(min_coverage_ratio * n_eval_head) if n_eval_head > 0 else 1
     admitted_set = set(headline_tbl["estimator"])
     pending_head = [
-        f"`{c}` ({int(frames['balacc'].reindex(neuroverse_study)[c].notna().sum())}/{n_study})"
-        for c in head_cols
+        f"`{c}` ({int(frames['accuracy'].reindex(neuroverse_study)[c].notna().sum())}/{n_study})"
+        for c in HEADLINE_ESTIMATORS
         if c not in admitted_set
     ]
     pending_note = (
@@ -306,11 +306,9 @@ def study_leaderboard_markdown(
     lines.extend(
         [
             "",
-            f"*{len(headline_tbl)} of {len(HEADLINE_ESTIMATORS)} headline classifiers meet &ge;80% coverage "
+            f"*{len(headline_tbl)} of {len(HEADLINE_ESTIMATORS)} primary-study classifiers meet &ge;80% coverage "
             f"({cov_scope_txt}), evaluated strictly on their {len(common_head)} shared completed problems "
-            f"(resample 0, ordered by mean balanced-accuracy rank).{pending_note} "
-            f"Expand the interactive leaderboard to compare all **{n_canon_total} distinct classifiers** "
-            f"({n_all_total} total configurations) across TSML, EEG Classical, Braindecode DL, and EEG Foundation models.*",
+            f"(resample 0, ordered by mean accuracy rank).{pending_note}*",
             "",
             "#### 30 / 30 / 30 Core Benchmark & Extended BCI Summary",
             "",
@@ -319,7 +317,7 @@ def study_leaderboard_markdown(
         ]
     )
 
-    summary_keys = ["Core90", "MI", "Clinical", "Cognitive", "All114", "BCI", "ME", "ERP", "VEP", "Speech"]
+    summary_keys = ["Core90", "MI", "Clinical", "Cognitive", "All114", "BCI", "ME", "ERP", "VEP", "Speech", "Sleep"]
     for tab_key in summary_keys:
         if tab_key not in PROBLEM_TYPE_TABS:
             continue
@@ -328,14 +326,14 @@ def study_leaderboard_markdown(
         h_tbl, h_com = compute_league_table(
             probs,
             frames,
-            primary_metric="balacc",
+            primary_metric="accuracy",
             min_coverage_ratio=min_coverage_ratio,
             headline_only=True,
         )
         exp_tbl, _ = compute_league_table(
             probs,
             frames,
-            primary_metric="balacc",
+            primary_metric="accuracy",
             min_coverage_ratio=min_coverage_ratio,
             canonical_only=canonical_only,
         )
@@ -345,15 +343,15 @@ def study_leaderboard_markdown(
         src_tbl = h_tbl if not h_tbl.empty else exp_tbl
         for pos in range(min(3, len(src_tbl))):
             r = src_tbl.iloc[pos]
-            medals.append(f"`{r['estimator']}` ({100.0 * r['balacc']:.1f}%)")
+            medals.append(f"`{r['estimator']}` ({100.0 * r['accuracy']:.1f}%)")
         while len(medals) < 3:
-            medals.append("&mdash;")
+            medals.append("-")
         eeg_only = exp_tbl[exp_tbl["paradigm"].isin(["EEG-Classical", "EEG-DL", "EEG-FM"])] if not exp_tbl.empty else pd.DataFrame()
         best_eeg = (
             f"`{eeg_only.iloc[0]['estimator']}` (#{int(eeg_only.iloc[0]['position'])}/{len(exp_tbl)}, "
-            f"{100.0 * eeg_only.iloc[0]['balacc']:.1f}%)"
+            f"{100.0 * eeg_only.iloc[0]['accuracy']:.1f}%)"
             if not eeg_only.empty
-            else "&mdash;"
+            else "-"
         )
         com_cnt = len(h_com) if not h_tbl.empty else 0
         lines.append(
@@ -361,7 +359,227 @@ def study_leaderboard_markdown(
             f"| {medals[1]} | {medals[2]} | {best_eeg} |"
         )
 
+    full_tbl, full_com = compute_league_table(
+        neuroverse_study,
+        frames,
+        primary_metric="accuracy",
+        min_coverage_ratio=min_coverage_ratio,
+        canonical_only=canonical_only,
+    )
+    if not full_tbl.empty:
+        best_full = {
+            "mean_rank": full_tbl["mean_rank"].min(),
+            "accuracy": full_tbl["accuracy"].max(),
+            "balacc": full_tbl["balacc"].max(),
+            "auroc": full_tbl["auroc"].max(),
+            "logloss": full_tbl["logloss"].min(),
+        }
+        lines.extend(
+            [
+                "",
+                f"#### Full Expanded Classifier Leaderboard: Core 90 ({len(full_tbl)} Distinct Classifiers on {len(full_com)} Shared Problems)",
+                "",
+                "| # | Classifier | Paradigm | Family | Cov. | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins |",
+                "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for _, row in full_tbl.iterrows():
+            rk = f"{row['mean_rank']:.2f}"
+            if np.isclose(row["mean_rank"], best_full["mean_rank"], atol=1e-6):
+                rk = f"**{rk}**"
+            auroc_txt = "-" if pd.isna(row.get("auroc")) else (
+                f"**{row['auroc']:.4f}**"
+                if np.isclose(row["auroc"], best_full["auroc"], atol=1e-6)
+                else f"{row['auroc']:.4f}"
+            )
+            ll_txt = "-" if pd.isna(row.get("logloss")) else (
+                f"**{row['logloss']:.3f}**"
+                if np.isclose(row["logloss"], best_full["logloss"], atol=1e-6)
+                else f"{row['logloss']:.3f}"
+            )
+            lines.append(
+                f"| {int(row['position'])} | `{row['estimator']}` | {row['paradigm_label']} | {row['tsml_family']} "
+                f"| {int(row['coverage'])}/{int(row['scope_problems'])} | {rk} "
+                f"| {fmt_pct(row['accuracy'], best_full['accuracy'])} "
+                f"| {fmt_pct(row['balacc'], best_full['balacc'])} "
+                f"| {auroc_txt} | {ll_txt} | {int(row['wins'])} |"
+            )
+        lines.extend(
+            [
+                "",
+                f"*Full distinct-classifier pool ({n_canon_total} canonical classifiers; {n_all_total} total configurations including preprocessing, probe, and random-weight controls in the interactive dashboard).*",
+            ]
+        )
+
     return "\n".join(lines)
+
+
+_HEADLINE_SHORT_NAMES: dict[str, str] = {
+    "HC2": "HC2",
+    "Arsenal": "Arsenal",
+    "STC": "STC",
+    "DrCIF": "DrCIF",
+    "CoSpectraLR-NB": "CoSpec",
+    "XdawnTSLR-NB": "XdTSLR",
+    "TSLR-NB": "TSLR",
+    "DE-LR": "DE-LR",
+    "EEGNeX-NB": "EEGNeX",
+    "TMSANet-NB": "TMSA",
+    "TCFormer-NB": "TCForm",
+    "GCNsNet-NB": "GCNsNet",
+    "LaBraM-FT": "LaBraM",
+    "CBraMod-FT": "CBraMod",
+    "REVE-FT": "REVE",
+    "LUNA-FT": "LUNA",
+}
+
+
+def cognitive_30_tables(
+    frames: dict[str, pd.DataFrame],
+) -> tuple[str, pd.DataFrame, pd.DataFrame]:
+    """Build the Cognitive-30 multi-metric summary and per-problem accuracy tables."""
+    cog = sorted(by_type("Cognitive"))
+    meta_df = dataset_metadata().reindex(cog)
+    clfs = [c for c in HEADLINE_ESTIMATORS if c in frames["accuracy"].columns]
+
+    sub_acc = frames["accuracy"].reindex(index=cog, columns=clfs).astype(float)
+    sub_bal = frames["balacc"].reindex(index=cog, columns=clfs).astype(float)
+    sub_aur = frames["auroc"].reindex(index=cog, columns=clfs).astype(float)
+    sub_log = frames["logloss"].reindex(index=cog, columns=clfs).astype(float)
+
+    rk_acc = sub_acc.rank(axis=1, ascending=False, method="average")
+    rk_bal = sub_bal.rank(axis=1, ascending=False, method="average")
+    rk_aur = sub_aur.rank(axis=1, ascending=False, method="average")
+    rk_log = sub_log.rank(axis=1, ascending=True, method="average")
+
+    row_max_acc = sub_acc.max(axis=1)
+    wins_acc = pd.Series(
+        np.isclose(sub_acc.to_numpy(), row_max_acc.to_numpy()[:, None], rtol=0.0, atol=1e-12).sum(axis=0),
+        index=clfs,
+    )
+
+    summary_df = (
+        pd.DataFrame(
+            {
+                "classifier": clfs,
+                "paradigm": [estimator_info(c)["paradigm_label"] for c in clfs],
+                "family": [estimator_info(c)["tsml_family"] for c in clfs],
+                "coverage": [int(sub_acc[c].notna().sum()) for c in clfs],
+                "acc_rank": [float(rk_acc[c].mean()) for c in clfs],
+                "accuracy": [float(sub_acc[c].mean()) for c in clfs],
+                "acc_wins": [int(wins_acc[c]) for c in clfs],
+                "balacc_rank": [float(rk_bal[c].mean()) for c in clfs],
+                "balacc": [float(sub_bal[c].mean()) for c in clfs],
+                "logloss_rank": [float(rk_log[c].mean()) for c in clfs],
+                "logloss": [float(sub_log[c].mean()) for c in clfs],
+                "auroc_rank": [float(rk_aur[c].mean()) for c in clfs],
+                "auroc": [float(sub_aur[c].mean()) for c in clfs],
+            }
+        )
+        .sort_values(["acc_rank", "accuracy"], ascending=[True, False])
+        .reset_index(drop=True)
+    )
+    summary_df.insert(0, "position", np.arange(1, len(summary_df) + 1))
+
+    ordered_clfs = list(summary_df["classifier"])
+    per_problem_df = sub_acc[ordered_clfs].copy()
+    per_problem_df.insert(0, "classes", [int(meta_df.at[d, "classes"]) for d in cog])
+    per_problem_df.index.name = "dataset"
+
+    best = {
+        "acc_rank": summary_df["acc_rank"].min(),
+        "accuracy": summary_df["accuracy"].max(),
+        "acc_wins": summary_df["acc_wins"].max(),
+        "balacc_rank": summary_df["balacc_rank"].min(),
+        "balacc": summary_df["balacc"].max(),
+        "logloss_rank": summary_df["logloss_rank"].min(),
+        "logloss": summary_df["logloss"].min(),
+        "auroc_rank": summary_df["auroc_rank"].min(),
+        "auroc": summary_df["auroc"].max(),
+    }
+
+    def b_fmt(val: float, target: float, fmt: str) -> str:
+        s = format(val, fmt)
+        return f"**{s}**" if np.isclose(val, target, atol=1e-9) else s
+
+    md_lines = [
+        "# Cognitive 30 Benchmark Results (`30 / 30` Complete)",
+        "",
+        "Complete resample-0 test evaluation across all **30 Core Cognitive and Affective** scalp-EEG classification problems and all **16 Primary-Study Headline Classifiers** ([`docs/primary-16-classifiers.md`](primary-16-classifiers.md)), ordered by **Accuracy Mean Rank**.",
+        "",
+        "Machine-readable exports: [`results/neuroverse/cognitive_30_summary.csv`](../results/neuroverse/cognitive_30_summary.csv) and [`results/neuroverse/cognitive_30_accuracy.csv`](../results/neuroverse/cognitive_30_accuracy.csv).",
+        "",
+        "## 1. Summary Results Across Metrics (`30` Problems x `16` Classifiers)",
+        "",
+        "| # | Classifier | Paradigm | Acc Rank | Accuracy | Acc Wins | BalAcc Rank | Balanced Acc | LogLoss Rank | Log Loss &darr; | AUROC Rank | AUROC |",
+        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in summary_df.itertuples():
+        acc_s = f"{100.0 * row.accuracy:.2f}%"
+        if np.isclose(row.accuracy, best["accuracy"], atol=1e-9):
+            acc_s = f"**{acc_s}**"
+        bal_s = f"{100.0 * row.balacc:.2f}%"
+        if np.isclose(row.balacc, best["balacc"], atol=1e-9):
+            bal_s = f"**{bal_s}**"
+        wins_s = f"**{row.acc_wins}**" if row.acc_wins == best["acc_wins"] else str(row.acc_wins)
+        md_lines.append(
+            f"| {row.position} | `{row.classifier}` | {row.paradigm} "
+            f"| {b_fmt(row.acc_rank, best['acc_rank'], '.2f')} | {acc_s} | {wins_s} "
+            f"| {b_fmt(row.balacc_rank, best['balacc_rank'], '.2f')} | {bal_s} "
+            f"| {b_fmt(row.logloss_rank, best['logloss_rank'], '.2f')} | {b_fmt(row.logloss, best['logloss'], '.3f')} "
+            f"| {b_fmt(row.auroc_rank, best['auroc_rank'], '.2f')} | {b_fmt(row.auroc, best['auroc'], '.4f')} |"
+        )
+
+    short_hdrs = [_HEADLINE_SHORT_NAMES.get(c, c) for c in ordered_clfs]
+    legend_pairs = [
+        f"`{_HEADLINE_SHORT_NAMES[c]} = {c}`"
+        for c in ordered_clfs
+        if _HEADLINE_SHORT_NAMES.get(c, c) != c
+    ]
+    md_lines.extend(
+        [
+            "",
+            "## 2. Test Accuracy (%) by Problem (`30` Datasets x `16` Classifiers)",
+            "",
+            f"Columns are ordered left-to-right by Cognitive-30 Accuracy Rank ({', '.join(legend_pairs)}):",
+            "",
+            "| Dataset | Cls | " + " | ".join(short_hdrs) + " |",
+            "|---|---:|" + "|".join(["---:"] * len(ordered_clfs)) + "|",
+        ]
+    )
+    for ds in cog:
+        n_cls = int(meta_df.at[ds, "classes"])
+        vals = [100.0 * float(sub_acc.at[ds, c]) for c in ordered_clfs]
+        mx = max(vals)
+        cells = [
+            f"**{v:.1f}**" if np.isclose(v, mx, atol=1e-9) else f"{v:.1f}"
+            for v in vals
+        ]
+        md_lines.append(f"| `{ds}` | {n_cls} | " + " | ".join(cells) + " |")
+
+    mean_vals = [100.0 * float(sub_acc[c].mean()) for c in ordered_clfs]
+    mx_mean = max(mean_vals)
+    mean_cells = [
+        f"**{v:.2f}**" if np.isclose(v, mx_mean, atol=1e-9) else f"{v:.2f}"
+        for v in mean_vals
+    ]
+    md_lines.append("| **Mean Accuracy (%)** | - | " + " | ".join(mean_cells) + " |")
+
+    rk_vals = [float(rk_acc[c].mean()) for c in ordered_clfs]
+    mn_rk = min(rk_vals)
+    rk_cells = [
+        f"**{v:.2f}**" if np.isclose(v, mn_rk, atol=1e-9) else f"{v:.2f}"
+        for v in rk_vals
+    ]
+    md_lines.append("| **Mean Rank** | - | " + " | ".join(rk_cells) + " |")
+
+    win_vals = [int(wins_acc[c]) for c in ordered_clfs]
+    mx_win = max(win_vals)
+    win_cells = [f"**{w}**" if w == mx_win else str(w) for w in win_vals]
+    md_lines.append("| **Wins (incl. ties)** | - | " + " | ".join(win_cells) + " |")
+    md_lines.append("")
+
+    return "\n".join(md_lines), summary_df, per_problem_df
 
 
 def full_domain_tables_markdown(
@@ -378,7 +596,7 @@ def full_domain_tables_markdown(
         tbl, com = compute_league_table(
             probs,
             frames,
-            primary_metric="balacc",
+            primary_metric="accuracy",
             min_coverage_ratio=min_coverage_ratio,
             headline_only=True,
         )
@@ -388,22 +606,31 @@ def full_domain_tables_markdown(
             [
                 f"#### {tab_label} - Headline Pool ({len(probs)} problems; {len(com)} shared completed)",
                 "",
-                "| # | Classifier | Family | Coverage | Mean Rank | Balanced Acc | Accuracy | Wins | Top-5 |",
-                "|---:|---|---|---:|---:|---:|---:|---:|---:|",
+                "| # | Classifier | Family | Coverage | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins | Top-5 |",
+                "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
         for row in tbl.itertuples():
+            aur_s = "-" if pd.isna(row.auroc) else f"{row.auroc:.4f}"
+            ll_s = "-" if pd.isna(row.logloss) else f"{row.logloss:.3f}"
             blocks.append(
                 f"| {row.position} | `{row.estimator}` | {row.tsml_family} "
                 f"| {row.coverage}/{row.scope_problems} | {row.mean_rank:.2f} "
-                f"| {100.0 * row.balacc:.2f}% | {100.0 * row.accuracy:.2f}% "
-                f"| {row.wins} | {row.top5} |"
+                f"| {100.0 * row.accuracy:.2f}% | {100.0 * row.balacc:.2f}% "
+                f"| {aur_s} | {ll_s} | {row.wins} | {row.top5} |"
             )
         blocks.append("")
+        if tab_key == "Cognitive":
+            blocks.extend(
+                [
+                    "*See [`docs/cognitive-30-results.md`](cognitive-30-results.md) for the multi-metric rank comparison and the full `30 x 16` per-problem accuracy matrix.*",
+                    "",
+                ]
+            )
 
     eval_cols = [
         c
-        for c in frames["balacc"].columns
+        for c in frames["accuracy"].columns
         if c != "Default" and (not canonical_only or bool(estimator_info(c)["is_canonical"]))
     ]
     blocks.extend(
@@ -417,13 +644,13 @@ def full_domain_tables_markdown(
         tbl, com = compute_league_table(
             probs,
             frames,
-            primary_metric="balacc",
+            primary_metric="accuracy",
             min_coverage_ratio=min_coverage_ratio,
             canonical_only=canonical_only,
         )
         if tbl.empty:
             continue
-        n_eval = int(frames["balacc"].reindex(probs)[eval_cols].notna().any(axis=1).sum())
+        n_eval = int(frames["accuracy"].reindex(probs)[eval_cols].notna().any(axis=1).sum())
         min_cov = math.ceil(min_coverage_ratio * n_eval) if n_eval > 0 else 1
         cov_gate_txt = (
             f"{min_cov}/{n_eval} evaluated"
@@ -434,15 +661,16 @@ def full_domain_tables_markdown(
             [
                 f"#### {tab_label} ({len(probs)} problems; {len(com)} common; {len(tbl)} classifiers &ge;{cov_gate_txt})",
                 "",
-                "| # | Classifier | Paradigm | Coverage | Mean Rank | Balanced Acc | Accuracy | Wins | Top-5 |",
+                "| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |",
                 "|---:|---|---|---:|---:|---:|---:|---:|---:|",
             ]
         )
-        for row in tbl.head(top_n).itertuples():
+        shown = tbl if tab_key == "Core90" else tbl.head(top_n)
+        for row in shown.itertuples():
             blocks.append(
                 f"| {row.position} | `{row.estimator}` | {row.paradigm_label} "
                 f"| {row.coverage}/{row.scope_problems} | {row.mean_rank:.2f} "
-                f"| {100.0 * row.balacc:.2f}% | {100.0 * row.accuracy:.2f}% "
+                f"| {100.0 * row.accuracy:.2f}% | {100.0 * row.balacc:.2f}% "
                 f"| {row.wins} | {row.top5} |"
             )
         blocks.append("")
@@ -458,7 +686,7 @@ def _build_payload(
     all_datasets = list(neuroverse_114)
     core_set = set(neuroverse_90)
     meta_df = dataset_metadata().reindex(all_datasets)
-    estimators = [c for c in frames["balacc"].columns if c != "Default"]
+    estimators = [c for c in frames["accuracy"].columns if c != "Default"]
 
     datasets_info = []
     for ds in all_datasets:
@@ -470,6 +698,8 @@ def _build_payload(
                 "family": fam,
                 "bci_type": bci,
                 "type": bci if bci else fam,
+                "recording_type": str(row["recording_type"]),
+                "eyes_condition": None if pd.isna(row["eyes_condition"]) else str(row["eyes_condition"]),
                 "is_core_90": ds in core_set,
                 "channels": int(row["channels"]),
                 "length": int(row["length"]),
@@ -480,6 +710,8 @@ def _build_payload(
                 "hz": None if pd.isna(row["frequency"]) else float(row["frequency"]),
                 "availability": str(row["availability"]),
                 "in_paper": bool(row["published_benchmark"]),
+                "source_label": str(row["source_label"]),
+                "source_url": str(row["source_url"]),
             }
         )
 
@@ -544,13 +776,13 @@ def _build_payload(
             h_tbl, h_com = compute_league_table(
                 probs,
                 frames,
-                primary_metric="balacc",
+                primary_metric="accuracy",
                 min_coverage_ratio=0.8,
                 headline_only=True,
             )
             if not h_tbl.empty and len(h_com) >= 2 and len(h_tbl) >= 2:
-                h_ests = list(h_tbl["estimator"].head(12))
-                h_png = cd_png_fn(frames["balacc"].loc[h_com, h_ests], False, 0.05)
+                h_ests = list(h_tbl["estimator"].head(len(HEADLINE_ESTIMATORS)))
+                h_png = cd_png_fn(frames["accuracy"].loc[h_com, h_ests], False, 0.05)
                 if h_png:
                     cd_headline[tab_key] = {
                         "png": h_png,
@@ -562,13 +794,13 @@ def _build_payload(
             c_tbl, c_com = compute_league_table(
                 probs,
                 frames,
-                primary_metric="balacc",
+                primary_metric="accuracy",
                 min_coverage_ratio=0.8,
                 canonical_only=True,
             )
             if not c_tbl.empty and len(c_com) >= 2 and len(c_tbl) >= 2:
                 c_ests = list(c_tbl["estimator"].head(cd_top_k))
-                c_png = cd_png_fn(frames["balacc"].loc[c_com, c_ests], False, 0.05)
+                c_png = cd_png_fn(frames["accuracy"].loc[c_com, c_ests], False, 0.05)
                 if c_png:
                     cd_canonical[tab_key] = {
                         "png": c_png,
@@ -1638,7 +1870,7 @@ def write_interactive_leaderboard(
         <button type="button" class="pool-btn" data-pool="all">All Configurations ({n_all} incl. variants &amp; controls)</button>
       </div>
     </div>
-    <span class="alg-sub" id="poolDescText">Showing the {n_head} representative TSML + Tabular classifiers</span>
+    <span class="alg-sub" id="poolDescText">Showing the {n_head} primary-study classifiers (4 TSML, 4 EEG Classical, 4 EEG DL, 4 EEG Foundation)</span>
   </div>
 
   <div class="tab-strip" id="tabStrip" role="tablist"></div>
@@ -1677,6 +1909,17 @@ def write_interactive_leaderboard(
     </div>
   </div>
   <p class="note" id="tableFootnote"></p>
+
+  <section class="section-card" id="fullExpandedSection">
+    <h2>Full Expanded Classifier Leaderboard (<span id="fullTabLabel">Core 90 (30/30/30)</span> &middot; All {n_canon} Distinct Classifiers)</h2>
+    <div class="table-scroll" style="margin-top:0.65rem">
+      <table class="data-table" id="fullTable">
+        <thead id="fullHead"></thead>
+        <tbody id="fullBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="fullFootnote" style="margin-top:0.55rem"></p>
+  </section>
 
   <section class="section-card">
     <h2>Best Representative per Paradigm (<span id="champTabLabel">Core 90 (30/30/30)</span> &middot; <span id="champPoolLabel">All {n_canon} Distinct Classifiers</span>)</h2>
@@ -1754,7 +1997,7 @@ def write_interactive_leaderboard(
     b.dataset.par = pair[0];
     b.textContent = pair[1];
     b.addEventListener("click", function() {{
-      if (pair[0] !== "ALL" && state.pool === "headline" && ["EEG-Classical", "EEG-DL", "EEG-FM"].indexOf(pair[0]) !== -1) {{
+      if (pair[0] === "Tabular" && state.pool === "headline") {{
         state.pool = "canonical";
         Array.prototype.forEach.call(poolSeg.querySelectorAll(".pool-btn"), function(pb) {{
           pb.classList.toggle("active", pb.dataset.pool === "canonical");
@@ -1775,7 +2018,7 @@ def write_interactive_leaderboard(
     if (state.view === "metrics" && state.sortBy.indexOf("dom_") === 0) {{
       state.sortBy = "mean_rank";
       state.sortDir = "asc";
-    }} else if (state.view === "domains" && ["accuracy", "auroc", "logloss", "wins", "top5", "coverage"].indexOf(state.sortBy) !== -1) {{
+    }} else if (state.view === "domains" && ["balacc", "auroc", "logloss", "wins", "top5", "coverage"].indexOf(state.sortBy) !== -1) {{
       state.sortBy = "mean_rank";
       state.sortDir = "asc";
     }}
@@ -1853,7 +2096,7 @@ def write_interactive_leaderboard(
     var cov = new Array(nEst).fill(0);
     for (var j = 0; j < nEst; j++) {{
       for (var r = 0; r < dIdxs.length; r++) {{
-        if (bal[dIdxs[r]][j] !== null) cov[j]++;
+        if (acc[dIdxs[r]][j] !== null) cov[j]++;
       }}
     }}
 
@@ -1862,7 +2105,7 @@ def write_interactive_leaderboard(
       var hasScore = false;
       for (var je = 0; je < nEst; je++) {{
         if (!inPool(DATA.estimators[je], poolMode)) continue;
-        if (bal[dIdxs[re]][je] !== null) {{ hasScore = true; break; }}
+        if (acc[dIdxs[re]][je] !== null) {{ hasScore = true; break; }}
       }}
       if (hasScore) nEval++;
     }}
@@ -1888,13 +2131,13 @@ def write_interactive_leaderboard(
       if (isAvail) {{
         var any = false;
         for (var pIdx = 0; pIdx < panel.length; pIdx++) {{
-          if (bal[di][panel[pIdx]] !== null) {{ any = true; break; }}
+          if (acc[di][panel[pIdx]] !== null) {{ any = true; break; }}
         }}
         if (any) evalRows.push(di);
       }} else {{
         var all = true;
         for (var pIdx2 = 0; pIdx2 < panel.length; pIdx2++) {{
-          if (bal[di][panel[pIdx2]] === null) {{ all = false; break; }}
+          if (acc[di][panel[pIdx2]] === null) {{ all = false; break; }}
         }}
         if (all) evalRows.push(di);
       }}
@@ -1909,7 +2152,7 @@ def write_interactive_leaderboard(
 
     for (var er = 0; er < evalRows.length; er++) {{
       var rowIdx = evalRows[er];
-      var slice = panel.map(function(col) {{ return bal[rowIdx][col]; }});
+      var slice = panel.map(function(col) {{ return acc[rowIdx][col]; }});
       var rkObj = rankRowDescending(slice);
       for (var k = 0; k < mPanel; k++) {{
         var rk = rkObj.ranks[k];
@@ -1959,7 +2202,7 @@ def write_interactive_leaderboard(
 
     rows.sort(function(a, b) {{
       if (a.mean_rank !== b.mean_rank) return a.mean_rank - b.mean_rank;
-      return (b.balacc || 0) - (a.balacc || 0);
+      return (b.accuracy || 0) - (a.accuracy || 0);
     }});
     var byName = {{}};
     rows.forEach(function(r, idx) {{
@@ -2010,21 +2253,21 @@ def write_interactive_leaderboard(
       '</div>' +
       '<div style="color:var(--muted);font-size:0.83rem;margin-top:0.25rem">' + esc(meta.description) + '</div>';
 
-    var domBars = '<h3 style="margin:0 0 0.4rem;font-size:0.95rem">Rank &amp; Balanced Accuracy by Scope</h3>' +
+    var domBars = '<h3 style="margin:0 0 0.4rem;font-size:0.95rem">Rank &amp; Accuracy by Scope</h3>' +
       '<div class="dom-bar-grid">';
     var modalPool = !meta.is_canonical ? "all" : (state.pool === "headline" && meta.is_headline ? "headline" : "canonical");
     DATA.tabs.forEach(function(t) {{
       var lg = computeLeague(t, modalPool);
       var rec = lg.byName[meta.name];
       if (rec) {{
-        var pct = Math.max(4, Math.min(100, Math.round(100.0 * (rec.balacc || 0))));
+        var pct = Math.max(4, Math.min(100, Math.round(100.0 * (rec.accuracy || 0))));
         domBars +=
           '<div style="font-weight:600;font-size:0.82rem">' + esc(t.label) + ' <span style="color:var(--muted);font-weight:400">(' + rec.coverage + '/' + t.datasets.length + ')</span></div>' +
           '<div class="dom-track"><div class="dom-fill" style="width:' + pct + '%"></div></div>' +
-          '<div style="text-align:right;font-size:0.8rem;font-variant-numeric:tabular-nums"><strong>#' + rec.leagueRank + '</strong>/' + lg.nAdmitted + ' &middot; ' + fmtPct(rec.balacc) + '</div>';
+          '<div style="text-align:right;font-size:0.8rem;font-variant-numeric:tabular-nums"><strong>#' + rec.leagueRank + '</strong>/' + lg.nAdmitted + ' &middot; ' + fmtPct(rec.accuracy) + '</div>';
       }} else {{
         var rawCov = 0;
-        t.datasets.forEach(function(dn) {{ if (DATA.scores.balacc[dsIndex[dn]][estIdx] !== null) rawCov++; }});
+        t.datasets.forEach(function(dn) {{ if (DATA.scores.accuracy[dsIndex[dn]][estIdx] !== null) rawCov++; }});
         domBars +=
           '<div style="font-weight:600;font-size:0.82rem">' + esc(t.label) + ' <span style="color:var(--muted);font-weight:400">(' + rawCov + '/' + t.datasets.length + ')</span></div>' +
           '<div class="dom-track"></div>' +
@@ -2037,19 +2280,19 @@ def write_interactive_leaderboard(
     var missing = [];
     for (var ri = 0; ri < DATA.datasets.length; ri++) {{
       var d = DATA.datasets[ri];
-      var ba = DATA.scores.balacc[ri][estIdx];
-      if (ba === null) {{
+      var ac = DATA.scores.accuracy[ri][estIdx];
+      if (ac === null) {{
         if (d.is_core_90) missing.push(d.name);
         continue;
       }}
-      var fl = DATA.default_floor.balacc[ri];
-      var rowBa = DATA.scores.balacc[ri];
+      var fl = DATA.default_floor.accuracy[ri];
+      var rowAc = DATA.scores.accuracy[ri];
       var cnt = 0, better = 0;
-      for (var k = 0; k < rowBa.length; k++) {{
+      for (var k = 0; k < rowAc.length; k++) {{
         if (!inPool(DATA.estimators[k], modalPool)) continue;
-        if (rowBa[k] !== null) {{
+        if (rowAc[k] !== null) {{
           cnt++;
-          if (rowBa[k] > ba + 1e-12) better++;
+          if (rowAc[k] > ac + 1e-12) better++;
         }}
       }}
       perProb.push({{
@@ -2057,22 +2300,22 @@ def write_interactive_leaderboard(
         type: d.type,
         rk: better + 1,
         cnt: cnt,
-        balacc: ba,
+        accuracy: ac,
         floor: fl,
-        gain: fl !== null ? (ba - fl) : 0
+        gain: fl !== null ? (ac - fl) : 0
       }});
     }}
     perProb.sort(function(a, b) {{ return a.rk !== b.rk ? a.rk - b.rk : b.gain - a.gain; }});
     var topSlice = perProb.slice(0, 8);
     var tblHtml = '<h3 style="margin:0.8rem 0 0.45rem;font-size:0.95rem">Strongest Benchmark Tasks (Best Within-Problem Ranks)</h3>' +
       '<div class="table-scroll"><table class="data-table"><thead><tr>' +
-      '<th class="col-name">Problem</th><th>Type</th><th>Rank</th><th>Balanced Acc</th><th>Default Floor</th><th>Gain</th>' +
+      '<th class="col-name">Problem</th><th>Type</th><th>Rank</th><th>Accuracy</th><th>Default Floor</th><th>Gain</th>' +
       '</tr></thead><tbody>';
     topSlice.forEach(function(p) {{
       tblHtml += '<tr><td class="col-name"><strong>' + esc(p.name) + '</strong></td>' +
         '<td><span class="brand-tag">' + esc(p.type) + '</span></td>' +
         '<td>#' + p.rk + ' / ' + p.cnt + '</td>' +
-        '<td>' + fmtPct(p.balacc) + '</td>' +
+        '<td>' + fmtPct(p.accuracy) + '</td>' +
         '<td>' + fmtPct(p.floor) + '</td>' +
         '<td>' + (p.gain >= 0 ? "+" : "") + fmtPct(p.gain) + '</td></tr>';
     }});
@@ -2091,6 +2334,11 @@ def write_interactive_leaderboard(
     if (!tr) return;
     openAlgModal(parseInt(tr.dataset.estIdx, 10));
   }});
+  document.getElementById("fullBody").addEventListener("click", function(e) {{
+    var tr = e.target.closest("tr[data-est-idx]");
+    if (!tr) return;
+    openAlgModal(parseInt(tr.dataset.estIdx, 10));
+  }});
 
   function render() {{
     var tabObj = tabByKey[state.tab] || DATA.tabs[0];
@@ -2101,7 +2349,7 @@ def write_interactive_leaderboard(
 
     var descEl = document.getElementById("poolDescText");
     if (state.pool === "headline") {{
-      descEl.textContent = "Headline 12 TSML + Tabular classifiers (click Expand to compare all " + expLeague.nPool + " distinct classifiers)";
+      descEl.textContent = "Primary study 16 classifiers (4 TSML, 4 EEG Classical, 4 EEG DL, 4 EEG Foundation; full " + expLeague.nPool + "-classifier table shown below)";
     }} else if (state.pool === "canonical") {{
       descEl.textContent = "Expanded benchmark: all " + league.nPool + " distinct classifiers across 5 paradigms";
     }} else {{
@@ -2118,7 +2366,7 @@ def write_interactive_leaderboard(
           var rec = domLeagues[dk] && domLeagues[dk].byName[r.name];
           r["dom_" + dk] = rec ? rec.mean_rank : null;
           r["domPos_" + dk] = rec ? rec.leagueRank : null;
-          r["domBal_" + dk] = rec ? rec.balacc : null;
+          r["domAcc_" + dk] = rec ? rec.accuracy : null;
         }});
       }});
     }}
@@ -2142,17 +2390,17 @@ def write_interactive_leaderboard(
     if (leader) {{
       kpiHtml += '<div class="kpi-card"><div class="kpi-label">#1 in Selected Pool (' + esc(tabObj.label) + ')</div>' +
         '<div class="kpi-value">' + esc(leader.name) + ' <span class="badge badge-' + esc(leader.meta.paradigm) + '">' + esc(leader.meta.paradigm_label) + '</span></div>' +
-        '<div class="kpi-sub">Mean rank ' + fmtDec(leader.mean_rank, 2) + ' &middot; BalAcc ' + fmtPct(leader.balacc) + ' &middot; ' + leader.wins + ' wins</div></div>';
+        '<div class="kpi-sub">Mean rank ' + fmtDec(leader.mean_rank, 2) + ' &middot; Acc ' + fmtPct(leader.accuracy) + ' &middot; ' + leader.wins + ' wins</div></div>';
     }}
     if (bestEeg) {{
       kpiHtml += '<div class="kpi-card"><div class="kpi-label">Best EEG-Specific (of ' + expLeague.nAdmitted + ' Expanded)</div>' +
         '<div class="kpi-value">' + esc(bestEeg.name) + ' <span class="badge badge-' + esc(bestEeg.meta.paradigm) + '">#' + bestEeg.leagueRank + '</span></div>' +
-        '<div class="kpi-sub">' + esc(bestEeg.meta.paradigm_label) + ' &middot; BalAcc ' + fmtPct(bestEeg.balacc) + '</div></div>';
+        '<div class="kpi-sub">' + esc(bestEeg.meta.paradigm_label) + ' &middot; Acc ' + fmtPct(bestEeg.accuracy) + '</div></div>';
     }}
     if (bestFm) {{
       kpiHtml += '<div class="kpi-card"><div class="kpi-label">Leading EEG Foundation Model</div>' +
         '<div class="kpi-value">' + esc(bestFm.name) + ' <span class="badge badge-EEG-FM">#' + bestFm.leagueRank + '</span></div>' +
-        '<div class="kpi-sub">Coverage ' + bestFm.coverage + '/' + bestFm.scope + ' &middot; BalAcc ' + fmtPct(bestFm.balacc) + '</div></div>';
+        '<div class="kpi-sub">Coverage ' + bestFm.coverage + '/' + bestFm.scope + ' &middot; Acc ' + fmtPct(bestFm.accuracy) + '</div></div>';
     }}
     document.getElementById("kpiGrid").innerHTML = kpiHtml;
 
@@ -2219,15 +2467,15 @@ def write_interactive_leaderboard(
         '<th class="col-pos">#</th>' +
         '<th class="col-name sortable" data-sort="name" data-dir="asc">Algorithm' + sortMark("name") + '</th>' +
         '<th class="sortable" data-sort="mean_rank" data-dir="asc">Mean Rank' + sortMark("mean_rank") + '</th>' +
-        '<th class="sortable" data-sort="balacc" data-dir="desc">Balanced Acc' + sortMark("balacc") + '</th>' +
         '<th class="sortable" data-sort="accuracy" data-dir="desc">Accuracy' + sortMark("accuracy") + '</th>' +
+        '<th class="sortable" data-sort="balacc" data-dir="desc">Balanced Acc' + sortMark("balacc") + '</th>' +
         '<th class="sortable" data-sort="auroc" data-dir="desc">AUROC' + sortMark("auroc") + '</th>' +
         '<th class="sortable" data-sort="logloss" data-dir="asc">Log Loss' + sortMark("logloss") + '</th>' +
         '<th class="sortable" data-sort="wins" data-dir="desc">Wins' + sortMark("wins") + '</th>' +
         '<th class="sortable" data-sort="top5" data-dir="desc">Top-5' + sortMark("top5") + '</th>' +
         '<th class="sortable" data-sort="coverage" data-dir="desc">Coverage' + sortMark("coverage") + '</th>' +
         '</tr>';
-      csvRows.push(["Position", "League_Rank", "Algorithm", "Paradigm", "TSML_Family", "Library", "Coverage", "Scope", "Mean_Rank", "Balanced_Acc", "Accuracy", "AUROC", "LogLoss", "Wins", "Top5"]);
+      csvRows.push(["Position", "League_Rank", "Algorithm", "Paradigm", "TSML_Family", "Library", "Coverage", "Scope", "Mean_Rank", "Accuracy", "Balanced_Acc", "AUROC", "LogLoss", "Wins", "Top5"]);
 
       filtered.forEach(function(r, idx) {{
         var dispPos = idx + 1;
@@ -2244,8 +2492,8 @@ def write_interactive_leaderboard(
             globalHint +
           '</div><div class="alg-sub">' + esc(r.meta.tsml_family) + " &middot; " + esc(r.meta.library) + " &middot; " + esc(r.meta.description) + '</div></div></td>' +
           "<td" + cls(r.mean_rank, best.mean_rank) + ">" + fmtDec(r.mean_rank, 2) + "</td>" +
-          "<td" + cls(r.balacc, best.balacc) + ">" + fmtPct(r.balacc) + "</td>" +
           "<td" + cls(r.accuracy, best.accuracy) + ">" + fmtPct(r.accuracy) + "</td>" +
+          "<td" + cls(r.balacc, best.balacc) + ">" + fmtPct(r.balacc) + "</td>" +
           "<td" + cls(r.auroc, best.auroc) + ">" + fmtDec(r.auroc, 4) + "</td>" +
           "<td" + cls(r.logloss, best.logloss) + ">" + fmtDec(r.logloss, 3) + "</td>" +
           "<td>" + r.wins + "</td>" +
@@ -2257,8 +2505,8 @@ def write_interactive_leaderboard(
           dispPos, r.leagueRank, r.name, r.meta.paradigm_label, r.meta.tsml_family, r.meta.library,
           r.coverage, r.scope,
           r.mean_rank === null ? "" : r.mean_rank.toFixed(4),
-          r.balacc === null ? "" : r.balacc.toFixed(5),
           r.accuracy === null ? "" : r.accuracy.toFixed(5),
+          r.balacc === null ? "" : r.balacc.toFixed(5),
           r.auroc === null ? "" : r.auroc.toFixed(5),
           r.logloss === null ? "" : r.logloss.toFixed(4),
           r.wins, r.top5
@@ -2269,15 +2517,15 @@ def write_interactive_leaderboard(
         '<th class="col-pos">#</th>' +
         '<th class="col-name sortable" data-sort="name" data-dir="asc">Algorithm' + sortMark("name") + '</th>' +
         '<th class="sortable" data-sort="mean_rank" data-dir="asc">' + esc(tabObj.label) + ' Rank' + sortMark("mean_rank") + '</th>' +
-        '<th class="sortable" data-sort="balacc" data-dir="desc">' + esc(tabObj.label) + ' BalAcc' + sortMark("balacc") + '</th>';
+        '<th class="sortable" data-sort="accuracy" data-dir="desc">' + esc(tabObj.label) + ' Acc' + sortMark("accuracy") + '</th>';
       DOMAIN_COLS.forEach(function(dk) {{
         var nDom = tabByKey[dk] ? tabByKey[dk].datasets.length : 0;
         headHtml += '<th class="sortable" data-sort="dom_' + dk + '" data-dir="asc">' + esc(dk) + ' (' + nDom + ')' + sortMark("dom_" + dk) + '</th>';
       }});
       headHtml += '</tr>';
 
-      var hdrCsv = ["Position", "League_Rank", "Algorithm", "Paradigm", state.tab + "_MeanRank", state.tab + "_BalAcc"];
-      DOMAIN_COLS.forEach(function(dk) {{ hdrCsv.push(dk + "_Pos", dk + "_MeanRank", dk + "_BalAcc"); }});
+      var hdrCsv = ["Position", "League_Rank", "Algorithm", "Paradigm", state.tab + "_MeanRank", state.tab + "_Accuracy"];
+      DOMAIN_COLS.forEach(function(dk) {{ hdrCsv.push(dk + "_Pos", dk + "_MeanRank", dk + "_Accuracy"); }});
       csvRows.push(hdrCsv);
 
       filtered.forEach(function(r, idx) {{
@@ -2290,24 +2538,24 @@ def write_interactive_leaderboard(
             '<span class="badge badge-' + esc(r.meta.paradigm) + '">' + esc(r.meta.paradigm_label) + '</span>' +
           '</div><div class="alg-sub">' + esc(r.meta.tsml_family) + " &middot; " + esc(r.meta.library) + '</div></div></td>' +
           "<td" + cls(r.mean_rank, best.mean_rank) + ">" + fmtDec(r.mean_rank, 2) + "</td>" +
-          "<td" + cls(r.balacc, best.balacc) + ">" + fmtPct(r.balacc) + "</td>";
+          "<td" + cls(r.accuracy, best.accuracy) + ">" + fmtPct(r.accuracy) + "</td>";
 
         var rowCsv = [
           dispPos, r.leagueRank, r.name, r.meta.paradigm_label,
           r.mean_rank === null ? "" : r.mean_rank.toFixed(4),
-          r.balacc === null ? "" : r.balacc.toFixed(5)
+          r.accuracy === null ? "" : r.accuracy.toFixed(5)
         ];
 
         DOMAIN_COLS.forEach(function(dk) {{
-          var dMr = r["dom_" + dk], dPos = r["domPos_" + dk], dBa = r["domBal_" + dk];
+          var dMr = r["dom_" + dk], dPos = r["domPos_" + dk], dAc = r["domAcc_" + dk];
           if (dMr === null || dMr === undefined) {{
             bodyHtml += '<td style="color:var(--muted)">&mdash;</td>';
             rowCsv.push("", "", "");
           }} else {{
             bodyHtml += "<td" + cls(dMr, best["dom_" + dk]) + ">#" + dPos +
               ' <span style="color:var(--muted);font-size:0.74rem">(' + fmtDec(dMr, 1) + ')</span>' +
-              '<div style="font-size:0.74rem;color:var(--fg-secondary)">' + fmtPct(dBa) + '</div></td>';
-            rowCsv.push(dPos, dMr.toFixed(4), dBa === null ? "" : dBa.toFixed(5));
+              '<div style="font-size:0.74rem;color:var(--fg-secondary)">' + fmtPct(dAc) + '</div></td>';
+            rowCsv.push(dPos, dMr.toFixed(4), dAc === null ? "" : dAc.toFixed(5));
           }}
         }});
         bodyHtml += "</tr>";
@@ -2330,6 +2578,50 @@ def write_interactive_leaderboard(
       esc(tabObj.label) + "</strong> (" + league.nCommon + " shared problems from " + league.nScope +
       " in scope; built " + esc(DATA.built) + "). Click any algorithm row for its full cross-domain profile, or click <strong>Download Results</strong> in the top bar.";
 
+    // Full Expanded Classifier Table directly below the 16-classifier Headline table
+    var fullSec = document.getElementById("fullExpandedSection");
+    if (state.pool === "headline" && expLeague.rows.length) {{
+      fullSec.style.display = "block";
+      document.getElementById("fullTabLabel").textContent = tabObj.label;
+      var fBest = {{ mean_rank: Infinity, balacc: -Infinity, accuracy: -Infinity, auroc: -Infinity, logloss: Infinity }};
+      expLeague.rows.forEach(function(r) {{
+        if (r.mean_rank !== null && r.mean_rank < fBest.mean_rank) fBest.mean_rank = r.mean_rank;
+        if (r.balacc !== null && r.balacc > fBest.balacc) fBest.balacc = r.balacc;
+        if (r.accuracy !== null && r.accuracy > fBest.accuracy) fBest.accuracy = r.accuracy;
+        if (r.auroc !== null && r.auroc > fBest.auroc) fBest.auroc = r.auroc;
+        if (r.logloss !== null && r.logloss < fBest.logloss) fBest.logloss = r.logloss;
+      }});
+      document.getElementById("fullHead").innerHTML =
+        '<tr><th class="col-pos">#</th><th class="col-name">Algorithm</th><th>Mean Rank</th><th>Accuracy</th><th>Balanced Acc</th><th>AUROC</th><th>Log Loss</th><th>Wins</th><th>Top-5</th><th>Coverage</th></tr>';
+      var fBody = "";
+      expLeague.rows.forEach(function(r, idx) {{
+        var pos = idx + 1;
+        var rkB = pos <= 3 ? '<span class="rank-pill rank-' + pos + '">' + pos + "</span>" : String(pos);
+        var pCov = Math.round((100.0 * r.coverage) / Math.max(1, r.scope));
+        fBody += '<tr class="clickable-row" data-est-idx="' + r.estIdx + '" title="Click to inspect per-domain profile &amp; top tasks">' +
+          '<td class="col-pos">' + rkB + '</td>' +
+          '<td class="col-name"><div class="alg-cell"><div class="alg-main">' +
+            '<span class="alg-name">' + esc(r.name) + '</span>' +
+            '<span class="badge badge-' + esc(r.meta.paradigm) + '">' + esc(r.meta.paradigm_label) + '</span>' +
+          '</div><div class="alg-sub">' + esc(r.meta.tsml_family) + " &middot; " + esc(r.meta.library) + '</div></div></td>' +
+          "<td" + cls(r.mean_rank, fBest.mean_rank) + ">" + fmtDec(r.mean_rank, 2) + "</td>" +
+          "<td" + cls(r.accuracy, fBest.accuracy) + ">" + fmtPct(r.accuracy) + "</td>" +
+          "<td" + cls(r.balacc, fBest.balacc) + ">" + fmtPct(r.balacc) + "</td>" +
+          "<td" + cls(r.auroc, fBest.auroc) + ">" + fmtDec(r.auroc, 4) + "</td>" +
+          "<td" + cls(r.logloss, fBest.logloss) + ">" + fmtDec(r.logloss, 3) + "</td>" +
+          "<td>" + r.wins + "</td>" +
+          "<td>" + r.top5 + "</td>" +
+          '<td><div class="cov-wrap"><span>' + r.coverage + "/" + r.scope + '</span><span class="cov-bar"><span class="cov-fill" style="width:' + pCov + '%"></span></span></div></td>' +
+          "</tr>";
+      }});
+      document.getElementById("fullBody").innerHTML = fBody;
+      document.getElementById("fullFootnote").innerHTML =
+        "All <strong>" + expLeague.nAdmitted + "</strong> admitted distinct classifiers (of " + expLeague.nPool +
+        " canonical) on <strong>" + esc(tabObj.label) + "</strong> over their <strong>" + expLeague.nCommon + "</strong> shared completed problems.";
+    }} else {{
+      fullSec.style.display = "none";
+    }}
+
     // Paradigm champions strip (across expanded distinct pool so all 5 paradigms are represented)
     document.getElementById("champTabLabel").textContent = tabObj.label;
     var champHtml = "";
@@ -2339,7 +2631,7 @@ def write_interactive_leaderboard(
       champHtml += '<div class="champ-item">' +
         '<div class="champ-head"><span class="badge badge-' + par + '">' + esc(DATA.paradigms[par]) + '</span><span class="alg-sub">#' + top.leagueRank + '/' + expLeague.nAdmitted + ' expanded</span></div>' +
         '<div class="champ-name">' + esc(top.name) + '</div>' +
-        '<div class="champ-meta">Rank ' + fmtDec(top.mean_rank, 2) + ' &middot; BalAcc ' + fmtPct(top.balacc) + ' &middot; ' + top.wins + ' wins</div>' +
+        '<div class="champ-meta">Rank ' + fmtDec(top.mean_rank, 2) + ' &middot; Acc ' + fmtPct(top.accuracy) + ' &middot; ' + top.wins + ' wins</div>' +
         '</div>';
     }});
     document.getElementById("champGrid").innerHTML = champHtml;
@@ -2355,7 +2647,7 @@ def write_interactive_leaderboard(
       var cdPoolDesc = cdKey === "headline" ? "headline classifier pool" : "expanded distinct classifier pool";
       cdCont.innerHTML = '<img class="cd-img" alt="Critical difference diagram for ' + esc(tabObj.label) + '" src="data:image/png;base64,' + cdObj.png + '">';
       cdNote.textContent = "Top " + cdObj.n_estimators + " admitted classifiers from the " + cdPoolDesc + " on " + tabObj.label + " over their " + cdObj.n_common +
-        " shared problems (balanced accuracy, pairwise Wilcoxon signed-rank tests with Holm correction, alpha=" + cdObj.alpha + "). Connected bars indicate cliques that are not statistically distinguishable.";
+        " shared problems (accuracy, pairwise Wilcoxon signed-rank tests with Holm correction, alpha=" + cdObj.alpha + "). Connected bars indicate cliques that are not statistically distinguishable.";
     }} else {{
       cdCont.innerHTML = '<p class="note">No critical difference diagram rendered for this subset.</p>';
       cdNote.textContent = "";
@@ -2511,8 +2803,8 @@ td.cell-win {{
     <div class="control-group">
       <label><strong>Metric:</strong>
         <select class="ctrl" id="metricSelect">
-          <option value="balacc" selected>Balanced Accuracy (%)</option>
-          <option value="accuracy">Accuracy (%)</option>
+          <option value="accuracy" selected>Accuracy (%)</option>
+          <option value="balacc">Balanced Accuracy (%)</option>
           <option value="auroc">AUROC</option>
           <option value="logloss">Log Loss &darr;</option>
         </select>
@@ -2566,7 +2858,7 @@ td.cell-win {{
 
   var state = {{
     tab: DATA.tabs[0].key,
-    metric: "balacc",
+    metric: "accuracy",
     colScope: "headline",
     colOrder: "paradigm",
     shade: "rownorm",
@@ -2866,8 +3158,8 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
     <div class="control-group">
       <label><strong>Metric:</strong>
         <select class="ctrl" id="dsMetricSelect">
-          <option value="balacc" selected>Balanced Accuracy (%)</option>
-          <option value="accuracy">Accuracy (%)</option>
+          <option value="accuracy" selected>Accuracy (%)</option>
+          <option value="balacc">Balanced Accuracy (%)</option>
           <option value="auroc">AUROC</option>
         </select>
       </label>
@@ -2913,6 +3205,7 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
             <th class="sortable" data-sort="gain" data-dir="asc">Gain over Floor</th>
             <th class="sortable" data-sort="spread" data-dir="desc">Spread</th>
             <th class="sortable" data-sort="completed" data-dir="desc">Done</th>
+            <th class="sortable" data-sort="source_label" data-dir="asc" style="text-align:left">Upstream Source</th>
           </tr>
         </thead>
         <tbody id="dsBody"></tbody>
@@ -2939,7 +3232,7 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
 
   var state = {{
     tab: DATA.tabs[0].key,
-    metric: "balacc",
+    metric: "accuracy",
     pool: "canonical",
     signal: "ALL",
     search: "",
@@ -3001,6 +3294,11 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
   function openDsModal(ri) {{
     var d = DATA.datasets[ri];
     var flBa = DATA.default_floor.balacc[ri];
+    var srcHtml = d.source_label
+      ? (d.source_url
+        ? ' &middot; Source: <a href="' + esc(d.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(d.source_label) + '</a>'
+        : ' &middot; Source: ' + esc(d.source_label))
+      : '';
     dsModalTitle.innerHTML =
       '<div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap">' +
         '<strong style="font-size:1.12rem">' + esc(d.name) + '</strong>' +
@@ -3009,8 +3307,11 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
       '</div>' +
       '<div style="color:var(--muted);font-size:0.83rem;margin-top:0.25rem">' +
         d.channels + ' channels &middot; length ' + d.length + (d.hz ? ' (' + d.hz + ' Hz)' : '') +
-        ' &middot; ' + d.classes + ' classes &middot; train N=' + d.train_size + ', test N=' + d.test_size +
+        ' &middot; ' + d.classes + ' classes' +
+        (d.subjects ? ' &middot; ' + d.subjects + ' subjects' : '') +
+        ' &middot; train N=' + d.train_size + ', test N=' + d.test_size +
         ' &middot; Default BalAcc floor: ' + (flBa === null ? '&mdash;' : (100 * flBa).toFixed(2) + '%') +
+        srcHtml +
       '</div>';
 
     var entries = [];
@@ -3054,6 +3355,7 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
   }}
 
   document.getElementById("dsBody").addEventListener("click", function(e) {{
+    if (e.target.closest("a")) return;
     var tr = e.target.closest("tr[data-ri]");
     if (!tr) return;
     openDsModal(parseInt(tr.dataset.ri, 10));
@@ -3103,7 +3405,9 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
         winnerMeta: wEst,
         gain: (bVal !== null && fl !== null) ? (bVal - fl) : null,
         spread: vals.length ? (best - worst) : null,
-        completed: vals.length
+        completed: vals.length,
+        source_label: d.source_label || "",
+        source_url: d.source_url || ""
       }};
     }});
 
@@ -3126,7 +3430,7 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
       if (state.signal === "sat" && !(r.best !== null && r.best >= 0.99)) return false;
       if (state.signal === "mid" && ((r.gain !== null && r.gain <= 0.05) || (r.best !== null && r.best >= 0.99))) return false;
       if (state.search) {{
-        var hay = (r.name + " " + r.type + " " + r.winner + " " + (r.winnerMeta ? r.winnerMeta.paradigm_label : "")).toLowerCase();
+        var hay = (r.name + " " + r.type + " " + r.winner + " " + (r.winnerMeta ? r.winnerMeta.paradigm_label : "") + " " + r.source_label).toLowerCase();
         if (hay.indexOf(state.search) === -1) return false;
       }}
       return true;
@@ -3147,12 +3451,17 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
       return isPct ? (100 * v).toFixed(2) + "%" : v.toFixed(4);
     }}
 
-    var csvRows = [["Problem", "Type", "Channels", "Length", "Hz", "Classes", "Test_N", "Default_Floor", "Median", "Best", "Best_Algorithm", "Best_Paradigm", "Gain_over_Floor", "Spread", "Completed"]];
+    var csvRows = [["Problem", "Type", "Channels", "Length", "Hz", "Classes", "Test_N", "Default_Floor", "Median", "Best", "Best_Algorithm", "Best_Paradigm", "Gain_over_Floor", "Spread", "Completed", "Source", "Source_URL"]];
     var html = "";
     filtered.forEach(function(r, idx) {{
       var sigCls = (r.gain !== null && r.gain <= 0.05) ? " row-nosignal" : ((r.best !== null && r.best >= 0.99) ? " row-saturated" : "");
       var winCell = r.winnerMeta
         ? ('<span style="font-weight:600">' + esc(r.winner) + '</span> <span class="badge badge-' + esc(r.winnerMeta.paradigm) + '">' + esc(r.winnerMeta.paradigm_label) + "</span>")
+        : "&mdash;";
+      var srcCell = r.source_label
+        ? (r.source_url
+          ? '<a href="' + esc(r.source_url) + '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">' + esc(r.source_label) + '</a>'
+          : esc(r.source_label))
         : "&mdash;";
       html += '<tr class="clickable-row' + sigCls + '" data-ri="' + r.ri + '" title="Click to inspect all ' + r.completed + ' completed algorithms on ' + esc(r.name) + '">' +
         '<td class="col-pos">' + (idx + 1) + '</td>' +
@@ -3170,6 +3479,7 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
         '<td>' + (r.gain === null ? "&mdash;" : ((r.gain >= 0 ? "+" : "") + fmt(r.gain))) + '</td>' +
         '<td>' + fmt(r.spread) + '</td>' +
         '<td>' + r.completed + "/" + poolTotal + '</td>' +
+        '<td style="text-align:left;font-size:0.82rem">' + srcCell + '</td>' +
         '</tr>';
       csvRows.push([
         r.name, r.type, r.channels, r.length, r.hz === null ? "" : r.hz, r.classes, r.test_size,
@@ -3179,7 +3489,7 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
         r.winner, r.winnerMeta ? r.winnerMeta.paradigm_label : "",
         r.gain === null ? "" : r.gain.toFixed(5),
         r.spread === null ? "" : r.spread.toFixed(5),
-        r.completed
+        r.completed, r.source_label, r.source_url
       ]);
     }});
     document.getElementById("dsBody").innerHTML = html;

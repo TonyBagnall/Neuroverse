@@ -1,7 +1,7 @@
 {
-  "dataset": "FuzzySemantics",
+  "dataset": "SemanticTargets",
   "source_key": "fuzzy_semantics",
-  "path": "D:\\Data\\EEG\\FuzzySemantics",
+  "path": "D:\\Data\\EEG\\SemanticTargets",
   "train_cases": 8780,
   "test_cases": 3191,
   "subjects": 30,

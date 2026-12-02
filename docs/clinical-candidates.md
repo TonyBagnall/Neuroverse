@@ -48,7 +48,7 @@ studied, who it excluded, and how it handled medication and sessions.
 | on004584 | Parkinson's | 149 (PD 100, Control 49) | Rest, eyes open, 2 min | 64 / 500 | [medRxiv 10.1101/2022.07.26.22278079](https://doi.org/10.1101/2022.07.26.22278079) | Same cohort as on004574, on004579 and on004580. |
 | on004574 | Parkinson's | 146 (PD 98, Control 48) | Cross-modal oddball | 63–66 / 500 | As on004584 | Same cohort. |
 | on004580 | Parkinson's | 147 (PD 99, Control 48) | Simon conflict task | 63–66 / 500 | As on004584 | Same cohort. |
-| on004579 | Parkinson's | 139 (PD 94, Control 45) | Interval timing task | 63–66 / 500 | As on004584 | **In EEGBench:** the source of LongIntervalTask and ShortIntervalTask (`dataset-provenance.md`). It is also NeuralBench's Parkinson's dataset, "Singh2021" (`singh2021-source-overlap.json`). |
+| on004579 | Parkinson's | 139 (PD 94, Control 45) | Interval timing task | 63–66 / 500 | As on004584 | **In EEGBench:** the source of LongIntervalTask and ParkinsonsShortInterval (`dataset-provenance.md`). It is also NeuralBench's Parkinson's dataset, "Singh2021" (`singh2021-source-overlap.json`). |
 | on007526 | Parkinson's | 144 (PD 116, HC 28) | Rest and walking | 65 / 250 | [Mov. Disord. 10.1002/mds.70348](https://doi.org/10.1002/mds.70348) | Unbalanced. The walking recordings add movement artefacts. |
 | on003490 | Parkinson's | 50 (PD 25, CTL 25) | Rest, plus a 3-stimulus oddball | 67 / 500 | Paper to find (Cavanagh lab) | PD recorded ON and OFF medication in two sessions, so the contrast needs choosing (OFF vs control is usual). |
 | on003944 | First-episode psychosis | 82 (Psychosis 50, Control 32) | Rest, 5 min | 64 / 1000 | Paper to find | Includes 10 subjects from on003947. Phenotype folder has BPRS and other scales. |
@@ -61,8 +61,8 @@ studied, who it excluded, and how it handled medication and sessions.
 | on007181 | Zoster-associated neuralgia | 59 (ZAN 27, HC 32) | Overnight PSG, about 8 h | 24 / 1024 | Paper to find; code at [ellebai/zan-neuro](https://github.com/ellebai/zan-neuro) | Very long recordings, so it needs a segmenting decision. |
 | on007605 | Post-COVID syndrome | 97 (with PCS 60, without 37) | Psychomotor vigilance task | 128 / 1000 | Paper to find | Both groups had COVID, so this isn't patients vs healthy. Also has a fatigue label. |
 | on004504 | AD, FTD, control | 88 (A 36, F 23, C 29) | Rest, eyes closed | 19 / 500 | [Data 10.3390/data8060095](https://doi.org/10.3390/data8060095) | **In EEGBench** as Alzheimers. |
-| on006036 | AD, FTD, control | 88 (same subjects) | Photic stimulation, eyes open | 19 / 500 | [Data 10.3390/data10050064](https://doi.org/10.3390/data10050064) | **In EEGBench** as PhotoStimulation. |
-| on007823 | COVID-19 survivors | 169 (Covid 86, Control 83) | Rest | 22 / 200 | [Clin. Neurophysiol. Pract. 10.1016/j.cnp.2026.02.007](https://doi.org/10.1016/j.cnp.2026.02.007) | Being run in tsml-eval as CovidSurvivors (not found in this repository's docs). on008082 is a later release with 173 subjects. Also has symptom and severity labels. |
+| on006036 | AD, FTD, control | 88 (same subjects) | Photic stimulation, eyes open | 19 / 500 | [Data 10.3390/data10050064](https://doi.org/10.3390/data10050064) | **In EEGBench** as DementiaPhotic (formerly PhotoStimulation). |
+| on007823 | COVID-19 survivors | 169 (Covid 86, Control 83) | Rest | 22 / 200 | [Clin. Neurophysiol. Pract. 10.1016/j.cnp.2026.02.007](https://doi.org/10.1016/j.cnp.2026.02.007) | Being run in tsml-eval as PostCovidRest (not found in this repository's docs). on008082 is a later release with 173 subjects. Also has symptom and severity labels. |
 
 ## Prognosis rather than diagnosis
 
@@ -122,7 +122,7 @@ studied, who it excluded, and how it handled medication and sessions.
    overlap. It's large, the labels are clear, and the protocol is simple. The
    same cohort's task recordings (on004574, on004580) give related problems.
    That cohort probably shares subjects with ds004579, the source of
-   LongIntervalTask and ShortIntervalTask. Check the subject overlap before
+   LongIntervalTask and ParkinsonsShortInterval. Check the subject overlap before
    mixing these problems in an analysis.
 2. **First-episode psychosis, resting state.** Use on003944 plus on003947, with
    the 10 shared subjects removed from one.
