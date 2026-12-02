@@ -3,7 +3,7 @@
 **Neuroverse** is an open benchmark and interactive leaderboard for electroencephalogram (EEG) time series classification. Its primary benchmark contains **90 public problems** across motor imagery, clinical EEG and cognitive EEG, with 30 in each group. The extended study covers 115 scalp EEG problems, and the archive registers 133 datasets. The [16 headline classifiers](docs/primary-16-classifiers.md) are the four from each family in the JNE bake-off. The general time series classifiers are HC2, Arsenal, STC and MR-Hydra. The expanded leaderboard also includes DrCIF, which contributes to HC2.
 
 <p align="center">
-  <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/leaderboard.html"><strong>Algorithm Leaderboard</strong></a>
+  <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/index.html"><strong>Benchmark website</strong></a>
   &middot;
   <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/matrix.html"><strong>Overall Score Matrix (90 / 115 &times; 86)</strong></a>
   &middot;
@@ -158,7 +158,7 @@ This repository stands alone (no dependency on the `multiverse` package) while s
 
 Rebuilt automatically via `python -m neuroverse.experiments.tables`, which generates three self-contained interactive HTML dashboards in [`results/neuroverse/`](results/neuroverse/) (each including an interactive **Download Results** modal in the top navigation bar):
 
-- **[`results/neuroverse/leaderboard.html`](results/neuroverse/leaderboard.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/leaderboard.html)): Opens on the **16-classifier Primary-Study Headline Leaderboard** across the **Core 90 (`30 MI + 30 Clinical + 30 Cognitive`)** benchmark with the **full 86-classifier Expanded Leaderboard** directly below, one-click switching to **all 118 configurations**, tabs for every Core and Extended domain (`All Scalp EEG`, `BCI`, `Motor Execution`, `ERP`, `VEP`, `Speech`, `Sleep`), Standard Metrics vs Split-by-Problem-Type views, and Wilcoxon-Holm critical difference diagrams.
+- **[Leaderboard](results/neuroverse/leaderboard.html)** opens with the 16 paper classifiers on the Core90 benchmark. Choose a problem group or classifier pool to expand the comparison. Open **Ranking and filters** for coverage and column options.
 - **[`results/neuroverse/matrix.html`](results/neuroverse/matrix.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/matrix.html)): Interactive **90 (or 115) Problems &times; 16 / 86 / 118 Classifiers** score matrix grouped by problem type and algorithm paradigm, with metric switching (`Balanced Accuracy`, `Accuracy`, `AUROC`, `Log Loss`), row-normalised or baseline-gain heatmap shading, and multi-metric hover tooltips.
 - **[`results/neuroverse/datasets.html`](results/neuroverse/datasets.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/datasets.html)): Per-problem explorer comparing the training-majority `Default` baseline, median, ceiling, winning algorithm, and spread across the Core 90 and Extended 115 tasks.
 - Full Headline and Expanded Top-15 Markdown tables per problem type are also written to [`docs/leaderboard.md`](docs/leaderboard.md).

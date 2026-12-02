@@ -1002,43 +1002,6 @@ a:hover { text-decoration: underline; }
   max-width: 980px;
   font-size: 0.94rem;
 }
-.pool-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.65rem 1rem;
-  margin-bottom: 0.95rem;
-  box-shadow: var(--shadow);
-}
-.pool-seg {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  align-items: center;
-}
-.pool-btn {
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  color: var(--fg-secondary);
-  border-radius: 8px;
-  padding: 0.38rem 0.85rem;
-  font: inherit;
-  font-size: 0.83rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.14s;
-}
-.pool-btn:hover { border-color: var(--border-strong); color: var(--fg); }
-.pool-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1144,29 +1107,6 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: space-between;
   box-shadow: var(--shadow);
-}
-.pill-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  align-items: center;
-}
-.pill-btn {
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  color: var(--fg-secondary);
-  border-radius: 999px;
-  padding: 0.28rem 0.72rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.12s;
-}
-.pill-btn:hover { border-color: var(--border-strong); color: var(--fg); }
-.pill-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
 }
 .control-group {
   display: flex;
@@ -1465,25 +1405,22 @@ tr.clickable-row { cursor: pointer; }
 
 def _topbar_html(active_page: str) -> str:
     links = [
-        ("leaderboard", "leaderboard.html", "Algorithm Leaderboard"),
-        ("matrix", "matrix.html", "Score Matrix"),
-        ("datasets", "datasets.html", "Problem Explorer"),
-        ("paper", "../neuroverse_paper_2026/leaderboard.html", "2026 Paper Archive (30)"),
+        ("leaderboard", "leaderboard.html", "Leaderboard"),
+        ("matrix", "matrix.html", "Score matrix"),
+        ("datasets", "datasets.html", "Problems"),
     ]
     nav = "".join(
-        f'<a class="nav-link{" active" if key == active_page else ""}" href="{href}">{escape(label)}</a>'
+        f'<a class="nav-link{" active" if key == active_page else ""}" href="{href}"'
+        f'{" aria-current=page" if key == active_page else ""}>{escape(label)}</a>'
         for key, href, label in links
     )
     return (
         '<header class="topbar"><div class="topbar-inner">'
-        '<div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">'
-        '<a class="brand" href="leaderboard.html">'
+        '<a class="brand" href="index.html" aria-label="Neuroverse home">'
         '<span class="brand-mark">NV</span>'
         '<span>Neuroverse</span>'
         '</a>'
-        f'<span class="brand-tag">30/30/30 Core ({len(neuroverse_90)}) &middot; {len(HEADLINE_ESTIMATORS)} Headline / {len(CANONICAL_ESTIMATORS)}+ Classifiers</span>'
-        "</div>"
-        f'<nav class="nav-links">{nav}'
+        f'<nav class="nav-links" aria-label="Benchmark pages">{nav}'
         '<button type="button" class="dl-nav-btn" id="openDownloadModalBtn">Download Results</button>'
         '<button type="button" class="theme-btn" id="themeToggle" title="Switch colour theme">Theme</button>'
         "</nav></div></header>"
@@ -1817,15 +1754,108 @@ _THEME_JS = r"""
 """
 
 
+def _write_benchmark_home(output_path: Path, core_count: int, leaderboard_name: str) -> None:
+    """Write the lightweight entry page for the benchmark tools."""
+    output_path.write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuroverse · EEG classification benchmark</title>
+<style>
+:root {{
+  color-scheme: light dark;
+  --page: #f7f8fa; --text: #172238; --muted: #4b596c;
+  --line: #d5dde7; --panel: #fff; --accent: #1d50b0; --button: #1d50b0;
+}}
+@media (prefers-color-scheme: dark) {{
+  :root {{
+    --page: #101724; --text: #f0f4fb; --muted: #b5c2d6;
+    --line: #344259; --panel: #182236; --accent: #accbff; --button: #285cbd;
+  }}
+}}
+* {{ box-sizing: border-box; }}
+body {{
+  margin: 0; background: var(--page); color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif;
+}}
+a {{ color: var(--accent); text-underline-offset: .2em; }}
+a:focus-visible {{ outline: 3px solid var(--accent); outline-offset: 4px; }}
+.site-header, main, footer {{ width: min(100% - 3rem, 62rem); margin-inline: auto; }}
+.site-header {{
+  display: flex; justify-content: space-between; align-items: center;
+  padding-block: 1.1rem; border-bottom: 1px solid var(--line);
+}}
+.brand {{ color: var(--text); font-weight: 750; text-decoration: none; }}
+.hero {{ padding-block: clamp(2.5rem, 8vw, 5.75rem) clamp(2.2rem, 6vw, 4rem); }}
+h1 {{
+  margin: 0; max-width: 18ch; font-size: clamp(2.35rem, 6vw, 4.5rem);
+  line-height: 1.04; letter-spacing: -.055em;
+}}
+.hero p {{ max-width: 54ch; margin: 1.15rem 0 1.5rem; color: var(--muted); }}
+.primary {{
+  display: inline-block; padding: .72rem 1.15rem; border-radius: .45rem;
+  background: var(--button); color: white; text-decoration: none; font-weight: 650;
+}}
+.primary:hover {{ filter: brightness(.92); }}
+.explore {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }}
+.page-link {{
+  display: block; background: var(--panel); border: 1px solid var(--line);
+  padding: 1.1rem 1.3rem; border-radius: .55rem; text-decoration: none;
+}}
+.page-link:hover {{ border-color: var(--accent); }}
+.page-link strong {{ display: block; font-size: 1.08rem; }}
+.page-link:hover strong {{ text-decoration: underline; }}
+.page-link span {{ color: var(--muted); font-size: .95rem; }}
+footer {{
+  display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; padding-block: 1rem;
+  margin-top: 2rem; border-top: 1px solid var(--line); font-size: .9rem;
+}}
+@media (max-width: 36rem) {{
+  .site-header, main, footer {{ width: calc(100% - 2rem); }}
+  .explore {{ grid-template-columns: 1fr; }}
+}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-current="page">Neuroverse</a>
+  <a href="https://github.com/TonyBagnall/Neuroverse">GitHub</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>Compare EEG classifiers</h1>
+    <p>Explore {core_count} public EEG classification problems spanning motor imagery, clinical EEG and cognitive EEG.</p>
+    <a class="primary" href="{escape(leaderboard_name, quote=True)}">Open the leaderboard</a>
+  </section>
+  <nav class="explore" aria-label="Explore benchmark data">
+    <a class="page-link" href="matrix.html">
+      <strong>Score matrix</strong>
+      <span>Compare classifier scores on individual problems.</span>
+    </a>
+    <a class="page-link" href="datasets.html">
+      <strong>Problem explorer</strong>
+      <span>Browse problem metadata, sources and results.</span>
+    </a>
+  </nav>
+</main>
+<footer aria-label="Reference results">
+  <a href="paper-core90.csv" download>Download paper results (CSV)</a>
+  <a href="../neuroverse_paper_2026/leaderboard.html">2026 archive</a>
+</footer>
+</body>
+</html>
+""", encoding="utf-8")
+
+
 def write_interactive_leaderboard(
     payload: dict[str, object],
     output_path: Path,
     also_index: bool = True,
 ) -> Path:
-    """Write ``leaderboard.html`` (and optionally ``index.html``)."""
+    """Write the interactive leaderboard and optionally its lightweight home page."""
     data_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
     n_core = int(payload.get("core_count", 90))  # type: ignore[arg-type]
-    n_ext = int(payload.get("extended_count", len(payload["datasets"])))  # type: ignore[arg-type]
     n_head = len(HEADLINE_ESTIMATORS)
     n_canon = len(CANONICAL_ESTIMATORS)
     n_all = len(BAKEOFF_ESTIMATORS)
@@ -1836,6 +1866,19 @@ def write_interactive_leaderboard(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuroverse &mdash; EEG Classification Leaderboard</title>
 <style>{_SHARED_CSS}
+.leaderboard-controls {{ display: grid; gap: .8rem; }}
+.leaderboard-control-row {{ display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }}
+.leaderboard-control-row label {{ display: grid; gap: .22rem; font-size: .82rem; font-weight: 650; }}
+.leaderboard-control-row .ctrl {{ max-width: 100%; }}
+.leaderboard-controls details {{ border-top: 1px solid var(--border); padding-top: .7rem; }}
+.leaderboard-controls details[open] summary {{ margin-bottom: .7rem; }}
+summary {{ width: fit-content; cursor: pointer; color: var(--accent); font-weight: 650; }}
+.section-card summary {{ font-size: .95rem; }}
+.analysis-body {{ margin-top: 1rem; }}
+@media (max-width: 38rem) {{
+  .leaderboard-control-row label {{ flex: 1 1 100%; }}
+  .leaderboard-control-row label .ctrl {{ width: 100%; }}
+}}
 .champ-grid {{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
@@ -1857,45 +1900,52 @@ def write_interactive_leaderboard(
 {_topbar_html("leaderboard")}
 <main class="container">
   <section class="hero">
-    <h1>EEG Classification Algorithm Leaderboard</h1>
-    <p>Primary benchmark over the symmetric <strong>{n_core}-problem Core Split (30 Motor Imagery + 30 Clinical + 30 Cognitive)</strong>, leading with the <strong>{n_head} Headline Classifiers</strong> and expanding in one click to <strong>{n_canon} distinct classifiers</strong> ({n_all} total configurations) and all {n_ext} scalp EEG tasks.</p>
+    <h1>Classifier leaderboard</h1>
+    <p>Compare the paper's {n_head} classifiers across {n_core} core EEG problems, or explore the extended benchmark.</p>
   </section>
 
-  <div class="pool-banner">
-    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap">
-      <strong style="font-size:0.84rem;text-transform:uppercase;letter-spacing:0.03em;color:var(--muted)">Classifier Pool:</strong>
-      <div class="pool-seg" id="poolSeg">
-        <button type="button" class="pool-btn active" data-pool="headline">Headline Leaderboard ({n_head})</button>
-        <button type="button" class="pool-btn" data-pool="canonical">Expand: All Distinct Classifiers ({n_canon})</button>
-        <button type="button" class="pool-btn" data-pool="all">All Configurations ({n_all} incl. variants &amp; controls)</button>
+  <div class="toolbar leaderboard-controls">
+    <div class="leaderboard-control-row">
+      <label for="scopeSelect">Problems
+        <select class="ctrl" id="scopeSelect"></select>
+      </label>
+      <label for="poolSelect">Classifiers
+        <select class="ctrl" id="poolSelect">
+          <option value="headline">Headline ({n_head})</option>
+          <option value="canonical">Distinct classifiers ({n_canon})</option>
+          <option value="all">All configurations ({n_all})</option>
+        </select>
+      </label>
+      <label for="searchInput">Search classifiers
+        <input type="search" class="ctrl" id="searchInput" placeholder="Name or library">
+      </label>
+      <button type="button" class="action-btn" id="exportLbCsv">Export table CSV</button>
+    </div>
+    <details>
+      <summary>Ranking and filters</summary>
+      <div class="leaderboard-control-row">
+        <label for="viewSelect">Columns
+          <select class="ctrl" id="viewSelect">
+            <option value="metrics">Standard metrics</option>
+            <option value="domains">Breakdown by problem type</option>
+          </select>
+        </label>
+        <label for="paradigmSelect">Paradigm
+          <select class="ctrl" id="paradigmSelect"><option value="ALL">All paradigms</option></select>
+        </label>
+        <label for="familySelect">Estimator family
+          <select class="ctrl" id="familySelect"><option value="ALL">All families</option></select>
+        </label>
+        <label for="modeSelect">Coverage
+          <select class="ctrl" id="modeSelect">
+            <option value="block80">Common block (80% coverage)</option>
+            <option value="block90">Common block (90% coverage)</option>
+            <option value="block100">Complete only (100% coverage)</option>
+            <option value="available">All available results</option>
+          </select>
+        </label>
       </div>
-    </div>
-    <span class="alg-sub" id="poolDescText">Showing the {n_head} primary-study classifiers (4 TSML, 4 EEG Classical, 4 EEG DL, 4 EEG Foundation)</span>
-  </div>
-
-  <div class="tab-strip" id="tabStrip" role="tablist"></div>
-
-  <div class="kpi-grid" id="kpiGrid"></div>
-
-  <div class="toolbar">
-    <div class="pill-group" id="paradigmPills"></div>
-    <div class="control-group">
-      <select class="ctrl" id="viewSelect" aria-label="Column layout">
-        <option value="metrics" selected>Columns: Standard Metrics</option>
-        <option value="domains">Columns: 30/30/30 &amp; BCI Breakdown</option>
-      </select>
-      <select class="ctrl" id="familySelect" aria-label="Filter by tsml-eval family">
-        <option value="ALL">All tsml-eval families</option>
-      </select>
-      <select class="ctrl" id="modeSelect" aria-label="Coverage and ranking mode">
-        <option value="block80" selected>Common Block (&ge;80% coverage)</option>
-        <option value="block90">Common Block (&ge;90% coverage)</option>
-        <option value="block100">Complete Only (100% coverage)</option>
-        <option value="available">All Available (No coverage gate &middot; normalised rank)</option>
-      </select>
-      <input type="search" class="ctrl" id="searchInput" placeholder="Search classifier or library...">
-      <button type="button" class="action-btn" id="exportLbCsv">Export Table CSV</button>
-    </div>
+    </details>
   </div>
 
   <div class="banner-warn" id="modeBanner"></div>
@@ -1908,29 +1958,18 @@ def write_interactive_leaderboard(
       </table>
     </div>
   </div>
-  <p class="note" id="tableFootnote"></p>
+  <p class="note" id="tableFootnote" aria-live="polite"></p>
 
-  <section class="section-card" id="fullExpandedSection">
-    <h2>Full Expanded Classifier Leaderboard (<span id="fullTabLabel">Core 90 (30/30/30)</span> &middot; All {n_canon} Distinct Classifiers)</h2>
-    <div class="table-scroll" style="margin-top:0.65rem">
-      <table class="data-table" id="fullTable">
-        <thead id="fullHead"></thead>
-        <tbody id="fullBody"></tbody>
-      </table>
+  <details class="section-card" id="analysisDetails">
+    <summary>Statistical comparison and family leaders</summary>
+    <div class="analysis-body">
+      <h2>Critical difference diagram</h2>
+      <div id="cdContainer"></div>
+      <p class="note" id="cdNote"></p>
+      <h2>Leaders by paradigm</h2>
+      <div class="champ-grid" id="champGrid"></div>
     </div>
-    <p class="note" id="fullFootnote" style="margin-top:0.55rem"></p>
-  </section>
-
-  <section class="section-card">
-    <h2>Best Representative per Paradigm (<span id="champTabLabel">Core 90 (30/30/30)</span> &middot; <span id="champPoolLabel">All {n_canon} Distinct Classifiers</span>)</h2>
-    <div class="champ-grid" id="champGrid"></div>
-  </section>
-
-  <section class="section-card" id="cdSection">
-    <h2>Critical Difference Diagram (<span id="cdTabLabel">Core 90 (30/30/30)</span>)</h2>
-    <div id="cdContainer"></div>
-    <p class="note" id="cdNote"></p>
-  </section>
+  </details>
 </main>
 <div class="modal-backdrop" id="algModal">
   <div class="modal-card">
@@ -1965,51 +2004,44 @@ def write_interactive_leaderboard(
   }};
   var lastExport = {{ filename: "neuroverse_leaderboard.csv", rows: [] }};
 
-  // Classifier pool segmented buttons
-  var poolSeg = document.getElementById("poolSeg");
-  Array.prototype.forEach.call(poolSeg.querySelectorAll(".pool-btn"), function(btn) {{
-    btn.addEventListener("click", function() {{
-      state.pool = btn.dataset.pool;
-      Array.prototype.forEach.call(poolSeg.querySelectorAll(".pool-btn"), function(b) {{
-        b.classList.toggle("active", b.dataset.pool === state.pool);
-      }});
-      render();
-    }});
-  }});
-
-  // Populate tabs with Core vs Extended separator
-  var tabStrip = document.getElementById("tabStrip");
-  window.eegPopulateTabStrip(tabStrip, DATA.tabs, state.tab, function(newKey) {{
-    state.tab = newKey;
+  var poolSel = document.getElementById("poolSelect");
+  poolSel.addEventListener("change", function() {{
+    state.pool = poolSel.value;
     render();
   }});
 
-  // Populate paradigm pills
-  var paradigmPills = document.getElementById("paradigmPills");
-  var pillDefs = [["ALL", "All Paradigms"]];
-  ["TSML", "EEG-Classical", "EEG-DL", "EEG-FM", "Tabular"].forEach(function(k) {{
-    if (DATA.paradigms[k]) pillDefs.push([k, DATA.paradigms[k]]);
+  var scopeSel = document.getElementById("scopeSelect");
+  var groups = {{}};
+  DATA.tabs.forEach(function(tab) {{
+    if (!groups[tab.group]) {{
+      var optgroup = document.createElement("optgroup");
+      optgroup.label = tab.group === "core" ? "Core benchmark" : "Extended benchmark";
+      groups[tab.group] = optgroup;
+      scopeSel.appendChild(optgroup);
+    }}
+    groups[tab.group].appendChild(new Option(tab.label, tab.key));
   }});
-  pillDefs.forEach(function(pair) {{
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "pill-btn" + (pair[0] === state.paradigm ? " active" : "");
-    b.dataset.par = pair[0];
-    b.textContent = pair[1];
-    b.addEventListener("click", function() {{
-      if (pair[0] === "Tabular" && state.pool === "headline") {{
-        state.pool = "canonical";
-        Array.prototype.forEach.call(poolSeg.querySelectorAll(".pool-btn"), function(pb) {{
-          pb.classList.toggle("active", pb.dataset.pool === "canonical");
-        }});
-      }}
-      state.paradigm = pair[0];
-      Array.prototype.forEach.call(paradigmPills.children, function(c) {{
-        c.classList.toggle("active", c.dataset.par === state.paradigm);
-      }});
-      render();
-    }});
-    paradigmPills.appendChild(b);
+  scopeSel.value = state.tab;
+  scopeSel.addEventListener("change", function() {{
+    state.tab = scopeSel.value;
+    render();
+  }});
+
+  var paradigmSel = document.getElementById("paradigmSelect");
+  Object.keys(DATA.paradigms).forEach(function(key) {{
+    paradigmSel.appendChild(new Option(DATA.paradigms[key], key));
+  }});
+  paradigmSel.addEventListener("change", function() {{
+    state.paradigm = paradigmSel.value;
+    if (state.paradigm === "Tabular" && state.pool === "headline") {{
+      poolSel.value = state.pool = "canonical";
+    }}
+    render();
+  }});
+
+  var analysisDetails = document.getElementById("analysisDetails");
+  analysisDetails.addEventListener("toggle", function() {{
+    if (analysisDetails.open) render();
   }});
 
   var viewSel = document.getElementById("viewSelect");
@@ -2334,27 +2366,12 @@ def write_interactive_leaderboard(
     if (!tr) return;
     openAlgModal(parseInt(tr.dataset.estIdx, 10));
   }});
-  document.getElementById("fullBody").addEventListener("click", function(e) {{
-    var tr = e.target.closest("tr[data-est-idx]");
-    if (!tr) return;
-    openAlgModal(parseInt(tr.dataset.estIdx, 10));
-  }});
 
   function render() {{
     var tabObj = tabByKey[state.tab] || DATA.tabs[0];
     var league = computeLeague(tabObj, state.pool);
-    var expLeague = state.pool === "headline" ? computeLeague(tabObj, "canonical") : league;
     var allRows = league.rows;
     var DOMAIN_COLS = tabObj.group === "core" ? CORE_COLS : EXT_COLS;
-
-    var descEl = document.getElementById("poolDescText");
-    if (state.pool === "headline") {{
-      descEl.textContent = "Primary study 16 classifiers (4 TSML, 4 EEG Classical, 4 EEG DL, 4 EEG Foundation; full " + expLeague.nPool + "-classifier table shown below)";
-    }} else if (state.pool === "canonical") {{
-      descEl.textContent = "Expanded benchmark: all " + league.nPool + " distinct classifiers across 5 paradigms";
-    }} else {{
-      descEl.textContent = "All " + league.nPool + " configurations (including band-pass, shrinkage, probe & random-weight controls)";
-    }}
 
     var domLeagues = {{}};
     if (state.view === "domains") {{
@@ -2370,39 +2387,6 @@ def write_interactive_leaderboard(
         }});
       }});
     }}
-
-    var leader = allRows[0] || null;
-    var bestEeg = expLeague.rows.filter(function(r) {{
-      return r.meta.paradigm === "EEG-Classical" || r.meta.paradigm === "EEG-DL" || r.meta.paradigm === "EEG-FM";
-    }})[0] || null;
-    var bestFm = expLeague.rows.filter(function(r) {{
-      return r.meta.paradigm === "EEG-FM" && !r.meta.is_ablation;
-    }})[0] || null;
-
-    var poolNoun = state.pool === "headline" ? "headline classifiers" : (state.pool === "canonical" ? "distinct classifiers" : "configurations");
-    var evalTag = league.nEval < league.nScope ? (league.nEval + " evaluated &middot; " + league.nCommon + " shared") : (league.nCommon + " shared");
-    var gateDenom = league.nEval < league.nScope ? (league.nEval + " evaluated") : String(league.nScope);
-    var kpiHtml = "";
-    kpiHtml += '<div class="kpi-card"><div class="kpi-label">Evaluation Scope</div>' +
-      '<div class="kpi-value">' + league.nScope + ' Problems <span class="brand-tag">' + evalTag + '</span></div>' +
-      '<div class="kpi-sub">' + league.nAdmitted + ' of ' + league.nPool + ' ' + poolNoun + ' admitted (min ' + league.minCov + '/' + gateDenom + ')</div></div>';
-
-    if (leader) {{
-      kpiHtml += '<div class="kpi-card"><div class="kpi-label">#1 in Selected Pool (' + esc(tabObj.label) + ')</div>' +
-        '<div class="kpi-value">' + esc(leader.name) + ' <span class="badge badge-' + esc(leader.meta.paradigm) + '">' + esc(leader.meta.paradigm_label) + '</span></div>' +
-        '<div class="kpi-sub">Mean rank ' + fmtDec(leader.mean_rank, 2) + ' &middot; Acc ' + fmtPct(leader.accuracy) + ' &middot; ' + leader.wins + ' wins</div></div>';
-    }}
-    if (bestEeg) {{
-      kpiHtml += '<div class="kpi-card"><div class="kpi-label">Best EEG-Specific (of ' + expLeague.nAdmitted + ' Expanded)</div>' +
-        '<div class="kpi-value">' + esc(bestEeg.name) + ' <span class="badge badge-' + esc(bestEeg.meta.paradigm) + '">#' + bestEeg.leagueRank + '</span></div>' +
-        '<div class="kpi-sub">' + esc(bestEeg.meta.paradigm_label) + ' &middot; Acc ' + fmtPct(bestEeg.accuracy) + '</div></div>';
-    }}
-    if (bestFm) {{
-      kpiHtml += '<div class="kpi-card"><div class="kpi-label">Leading EEG Foundation Model</div>' +
-        '<div class="kpi-value">' + esc(bestFm.name) + ' <span class="badge badge-EEG-FM">#' + bestFm.leagueRank + '</span></div>' +
-        '<div class="kpi-sub">Coverage ' + bestFm.coverage + '/' + bestFm.scope + ' &middot; Acc ' + fmtPct(bestFm.accuracy) + '</div></div>';
-    }}
-    document.getElementById("kpiGrid").innerHTML = kpiHtml;
 
     var banner = document.getElementById("modeBanner");
     if (state.mode === "available") {{
@@ -2573,57 +2557,16 @@ def write_interactive_leaderboard(
       rows: csvRows
     }};
 
-    document.getElementById("tableFootnote").innerHTML =
-      "Showing <strong>" + filtered.length + "</strong> of <strong>" + league.nAdmitted + "</strong> admitted algorithms on <strong>" +
-      esc(tabObj.label) + "</strong> (" + league.nCommon + " shared problems from " + league.nScope +
-      " in scope; built " + esc(DATA.built) + "). Click any algorithm row for its full cross-domain profile, or click <strong>Download Results</strong> in the top bar.";
+    var scopeText = state.mode === "available"
+      ? league.nEval + " problems with results"
+      : league.nCommon + " shared problems";
+    document.getElementById("tableFootnote").textContent =
+      filtered.length + " of " + league.nAdmitted + " classifiers ? " + scopeText + " ? " + tabObj.label;
+    if (analysisDetails.open) renderAnalysis(tabObj, league);
+  }}
 
-    // Full Expanded Classifier Table directly below the 16-classifier Headline table
-    var fullSec = document.getElementById("fullExpandedSection");
-    if (state.pool === "headline" && expLeague.rows.length) {{
-      fullSec.style.display = "block";
-      document.getElementById("fullTabLabel").textContent = tabObj.label;
-      var fBest = {{ mean_rank: Infinity, balacc: -Infinity, accuracy: -Infinity, auroc: -Infinity, logloss: Infinity }};
-      expLeague.rows.forEach(function(r) {{
-        if (r.mean_rank !== null && r.mean_rank < fBest.mean_rank) fBest.mean_rank = r.mean_rank;
-        if (r.balacc !== null && r.balacc > fBest.balacc) fBest.balacc = r.balacc;
-        if (r.accuracy !== null && r.accuracy > fBest.accuracy) fBest.accuracy = r.accuracy;
-        if (r.auroc !== null && r.auroc > fBest.auroc) fBest.auroc = r.auroc;
-        if (r.logloss !== null && r.logloss < fBest.logloss) fBest.logloss = r.logloss;
-      }});
-      document.getElementById("fullHead").innerHTML =
-        '<tr><th class="col-pos">#</th><th class="col-name">Algorithm</th><th>Mean Rank</th><th>Accuracy</th><th>Balanced Acc</th><th>AUROC</th><th>Log Loss</th><th>Wins</th><th>Top-5</th><th>Coverage</th></tr>';
-      var fBody = "";
-      expLeague.rows.forEach(function(r, idx) {{
-        var pos = idx + 1;
-        var rkB = pos <= 3 ? '<span class="rank-pill rank-' + pos + '">' + pos + "</span>" : String(pos);
-        var pCov = Math.round((100.0 * r.coverage) / Math.max(1, r.scope));
-        fBody += '<tr class="clickable-row" data-est-idx="' + r.estIdx + '" title="Click to inspect per-domain profile &amp; top tasks">' +
-          '<td class="col-pos">' + rkB + '</td>' +
-          '<td class="col-name"><div class="alg-cell"><div class="alg-main">' +
-            '<span class="alg-name">' + esc(r.name) + '</span>' +
-            '<span class="badge badge-' + esc(r.meta.paradigm) + '">' + esc(r.meta.paradigm_label) + '</span>' +
-          '</div><div class="alg-sub">' + esc(r.meta.tsml_family) + " &middot; " + esc(r.meta.library) + '</div></div></td>' +
-          "<td" + cls(r.mean_rank, fBest.mean_rank) + ">" + fmtDec(r.mean_rank, 2) + "</td>" +
-          "<td" + cls(r.accuracy, fBest.accuracy) + ">" + fmtPct(r.accuracy) + "</td>" +
-          "<td" + cls(r.balacc, fBest.balacc) + ">" + fmtPct(r.balacc) + "</td>" +
-          "<td" + cls(r.auroc, fBest.auroc) + ">" + fmtDec(r.auroc, 4) + "</td>" +
-          "<td" + cls(r.logloss, fBest.logloss) + ">" + fmtDec(r.logloss, 3) + "</td>" +
-          "<td>" + r.wins + "</td>" +
-          "<td>" + r.top5 + "</td>" +
-          '<td><div class="cov-wrap"><span>' + r.coverage + "/" + r.scope + '</span><span class="cov-bar"><span class="cov-fill" style="width:' + pCov + '%"></span></span></div></td>' +
-          "</tr>";
-      }});
-      document.getElementById("fullBody").innerHTML = fBody;
-      document.getElementById("fullFootnote").innerHTML =
-        "All <strong>" + expLeague.nAdmitted + "</strong> admitted distinct classifiers (of " + expLeague.nPool +
-        " canonical) on <strong>" + esc(tabObj.label) + "</strong> over their <strong>" + expLeague.nCommon + "</strong> shared completed problems.";
-    }} else {{
-      fullSec.style.display = "none";
-    }}
-
-    // Paradigm champions strip (across expanded distinct pool so all 5 paradigms are represented)
-    document.getElementById("champTabLabel").textContent = tabObj.label;
+  function renderAnalysis(tabObj, league) {{
+    var expLeague = state.pool === "headline" ? computeLeague(tabObj, "canonical") : league;
     var champHtml = "";
     ["TSML", "EEG-Classical", "EEG-DL", "EEG-FM", "Tabular"].forEach(function(par) {{
       var top = expLeague.rows.filter(function(r) {{ return r.meta.paradigm === par && !r.meta.is_ablation; }})[0];
@@ -2637,7 +2580,6 @@ def write_interactive_leaderboard(
     document.getElementById("champGrid").innerHTML = champHtml;
 
     // Critical difference diagram (switches between headline CD and canonical CD)
-    document.getElementById("cdTabLabel").textContent = tabObj.label;
     var cdKey = state.pool === "headline" ? "headline" : "canonical";
     var cdBucket = (DATA.cd_diagrams_by_pool && DATA.cd_diagrams_by_pool[cdKey]) || DATA.cd_diagrams || {{}};
     var cdObj = cdBucket[state.tab];
@@ -2663,15 +2605,13 @@ def write_interactive_leaderboard(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html, encoding="utf-8")
     if also_index:
-        (output_path.parent / "index.html").write_text(html, encoding="utf-8")
+        _write_benchmark_home(output_path.parent / "index.html", n_core, output_path.name)
     return output_path
 
 
 def write_score_matrix_page(payload: dict[str, object], output_path: Path) -> Path:
     """Write ``matrix.html`` (interactive problem-by-classifier score heatmap)."""
     data_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
-    n_core = int(payload.get("core_count", 90))  # type: ignore[arg-type]
-    n_ext = int(payload.get("extended_count", len(payload["datasets"])))  # type: ignore[arg-type]
     n_head = len(HEADLINE_ESTIMATORS)
     n_canon = len(CANONICAL_ESTIMATORS)
     n_all = len(BAKEOFF_ESTIMATORS)
@@ -2793,8 +2733,8 @@ td.cell-win {{
 {_topbar_html("matrix")}
 <main class="container">
   <section class="hero">
-    <h1>Overall Performance Score Matrix</h1>
-    <p>Problem-by-classifier score heatmap across the <strong>{n_core}-problem Core 30/30/30 Split</strong> (and all {n_ext} scalp EEG tasks). Defaults to the <strong>{n_head} Headline Classifiers</strong>; use <em>Columns</em> to expand to all {n_canon} distinct classifiers or {n_all} configurations.</p>
+    <h1>Score matrix</h1>
+    <p>Compare scores by problem and classifier. Hover over a cell to see its metrics.</p>
   </section>
 
   <div class="tab-strip" id="matrixTabStrip"></div>
@@ -3126,8 +3066,6 @@ td.cell-win {{
 def write_problem_explorer_page(payload: dict[str, object], output_path: Path) -> Path:
     """Write ``datasets.html`` (interactive per-problem summary explorer)."""
     data_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
-    n_core = int(payload.get("core_count", 90))  # type: ignore[arg-type]
-    n_ext = int(payload.get("extended_count", len(payload["datasets"])))  # type: ignore[arg-type]
     n_head = len(HEADLINE_ESTIMATORS)
     n_canon = len(CANONICAL_ESTIMATORS)
     n_all = len(BAKEOFF_ESTIMATORS)
@@ -3146,8 +3084,8 @@ tr.row-saturated td {{ background: rgba(16, 185, 129, 0.09); }}
 {_topbar_html("datasets")}
 <main class="container">
   <section class="hero">
-    <h1>EEG Problem Explorer (Core {n_core} &amp; Extended {n_ext} Tasks)</h1>
-    <p>Turns the benchmark question around: for each classification problem, inspect the majority-class Default floor, the median and ceiling across the {n_head} Headline Classifiers or all {n_canon} Distinct Classifiers, which paradigm wins, and how much signal was found beyond chance.</p>
+    <h1>Problem explorer</h1>
+    <p>Browse problem metadata, sources and results. Select a row for the problem's classifier scores.</p>
   </section>
 
   <div class="tab-strip" id="dsTabStrip"></div>

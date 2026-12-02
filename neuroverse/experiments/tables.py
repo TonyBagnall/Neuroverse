@@ -1275,7 +1275,7 @@ def build_benchmark_site(
     output_dir: Path | str | None = None,
     render_cd: bool = True,
 ) -> dict[str, Path]:
-    """Build the full interactive Neuroverse HTML suite (leaderboard, matrix, datasets).
+    """Build the Neuroverse home page and its three interactive benchmark tools.
 
     Parameters
     ----------
@@ -1304,8 +1304,12 @@ def build_benchmark_site(
         cd_top_k=10,
     )
     lb_path = write_interactive_leaderboard(payload, out_dir / "leaderboard.html", also_index=True)
-    mx_path = write_score_matrix_page(payload, out_dir / "matrix.html")
-    ds_path = write_problem_explorer_page(payload, out_dir / "datasets.html")
+    detail_payload = {
+        key: value for key, value in payload.items()
+        if key not in {"cd_diagrams", "cd_diagrams_by_pool"}
+    }
+    mx_path = write_score_matrix_page(detail_payload, out_dir / "matrix.html")
+    ds_path = write_problem_explorer_page(detail_payload, out_dir / "datasets.html")
     return {
         "leaderboard": lb_path,
         "index": out_dir / "index.html",

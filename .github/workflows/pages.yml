@@ -38,17 +38,18 @@ jobs:
           python -m neuroverse.experiments.tables
           mkdir -p _site/neuroverse _site/neuroverse_paper_2026
           cp -r results/neuroverse/*.html _site/neuroverse/
+          cp results/neuroverse/paper-core90.csv _site/neuroverse/
           cp -r results/neuroverse_paper_2026/*.html _site/neuroverse_paper_2026/
           cat << 'EOF' > _site/index.html
           <!doctype html>
           <html lang="en">
           <head>
             <meta charset="utf-8">
-            <meta http-equiv="refresh" content="0; url=neuroverse/leaderboard.html">
-            <title>Neuroverse Leaderboard</title>
+            <meta http-equiv="refresh" content="0; url=neuroverse/index.html">
+            <title>Neuroverse</title>
           </head>
           <body>
-            <p>Redirecting to <a href="neuroverse/leaderboard.html">Neuroverse Leaderboard</a>...</p>
+            <p><a href="neuroverse/index.html">Open Neuroverse</a></p>
           </body>
           </html>
           EOF

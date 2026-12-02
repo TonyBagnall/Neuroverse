@@ -1,12 +1,14 @@
 # Leaderboards
 
-`python -m neuroverse.experiments.tables` builds the three-page interactive dashboard in `results/neuroverse/` and updates the summary tables in `README.md` and this document.
+`python -m neuroverse.experiments.tables` builds the [benchmark home](../results/neuroverse/index.html)
+and the three interactive tools in `results/neuroverse/`. It also updates the summary tables in
+`README.md` and this document.
 
 ## Interactive Dashboard Pages
 
 | Page | Purpose | Scope |
 |---|---|---|
-| [`results/neuroverse/leaderboard.html`](../results/neuroverse/leaderboard.html) | Classifier leaderboard opening on the **16 Primary-Study Headline Classifiers** across the **Core 90 (`30/30/30`)** split with the **full 86-classifier Expanded Leaderboard** directly below and switching to **118 configurations**, with problem-type tabs, Split-by-Problem-Type columns, coverage switches, critical difference diagrams, and interactive result export | 16 headline &rarr; 86 distinct &rarr; 118 configs across 90 Core (115 Extended) scalp EEG problems |
+| [Leaderboard](../results/neuroverse/leaderboard.html) | One table for the selected problem group and classifier pool. Ranking options, coverage filters and statistical diagrams are available on demand. | 16 headline, 86 distinct, or 118 configurations across 90 core and 115 extended scalp EEG problems |
 | [`results/neuroverse/matrix.html`](../results/neuroverse/matrix.html) | Interactive problem-by-classifier score heatmap grouped under paradigm banners, with pool switcher (`16` / `86` / `118`), metric selector, multi-metric hover tooltips, and CSV/JSON export | 90 Core (115 Extended) problems &times; 16 / 86 / 118 classifiers |
 | [`results/neuroverse/datasets.html`](../results/neuroverse/datasets.html) | Per-problem explorer comparing the `Default` floor, median, best score, winning paradigm, gain over floor, and spread | 90 Core (`30 MI + 30 Clinical + 30 Cognitive`) &amp; 115 Extended scalp EEG problems |
 | [`results/neuroverse_paper_2026/leaderboard.html`](../results/neuroverse_paper_2026/leaderboard.html) | Archived Rushbrooke et al. (2026) DMLR paper leaderboard | 20 estimators across 30 archive problems |
