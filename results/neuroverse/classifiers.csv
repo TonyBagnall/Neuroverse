@@ -9,6 +9,7 @@ BrainModule-NB,DeepLearning,BrainModule-NB
 Catch22,FeatureBased,Catch22
 CBraMod,DeepLearning,CBraMod
 CBraMod-FT,DeepLearning,CBraMod-FT
+CBraMod-FT-enc,DeepLearning,CBraMod-FT-enc
 CBraMod-FT-random,DeepLearning,CBraMod-FT-random
 CBraMod-random,DeepLearning,CBraMod-random
 CNN,DeepLearning,CNN

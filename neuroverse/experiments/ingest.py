@@ -3,7 +3,7 @@
 Two result layouts are supported across the repository:
 
 1. **Wide summary layout** (default in ``results/neuroverse`` for the 115-problem,
-   86-classifier study, storing all 118 registered configurations)::
+   86-classifier study, storing all 119 registered configurations)::
 
        results/neuroverse/accuracy.csv
        results/neuroverse/balacc.csv

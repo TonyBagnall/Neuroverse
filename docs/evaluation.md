@@ -45,7 +45,7 @@ The expanded benchmark also contains methods from the upstream projects below.
 `neuroverse.experiments.tables` and `neuroverse.results` transparently read two layouts:
 
 1. **Wide summary CSVs** (active benchmark in `results/neuroverse/`):
-   - `accuracy.csv`, `balacc.csv`, `auroc.csv`, `logloss.csv` (`115` active scalp-EEG dataset rows, with the `90` Core `30/30/30` tasks flagged in `datasets.csv`, &times; `118` configuration columns; note `LaBraM-FT` merges `LaBraM-FT-mid16` on the three `> 16 s` Core problems)
+   - `accuracy.csv`, `balacc.csv`, `auroc.csv`, `logloss.csv` (`115` active scalp-EEG dataset rows, with the `90` Core `30/30/30` tasks flagged in `datasets.csv`, &times; `119` configuration columns; note `LaBraM-FT` merges `LaBraM-FT-mid16` on the three `> 16 s` Core problems)
    - `datasets.csv` (`dataset,family,bci_type,core_90,recording_type,eyes_condition,shared_cohort`) and `classifiers.csv` (`classifier,family,source_classifier`)
    - `Default/Default_<metric>.csv` for the training-majority baseline
    - [`paper-core90.csv`](../results/neuroverse/paper-core90.csv) contains the manuscript table with mean scores and tie-averaged ranks over the 16 headline methods and majority baseline. Dashboard league ranks are computed over the selected methods. The paper export requires all 90 scores for each method and metric.
@@ -68,7 +68,7 @@ python -m neuroverse.experiments.ingest --out results/neuroverse --to-multiverse
 python -m neuroverse.experiments.tables
 ```
 
-## Registered Benchmark Classifiers (16 Headline; 86 Distinct Classifiers; 118 Total Configurations)
+## Registered Benchmark Classifiers (16 Headline; 86 Distinct Classifiers; 119 Total Configurations)
 
 <!-- ESTIMATORS:START -->
 | Estimator | Role | Paradigm | tsml-eval Family | Library | Description |
@@ -84,6 +84,7 @@ python -m neuroverse.experiments.tables
 | `Catch22` | Expanded (86) | General TSML | FeatureBased | aeon | Canonical 22 time-series summary features per channel with Random Forest |
 | `CBraMod` | Preprocessing / Probe Variant | EEG Foundation | DeepLearning | aeon-neuro (Foundation) | Criss-cross Brain Foundation Model frozen-encoder linear probe |
 | `CBraMod-FT` | Headline (16) | EEG Foundation | DeepLearning | aeon-neuro (Foundation) | Criss-cross Brain Foundation Model end-to-end fine-tuned patch transformer |
+| `CBraMod-FT-enc` | Preprocessing / Probe Variant | EEG Foundation | DeepLearning | aeon-neuro (Foundation) | CBraMod fine-tuned with the head on the encoder output, reconstruction layer removed as in the original implementation (Braindecode PR 1572) |
 | `CBraMod-FT-random` | Ablation / Control | EEG Foundation | DeepLearning | aeon-neuro (Foundation) | CBraMod fine-tuned from random weights (no pretraining control) |
 | `CBraMod-random` | Ablation / Control | EEG Foundation | DeepLearning | aeon-neuro (Foundation) | CBraMod architecture linear probe from random weights (no pretraining control) |
 | `CNN` | Expanded (86) | General TSML | DeepLearning | aeon | Time-CNN multivariate 1D convolutional network |

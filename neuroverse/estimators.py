@@ -17,7 +17,7 @@ organise the active benchmark classifiers:
 2. :data:`CANONICAL_ESTIMATORS` (86 distinct classifiers): expanded benchmark
    pool spanning General TSML, EEG Classical, EEG Supervised DL, EEG Foundation,
    and Tabular baselines without counting preprocessing or control clones twice.
-3. :data:`BAKEOFF_ESTIMATORS` (118 configurations): all evaluated configurations
+3. :data:`BAKEOFF_ESTIMATORS` (119 configurations): all evaluated configurations
    including band-pass, covariance-shrinkage, tree-count, linear-probe, and
    random-weight controls (:data:`VARIANT_ESTIMATORS`).
 """
@@ -110,7 +110,7 @@ ESTIMATOR_ALIASES: dict[str, str] = {
 }
 
 # Non-canonical preprocessing, tree-count, frozen-probe, or ablation variants
-# among the 118 active configurations (leaving 86 canonical distinct classifiers).
+# among the 119 active configurations (leaving 86 canonical distinct classifiers).
 _NON_CANONICAL_BAKEOFF: frozenset[str] = frozenset(
     {
         "HC2-500-pc",
@@ -118,6 +118,7 @@ _NON_CANONICAL_BAKEOFF: frozenset[str] = frozenset(
         "CBraMod",
         "CBraMod-random",
         "CBraMod-FT-random",
+        "CBraMod-FT-enc",
         "LaBraM",
         "LaBraM-random",
         "LaBraM-FT-random",
@@ -221,7 +222,7 @@ _REGISTRY: dict[str, tuple[str, str, str, str, str, bool, bool, str]] = {
         "Multivariate Light Inception with Boosting and depthwise convolutions",
     ),
 
-    # --- EEG Foundation Models & Controls (4 canonical; 12 active configurations) ---
+    # --- EEG Foundation Models & Controls (4 canonical; 13 active configurations) ---
     "CBraMod-FT": (
         "EEG-FM", "DeepLearning", "EEG-FM", "CBraMod", "aeon-neuro (Foundation)", False, True,
         "Criss-cross Brain Foundation Model end-to-end fine-tuned patch transformer",
@@ -233,6 +234,11 @@ _REGISTRY: dict[str, tuple[str, str, str, str, str, bool, bool, str]] = {
     "CBraMod-FT-random": (
         "EEG-FM", "DeepLearning", "EEG-FM", "CBraMod", "aeon-neuro (Foundation)", True, True,
         "CBraMod fine-tuned from random weights (no pretraining control)",
+    ),
+    "CBraMod-FT-enc": (
+        "EEG-FM", "DeepLearning", "EEG-FM", "CBraMod", "aeon-neuro (Foundation)", False, True,
+        "CBraMod fine-tuned with the head on the encoder output, reconstruction layer removed "
+        "as in the original implementation (Braindecode PR 1572)",
     ),
     "CBraMod-random": (
         "EEG-FM", "DeepLearning", "EEG-FM", "CBraMod", "aeon-neuro (Foundation)", True, True,
@@ -686,7 +692,7 @@ ESTIMATORS: dict[str, tuple[str, str, str]] = {
     for name, (_, _, leg_fam, _, lib, _, _, desc) in _REGISTRY.items()
 }
 
-#: All 118 classifier configurations stored in the wide result CSVs.
+#: All 119 classifier configurations stored in the wide result CSVs.
 BAKEOFF_ESTIMATORS: list[str] = sorted(
     (name for name, meta in ESTIMATOR_METADATA.items() if meta["in_bakeoff"]),
     key=str.lower,
@@ -698,7 +704,7 @@ CANONICAL_ESTIMATORS: list[str] = sorted(
     key=str.lower,
 )
 
-#: The 32 preprocessing, tree-count, probe, and random-weight ablation variants.
+#: The 33 preprocessing, tree-count, probe, and random-weight ablation variants.
 VARIANT_ESTIMATORS: list[str] = sorted(
     (
         name

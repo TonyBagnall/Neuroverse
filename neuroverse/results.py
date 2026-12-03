@@ -476,7 +476,7 @@ def load_results(
         ``"Sleep"``, ``"paper2026"``, or an explicit sequence of dataset names.
     estimators : str or sequence of str, default="headline"
         Classifier pool: ``"headline"`` (16 primary classifiers), ``"canonical"``
-        (86 distinct classifiers), ``"all"`` (all 118 configurations), a
+        (86 distinct classifiers), ``"all"`` (all 119 configurations), a
         paradigm key (``"TSML"``, ``"EEG-Classical"``, ``"EEG-DL"``, ``"EEG-FM"``,
         ``"Tabular"``), or an explicit sequence of estimator names.
     format : {"wide", "long", "league"}, default="wide"

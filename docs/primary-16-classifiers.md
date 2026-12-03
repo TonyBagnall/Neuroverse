@@ -2,7 +2,7 @@
 
 The *Journal of Neural Engineering* manuscript's primary **Core 90** comparison covers 30 motor imagery, 30 clinical and 30 cognitive problems. The four original session splits retain their participants across partitions. Neuroverse exposes the paper's classifier selection through `HEADLINE_ESTIMATORS`. [Estimator registry](../neuroverse/estimators.py)
 
-Four representative classifiers are selected from each of the four main modelling paradigms (`4 x 4 = 16`). All four EEG foundation models are evaluated under end-to-end encoder + linear-head fine-tuning (`finetune_mean` recipe; `LaBraM-FT` uses middle-16 s cropping via `LaBraM-FT-mid16` on the three Core problems longer than `16 s`); randomly initialised foundation-model controls (`*-FT-random`) and frozen linear probes are retained separately in the 118-configuration `BAKEOFF_ESTIMATORS` pool.
+Four representative classifiers are selected from each of the four main modelling paradigms (`4 x 4 = 16`). All four EEG foundation models are evaluated under end-to-end encoder + linear-head fine-tuning (`finetune_mean` recipe; `LaBraM-FT` uses middle-16 s cropping via `LaBraM-FT-mid16` on the three Core problems longer than `16 s`); randomly initialised foundation-model controls (`*-FT-random`) and frozen linear probes are retained separately in the 119-configuration `BAKEOFF_ESTIMATORS` pool.
 
 ## 1. General-Purpose Time Series Classification (`TSML`, `aeon`)
 
