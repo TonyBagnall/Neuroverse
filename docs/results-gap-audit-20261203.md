@@ -1,6 +1,6 @@
 # Neuroverse missing results audit, 3 December 2026
 
-Baseline commit 904a100. This audit covers every blank in the [115-problem, 119-configuration score matrix](../results/neuroverse/balacc.csv). All 16 headline classifiers have complete Core90 results.
+Baseline commit 904a100. This audit covers every blank in the [115-problem, 118-configuration score matrix](../results/neuroverse/balacc.csv). All 16 headline classifiers have complete Core90 results.
 
 The Iridis pull and the Hali reachability test were denied on SSH port 22 before login. No files were transferred and no jobs were submitted. The desktop prediction tree had no canonical or aliased testResample0.csv for any blank cell. Follow-up studies were excluded.
 
@@ -8,10 +8,10 @@ The [registry summary](../results/registry/summary.md) and [missing registry](..
 
 | Scope | (a) Reported done | (b) Queue or job record | (c) Failed, cancelled or held | (d) No submission evidence | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Core90 | 0 | 355 | 492 | 472 | 1319 |
-| Extended only | 164 | 34 | 109 | 283 | 590 |
+| Core90 | 0 | 355 | 483 | 472 | 1310 |
+| Extended only | 161 | 34 | 107 | 282 | 584 |
 
-The snapshots identify 164 distinct fetch candidates (0 Core90), after excluding the four retired configurations. Some appear on multiple clusters. [Fetch candidate paths](#fetch-candidates)
+The snapshots identify 161 distinct fetch candidates (0 Core90), after excluding the four retired configurations and TRACE, which was removed from Neuroverse on 4 December 2026. Some appear on multiple clusters. [Fetch candidate paths](#fetch-candidates)
 
 ✓ marks 98 provisional short jobs, including 82 Core90 cells. A tick requires at least three completed runs of the same CPU configuration on problems with at least half the target training-array size, and a 75th percentile recorded fit-plus-predict time of at most 30 minutes. Confirm live status before approving any job. Core90 ticked configurations are LogisticRegression, MiniROCKET, RandomForest, RiemannianKNN-OAS, RiemannianMDM-OAS.
 
@@ -95,8 +95,6 @@ Re-export after a successful transfer. Use export_wide_snapshot on D:/Results/EE
 | TDE | AdultADHDAttention, AuditoryDeviance, ChildhoodSeizures, DepressionRest, FaceStimuli, FlankerConflict, ImaginedArmGraspElbow, ImaginedLimbActions, MultitaskWorkload, ObsessiveCompulsiveSymptoms, ParkinsonsWalking, PostCovidRest, PsychosisRestCohort1, SentenceViolations, SpatialAttention, StylisedFaceEmotion, TaskStress, VerbalWorkingMemory | c | cancelled by user | Keep cancelled unless Tony reinstates the cell. |  |
 | TDE | VideoEmotions | c | TDE deliberately dropped | Leave empty under the current protocol. |  |
 | TIDNet-NB | AcuteTBIVisualMemory, AdultADHDAttention, AdultSeizures, AlcoholUseBandit, DepressionRest, FamilialAlzheimersRest, IllusoryMovement, ImaginedArmGraspElbow, ImaginedLimbActions, LearningDifficulties, ParkinsonsReinforcement, PostCovidVigilance, SchizophreniaConflict, SchizophreniaMotion, SchizophreniaUltimatum, StrokeHandCues, StylisedFaceEmotion, TaskStress, ZosterNeuralgiaSleep | d | Stopped or dormant plan, no submission | Preflight post-resampling length and the original architecture settings. |  |
-| TRACE | BanditGambling, ChildhoodSeizures, ImaginedHandsPhysiology, MultitaskWorkload, ObsessiveCompulsiveSymptoms, PostCovidRest, VideoEmotions | c | Time limit | Review runtime and resources before proposing a retry. |  |
-| TRACE | NBackDifficulty, SternbergMemory | c | Python exception | Check the original job log and diagnose the failure before retrying. |  |
 | TRCSP-LDA-MOABB | AcuteTBIVisualMemory, AdultADHDAttention, AdultSeizures, AffectiveMusic, AlcoholUseBandit, Alzheimers, AlzheimersAuditory, ArithmeticDifficulty, AuditoryDeviance, BanditGambling, ChildhoodSeizures, CognitiveLoadTasks, DementiaPhotic, DepressionRest, FaceStimuli, FamilialAlzheimersRest, FlankerConflict, IllusoryMovement, ImaginedArmGraspElbow, ImaginedArmMovements, ImaginedArmTasks, ImaginedFingers, ImaginedGrasps, ImaginedGripForce, ImaginedHandFeetTongue, ImaginedHandFootActions, ImaginedHandGestures, ImaginedHandsFeet, ImaginedLimbActions, ImaginedSitStand, InternalAttention, LearningDifficulties, MigraineRest, MoralConflict, MultitaskWorkload, NarrativeReward, NaturalisticEmotion, NBackDifficulty, ParkinsonsReinforcement, ParkinsonsWalking, PostCovidRest, PostCovidVigilance, ProbabilisticFeedback, PsychosisRestCohort1, PsychosisRestCohort2, PythonCodeReading, SchizophreniaConflict, SchizophreniaMotion, SchizophreniaUltimatum, SemanticTargets, SentenceViolations, SleepDeprivationRest, SpatialAttention, SternbergMemory, StrokeHandCues, StylisedFaceEmotion, TaskStress, TBIAuditoryOddball, VerbalWorkingMemory, VideoEmotions, VisualSymmetry, ZosterNeuralgiaSleep | c | Retired configuration | Preserve the prior column and leave gaps empty. |  |
 | XDAWN | AcuteTBIVisualMemory, AdultADHDAttention, AdultSeizures, AffectiveMusic, AlcoholUseBandit, ArithmeticDifficulty, AuditoryDeviance, BanditGambling, CognitiveLoadTasks, DepressionRest, FaceStimuli, FamilialAlzheimersRest, FlankerConflict, IllusoryMovement, ImaginedArmGraspElbow, ImaginedFingers, ImaginedLimbActions, InternalAttention, LearningDifficulties, MigraineRest, MoralConflict, MultitaskWorkload, NarrativeReward, NaturalisticEmotion, NBackDifficulty, ParkinsonsReinforcement, ParkinsonsWalking, PostCovidVigilance, ProbabilisticFeedback, PsychosisRestCohort1, PsychosisRestCohort2, PythonCodeReading, SchizophreniaConflict, SchizophreniaMotion, SchizophreniaUltimatum, SemanticTargets, SentenceViolations, SleepDeprivationRest, SpatialAttention, SternbergMemory, StrokeHandCues, StylisedFaceEmotion, TBIAuditoryOddball, VerbalWorkingMemory, VisualSymmetry, ZosterNeuralgiaSleep | b | Queued at snapshot (hali) | Confirm queue or farm state before any replacement. |  |
 | XdawnCov-MDM-MOABB | StylisedFaceEmotion | c | Python exception | Check the original job log and diagnose the failure before retrying. |  |
@@ -309,10 +307,6 @@ Re-export after a successful transfer. Use export_wide_snapshot on D:/Results/EE
 | TIDNet-NB | FlickerAttention | a | Done at snapshot (hali) | Fetch only after confirming this run used the revised microvolt archive. |  |
 | TIDNet-NB | HaaglandenSleepStages | d | Stopped or dormant plan, no submission | Preflight post-resampling length and the original architecture settings. |  |
 | TMSANet-NB | FlickerAttention | a | Done at snapshot (iridisx) | Fetch only after confirming this run used the revised microvolt archive. |  |
-| TRACE | ArmMovements, ImaginedCommands | a | Done at snapshot (hali) | Fetch after reconnecting and verify the fixed split. |  |
-| TRACE | FlickerAttention | a | Done at snapshot (hali) | Fetch only after confirming this run used the revised microvolt archive. |  |
-| TRACE | FlickerSymbols, VisualSubjects | c | Time limit | Review runtime and resources before proposing a retry. |  |
-| TRACE | SymbolAttention | d | No run in available registry or snapshots | Verify cluster history, inputs and resource requirements before scheduling. |  |
 | TRCA-BP640 | FlickerAttention | a | Done at snapshot (hali) | Fetch only after confirming this run used the revised microvolt archive. |  |
 | TRCA-BP640 | HaaglandenSleepStages | a | Done at snapshot (hali) | Fetch after reconnecting and verify the fixed split. |  |
 | TRCSP-LDA-MOABB | ArmMovements, CodedFlickerTargets, CodedSymbols, FlickerAttention, FlickerSymbols, FlickerTargets, HaaglandenSleepStages, ImaginedCommands, InnerSpeech, PronouncedSpeech, VisualSpeech, WirelessFlicker | c | Retired configuration | Preserve the prior column and leave gaps empty. |  |
@@ -459,10 +453,6 @@ Paths are relative to the named cluster's Results/EEG directory. Check benchmark
 | hali | eeg-nb-more2 | SPARCNet-NB | HaaglandenSleepStages | DeepLearning/SPARCNet-NB/Predictions/HaaglandenSleepStages/testResample0.csv |
 | hali | eeg-nb-more2 | SyncNet-NB | FlickerAttention | DeepLearning/SyncNet-NB/Predictions/FlickerAttention/testResample0.csv |
 | hali | eeg-nb-more2 | SyncNet-NB | HaaglandenSleepStages | DeepLearning/SyncNet-NB/Predictions/HaaglandenSleepStages/testResample0.csv |
-| hali | eeg-trace | TRACE | FlickerAttention | DistanceBased/TRACE/Predictions/FlickerAttention/testResample0.csv |
-| hali | eeg-trace-train | TRACE | ArmMovements | DistanceBased/TRACE/Predictions/ArmMovements/testResample0.csv |
-| hali | eeg-trace-train | TRACE | FlickerAttention | DistanceBased/TRACE/Predictions/FlickerAttention/testResample0.csv |
-| hali | eeg-trace-train | TRACE | ImaginedCommands | DistanceBased/TRACE/Predictions/ImaginedCommands/testResample0.csv |
 | iridis6 | eeg-aeon | CSP+LDA | FlickerAttention | FeatureBased/CSP+LDA/Predictions/FlickerAttention/testResample0.csv |
 | iridis6 | eeg-aeon | CSP+SVM | FlickerAttention | FeatureBased/CSP+SVM/Predictions/FlickerAttention/testResample0.csv |
 | iridis6 | eeg-aeon | LogisticRegression | FlickerAttention | Tabular/LogisticRegression/Predictions/FlickerAttention/testResample0.csv |

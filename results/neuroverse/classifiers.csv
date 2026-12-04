@@ -100,7 +100,6 @@ TDE,DictionaryBased,TDE
 TemplateCCA-BP640,DistanceBased,TemplateCCA-BP640
 TIDNet-NB,DeepLearning,TIDNet-NB
 TMSANet-NB,DeepLearning,TMSANet-NB
-TRACE,DistanceBased,TRACE
 TRCA-BP640,DistanceBased,TRCA-BP640
 TSception-NB,DeepLearning,TSception-NB
 TSEN-MOABB,FeatureBased,TSEN-MOABB

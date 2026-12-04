@@ -5,8 +5,8 @@ interactive browser-side Result Downloader modal, and a clean visual design:
 
 - ``leaderboard.html`` (and ``index.html``): defaults to the **16 Primary-Study
   Headline Classifiers** on the symmetric **Core 90 (30 MI + 30 Clinical + 30 Cognitive)**
-  benchmark, with the **full 86-classifier Expanded Leaderboard** directly below
-  and one-click switching to **all 119 configurations** and the extended
+  benchmark, with the **full 85-classifier Expanded Leaderboard** directly below
+  and one-click switching to **all 118 configurations** and the extended
   **115-problem scalp EEG** tabs (``All 115``, ``BCI``, ``ME``, ``ERP``, ``VEP``, ``Speech``, ``Sleep``).
 - ``matrix.html``: interactive problem-by-classifier score heatmap grouped by
   problem type and algorithm paradigm, with metric switching, row-normalised or

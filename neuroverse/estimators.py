@@ -14,10 +14,10 @@ organise the active benchmark classifiers:
    ``TSLR-NB``, ``DE-LR``; 4 EEG Supervised DL: ``EEGNeX-NB``, ``TMSANet-NB``,
    ``TCFormer-NB``, ``GCNsNet-NB``; 4 EEG Foundation: ``LaBraM-FT``,
    ``CBraMod-FT``, ``REVE-FT``, ``LUNA-FT``).
-2. :data:`CANONICAL_ESTIMATORS` (86 distinct classifiers): expanded benchmark
+2. :data:`CANONICAL_ESTIMATORS` (85 distinct classifiers): expanded benchmark
    pool spanning General TSML, EEG Classical, EEG Supervised DL, EEG Foundation,
    and Tabular baselines without counting preprocessing or control clones twice.
-3. :data:`BAKEOFF_ESTIMATORS` (119 configurations): all evaluated configurations
+3. :data:`BAKEOFF_ESTIMATORS` (118 configurations): all evaluated configurations
    including band-pass, covariance-shrinkage, tree-count, linear-probe, and
    random-weight controls (:data:`VARIANT_ESTIMATORS`).
 """
@@ -110,7 +110,7 @@ ESTIMATOR_ALIASES: dict[str, str] = {
 }
 
 # Non-canonical preprocessing, tree-count, frozen-probe, or ablation variants
-# among the 119 active configurations (leaving 86 canonical distinct classifiers).
+# among the 118 active configurations (leaving 85 canonical distinct classifiers).
 _NON_CANONICAL_BAKEOFF: frozenset[str] = frozenset(
     {
         "HC2-500-pc",
@@ -606,10 +606,6 @@ _REGISTRY: dict[str, tuple[str, str, str, str, str, bool, bool, str]] = {
         "EEG-Classical", "DistanceBased", "EEG", "RiemannianMDM", "aeon-neuro (PyRiemann)", False, True,
         "8-30 Hz mu/beta pass + OAS covariance + Riemannian MDM",
     ),
-    "TRACE": (
-        "EEG-Classical", "DistanceBased", "EEG", "TRACE", "aeon-neuro", False, True,
-        "Temporal Riemannian Adaptive Classification Ensemble over weighted intervals",
-    ),
     "TemplateCCA-BP640": (
         "EEG-Classical", "DistanceBased", "EEG", "TemplateCCA", "aeon-neuro", False, True,
         "6-40 Hz pass + Individual Template Canonical Correlation Analysis",
@@ -692,13 +688,13 @@ ESTIMATORS: dict[str, tuple[str, str, str]] = {
     for name, (_, _, leg_fam, _, lib, _, _, desc) in _REGISTRY.items()
 }
 
-#: All 119 classifier configurations stored in the wide result CSVs.
+#: All 118 classifier configurations stored in the wide result CSVs.
 BAKEOFF_ESTIMATORS: list[str] = sorted(
     (name for name, meta in ESTIMATOR_METADATA.items() if meta["in_bakeoff"]),
     key=str.lower,
 )
 
-#: The 86 distinct canonical classifiers ranked on the expanded leaderboard.
+#: The 85 distinct canonical classifiers ranked on the expanded leaderboard.
 CANONICAL_ESTIMATORS: list[str] = sorted(
     (name for name, meta in ESTIMATOR_METADATA.items() if meta["is_canonical"]),
     key=str.lower,

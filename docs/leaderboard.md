@@ -8,7 +8,7 @@ and the three interactive tools in `results/neuroverse/`. It also updates the su
 
 | Page | Purpose | Scope |
 |---|---|---|
-| [Leaderboard](../results/neuroverse/leaderboard.html) | One table for the selected problem group and classifier pool. Ranking options, coverage filters and statistical diagrams are available on demand. | 16 headline, 86 distinct, or 119 configurations across 90 core and 115 extended scalp EEG problems |
+| [Leaderboard](../results/neuroverse/leaderboard.html) | One table for the selected problem group and classifier pool. Ranking options, coverage filters and statistical diagrams are available on demand. | 16 headline, 85 distinct, or 118 configurations across 90 core and 115 extended scalp EEG problems |
 | [`results/neuroverse/matrix.html`](../results/neuroverse/matrix.html) | Interactive problem-by-classifier score heatmap grouped under paradigm banners, with pool switcher (`16` / `86` / `119`), metric selector, multi-metric hover tooltips, and CSV/JSON export | 90 Core (115 Extended) problems &times; 16 / 86 / 119 classifiers |
 | [`results/neuroverse/datasets.html`](../results/neuroverse/datasets.html) | Per-problem explorer comparing the `Default` floor, median, best score, winning paradigm, gain over floor, and spread | 90 Core (`30 MI + 30 Clinical + 30 Cognitive`) &amp; 115 Extended scalp EEG problems |
 | [`results/neuroverse_paper_2026/leaderboard.html`](../results/neuroverse_paper_2026/leaderboard.html) | Archived Rushbrooke et al. (2026) DMLR paper leaderboard | 20 estimators across 30 archive problems |
@@ -17,16 +17,16 @@ and the three interactive tools in `results/neuroverse/`. It also updates the su
 
 The primary benchmark scope is **`Core 90`** (`neuroverse_study` / `neuroverse_90`, listed in `eeg.txt`): a symmetric **`30 / 30 / 30`** design comprising **30 Motor Imagery**, **30 Clinical**, and **30 Cognitive** scalp-EEG classification problems. The remaining **24** non-MI BCI tasks (`6` Motor Execution, `8` ERP/P300, `6` VEP/SSVEP, and `4` Speech BCI) plus `1` Sleep staging task (`HaaglandenSleepStages`) remain available in the extended **115-problem** tabs (`All Scalp EEG`, `BCI`, `ME`, `ERP`, `VEP`, `Speech`, `Sleep`, listed in `eeg_114.txt`).
 
-The result CSVs contain **119 classifier configurations** organised into three explicit pools (see [`docs/primary-16-classifiers.md`](primary-16-classifiers.md)):
+The result CSVs contain **118 classifier configurations** organised into three explicit pools (see [`docs/primary-16-classifiers.md`](primary-16-classifiers.md)):
 
 1. **Headline Leaderboard (`HEADLINE_ESTIMATORS`, 16 primary-study classifiers, primary default)**:
    - **General TSML (`4`)**: `HC2`, `Arsenal`, `STC`, `MRHydra`
    - **EEG Classical (`4`)**: `CoSpectraLR-NB`, `XdawnTSLR-NB`, `TSLR-NB`, `DE-LR`
    - **EEG Supervised DL (`4`)**: `EEGNeX-NB`, `TMSANet-NB`, `TCFormer-NB`, `GCNsNet-NB`
    - **EEG Foundation (`4`, end-to-end fine-tuned)**: `LaBraM-FT`, `CBraMod-FT`, `REVE-FT`, `LUNA-FT`
-2. **Expanded Distinct Classifiers (`CANONICAL_ESTIMATORS`, 86 classifiers)**:
+2. **Expanded Distinct Classifiers (`CANONICAL_ESTIMATORS`, 85 classifiers)**:
    - One canonical representative per underlying algorithm across all five paradigms (15 General TSML, 27 EEG Classical, 34 EEG Supervised DL, 6 EEG Foundation, and 4 Tabular), avoiding clone bias in Friedman/Wilcoxon rank tests.
-3. **All Configurations (`BAKEOFF_ESTIMATORS`, 119 configurations)**:
+3. **All Configurations (`BAKEOFF_ESTIMATORS`, 118 configurations)**:
    - Adds **33 preprocessing, probe, tree-count, and random-weight ablation controls** (`VARIANT_ESTIMATORS`, such as `-BP140`/`-BP830` band-pass variants, `HC2-500-pc`, `DrCIF-200`, frozen linear probes `CBraMod`/`LaBraM`, the `CBraMod-FT-enc` head-placement check, and `*-random` architectural controls).
 
 Because extended cluster experiments include computationally intensive hybrids (`HC2`, `FreshPRINCE`) as well as structurally restricted EEG methods (such as `TRCSP-LDA-MOABB` on binary tasks and `LaBraM-FT` on standard 10-20 channel labels), requiring 100% completion across all problems would exclude key methods while newly assimilated datasets finish running.
@@ -56,7 +56,7 @@ import neuroverse as nv
 # Wide DataFrame (90 Core problems x 16 Headline classifiers)
 core_balacc = nv.load_results(metric="balacc", split="core90", estimators="headline")
 
-# Ranked league table across all 86 distinct classifiers on Motor Imagery
+# Ranked league table across all 85 distinct classifiers on Motor Imagery
 mi_league = nv.load_results(metric="balacc", split="MI", estimators="canonical", format="league")
 
 # Export Multiverse per-estimator directories or tidy long CSVs
@@ -181,201 +181,200 @@ leaderboard(
 
 *See [`docs/cognitive-30-results.md`](cognitive-30-results.md) for the multi-metric rank comparison and the full `30 x 16` per-problem accuracy matrix.*
 
-### Expanded 86-Classifier Leaderboards (Top 15 per Scope)
+### Expanded 85-Classifier Leaderboards (Top 15 per Scope)
 
-#### Core 90 (30/30/30) (90 problems; 51 common; 70 classifiers &ge;72/90)
-
-| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
-|---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | 90/90 | 15.09 | 56.11% | 53.53% | 4 | 20 |
-| 2 | `Arsenal` | General TSML | 90/90 | 17.28 | 55.73% | 52.46% | 1 | 14 |
-| 3 | `REVE-FT` | EEG Foundation | 90/90 | 18.76 | 55.35% | 54.06% | 10 | 17 |
-| 4 | `DrCIF` | General TSML | 90/90 | 20.30 | 54.08% | 50.28% | 2 | 10 |
-| 5 | `STC` | General TSML | 90/90 | 21.74 | 54.05% | 50.74% | 1 | 8 |
-| 6 | `QUANT` | General TSML | 90/90 | 23.20 | 53.76% | 49.99% | 1 | 7 |
-| 7 | `RDST` | General TSML | 90/90 | 24.08 | 53.18% | 49.84% | 2 | 6 |
-| 8 | `MRHydra` | General TSML | 90/90 | 25.38 | 52.92% | 50.33% | 3 | 5 |
-| 9 | `EEGNeX-NB` | EEG Supervised DL | 90/90 | 26.88 | 51.48% | 51.87% | 5 | 9 |
-| 10 | `RotationForest` | Tabular | 80/90 | 27.48 | 51.43% | 47.87% | 4 | 6 |
-| 11 | `EEGInceptionMI-NB` | EEG Supervised DL | 90/90 | 27.57 | 51.76% | 50.90% | 1 | 4 |
-| 12 | `TSSVM-MOABB` | EEG Classical | 90/90 | 28.01 | 52.48% | 48.81% | 1 | 3 |
-| 13 | `LaBraM-FT` | EEG Foundation | 90/90 | 28.52 | 51.68% | 51.09% | 0 | 7 |
-| 14 | `TSception-NB` | EEG Supervised DL | 90/90 | 28.90 | 50.97% | 50.60% | 1 | 3 |
-| 15 | `DE-LR` | EEG Classical | 90/90 | 29.43 | 51.22% | 48.81% | 0 | 6 |
-| 16 | `DLCSP-shLDA-MOABB` | EEG Classical | 90/90 | 30.08 | 51.77% | 47.72% | 1 | 2 |
-| 17 | `DE-SVM` | EEG Classical | 90/90 | 30.30 | 51.11% | 47.59% | 1 | 5 |
-| 18 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | 88/90 | 30.59 | 50.33% | 47.25% | 0 | 3 |
-| 19 | `TSLR-MOABB` | EEG Classical | 90/90 | 30.97 | 51.33% | 48.91% | 1 | 3 |
-| 20 | `CoSpectraLR-NB` | EEG Classical | 90/90 | 31.44 | 50.93% | 49.34% | 1 | 5 |
-| 21 | `CSP-LDA-MOABB` | EEG Classical | 90/90 | 31.65 | 51.41% | 47.51% | 1 | 4 |
-| 22 | `XdawnTSLR-NB` | EEG Classical | 90/90 | 31.80 | 49.53% | 48.72% | 0 | 5 |
-| 23 | `TMSANet-NB` | EEG Supervised DL | 90/90 | 31.86 | 50.29% | 50.47% | 0 | 3 |
-| 24 | `TSEN-MOABB` | EEG Classical | 90/90 | 31.88 | 51.15% | 48.82% | 1 | 3 |
-| 25 | `CSP-SVM-MOABB` | EEG Classical | 90/90 | 31.91 | 52.17% | 48.59% | 2 | 5 |
-| 26 | `TSLR-NB` | EEG Classical | 90/90 | 32.25 | 50.10% | 48.07% | 0 | 2 |
-| 27 | `EEGSimpleConv-NB` | EEG Supervised DL | 89/90 | 32.38 | 50.56% | 49.14% | 1 | 2 |
-| 28 | `LUNA-FT` | EEG Foundation | 90/90 | 32.38 | 49.47% | 49.01% | 0 | 5 |
-| 29 | `BrainModule-NB` | EEG Supervised DL | 90/90 | 32.91 | 50.09% | 49.18% | 0 | 5 |
-| 30 | `SPARCNet-NB` | EEG Supervised DL | 90/90 | 33.08 | 49.24% | 48.83% | 0 | 1 |
-| 31 | `EEGConformer-NB` | EEG Supervised DL | 87/90 | 33.28 | 49.56% | 49.81% | 1 | 2 |
-| 32 | `Catch22` | General TSML | 88/90 | 34.12 | 49.49% | 45.45% | 0 | 4 |
-| 33 | `TCFormer-NB` | EEG Supervised DL | 90/90 | 34.16 | 49.81% | 49.03% | 1 | 3 |
-| 34 | `FBCSP-SVM-MOABB` | EEG Classical | 90/90 | 34.17 | 50.35% | 46.83% | 0 | 5 |
-| 35 | `Deep4Net-NB` | EEG Supervised DL | 88/90 | 34.66 | 48.74% | 48.73% | 0 | 5 |
-| 36 | `FgMDM-MOABB` | EEG Classical | 90/90 | 34.89 | 49.41% | 47.48% | 0 | 2 |
-| 37 | `CTNet-NB` | EEG Supervised DL | 88/90 | 35.21 | 49.58% | 49.06% | 0 | 0 |
-| 38 | `TRACE` | EEG Classical | 81/90 | 35.32 | 49.32% | 47.33% | 0 | 1 |
-| 39 | `ShallowFBCSPNet-NB` | EEG Supervised DL | 88/90 | 35.86 | 48.13% | 47.51% | 0 | 1 |
-| 40 | `CBraMod-FT` | EEG Foundation | 90/90 | 36.70 | 48.50% | 48.20% | 1 | 2 |
-| 41 | `LogVar-SVM-MOABB` | EEG Classical | 89/90 | 37.37 | 48.48% | 45.03% | 0 | 0 |
-| 42 | `LogVar-LDA-MOABB` | EEG Classical | 90/90 | 37.77 | 48.07% | 45.45% | 0 | 0 |
-| 43 | `EEGNet-NB` | EEG Supervised DL | 87/90 | 37.92 | 47.76% | 48.25% | 0 | 0 |
-| 44 | `EEGInceptionERP-NB` | EEG Supervised DL | 90/90 | 38.48 | 47.53% | 48.17% | 0 | 2 |
-| 45 | `LITETime-MV` | General TSML | 76/90 | 38.97 | 48.26% | 46.24% | 1 | 3 |
-| 46 | `CNN` | General TSML | 83/90 | 39.48 | 47.55% | 44.47% | 0 | 2 |
-| 47 | `EEGPT-FT` | EEG Foundation | 90/90 | 39.59 | 47.00% | 45.98% | 1 | 4 |
-| 48 | `MDM-MOABB` | EEG Classical | 90/90 | 40.00 | 48.53% | 47.02% | 1 | 3 |
-| 49 | `SVM` | Tabular | 86/90 | 40.58 | 46.51% | 42.63% | 0 | 2 |
-| 50 | `ERPCov-MDM-MOABB` | EEG Classical | 90/90 | 40.64 | 48.24% | 47.01% | 0 | 3 |
-| 51 | `InceptionTime` | General TSML | 90/90 | 40.67 | 47.11% | 45.58% | 2 | 4 |
-| 52 | `ATCNet-NB` | EEG Supervised DL | 90/90 | 41.50 | 47.75% | 47.33% | 0 | 0 |
-| 53 | `BIOT-FT` | EEG Foundation | 90/90 | 41.69 | 47.43% | 46.80% | 1 | 3 |
-| 54 | `AttentionBaseNet-NB` | EEG Supervised DL | 90/90 | 41.71 | 47.20% | 47.25% | 0 | 0 |
-| 55 | `RandomForest` | Tabular | 86/90 | 41.91 | 46.49% | 42.92% | 0 | 1 |
-| 56 | `XdawnCov-MDM-MOABB` | EEG Classical | 89/90 | 42.11 | 47.80% | 46.76% | 2 | 2 |
-| 57 | `MSCFormer-NB` | EEG Supervised DL | 90/90 | 42.94 | 45.86% | 46.41% | 0 | 0 |
-| 58 | `LogisticRegression` | Tabular | 86/90 | 43.06 | 45.54% | 44.42% | 1 | 1 |
-| 59 | `EEGITNet-NB` | EEG Supervised DL | 90/90 | 43.41 | 45.07% | 46.65% | 0 | 3 |
-| 60 | `RiemannianKNN-OAS-BP140` | EEG Classical | 90/90 | 43.74 | 46.34% | 45.15% | 1 | 2 |
-| 61 | `BDTCN-NB` | EEG Supervised DL | 90/90 | 43.78 | 45.26% | 45.13% | 0 | 2 |
-| 62 | `GCNsNet-NB` | EEG Supervised DL | 90/90 | 44.76 | 45.88% | 45.45% | 0 | 0 |
-| 63 | `MSVTNet-NB` | EEG Supervised DL | 90/90 | 45.77 | 45.55% | 46.13% | 0 | 0 |
-| 64 | `xDAWN-LDA-MOABB` | EEG Classical | 90/90 | 47.75 | 44.17% | 42.28% | 0 | 1 |
-| 65 | `EEGMiner-NB` | EEG Supervised DL | 90/90 | 47.90 | 44.17% | 44.48% | 0 | 0 |
-| 66 | `EEGTCNet-NB` | EEG Supervised DL | 77/90 | 49.15 | 43.91% | 43.70% | 0 | 0 |
-| 67 | `TRCA-BP640` | EEG Classical | 90/90 | 49.87 | 42.24% | 42.40% | 0 | 0 |
-| 68 | `SyncNet-NB` | EEG Supervised DL | 90/90 | 50.42 | 43.21% | 42.37% | 0 | 0 |
-| 69 | `FBTRCA` | EEG Classical | 90/90 | 51.98 | 42.17% | 42.28% | 2 | 2 |
-| 70 | `TemplateCCA-BP640` | EEG Classical | 90/90 | 53.58 | 41.56% | 42.11% | 0 | 1 |
-
-#### Motor Imagery (30 problems; 21 common; 82 classifiers &ge;24/30)
+#### Core 90 (30/30/30) (90 problems; 55 common; 69 classifiers &ge;72/90)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `REVE-FT` | EEG Foundation | 30/30 | 14.55 | 62.06% | 62.06% | 7 | 11 |
-| 2 | `HC2` | General TSML | 30/30 | 15.17 | 60.73% | 59.57% | 0 | 7 |
-| 3 | `DrCIF` | General TSML | 30/30 | 19.12 | 59.96% | 57.57% | 1 | 6 |
-| 4 | `Arsenal` | General TSML | 30/30 | 19.17 | 59.57% | 58.37% | 0 | 4 |
-| 5 | `QUANT` | General TSML | 30/30 | 24.88 | 58.80% | 56.52% | 0 | 2 |
-| 6 | `STC` | General TSML | 30/30 | 24.88 | 58.39% | 56.31% | 0 | 2 |
-| 7 | `RDST` | General TSML | 30/30 | 25.14 | 57.61% | 55.71% | 2 | 3 |
-| 8 | `MRHydra` | General TSML | 30/30 | 26.45 | 57.04% | 56.02% | 1 | 2 |
-| 9 | `RotationForest` | Tabular | 26/30 | 27.12 | 57.34% | 55.10% | 2 | 3 |
-| 10 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 27.90 | 56.70% | 56.40% | 2 | 5 |
-| 11 | `TSLR-MOABB` | EEG Classical | 30/30 | 28.52 | 56.29% | 55.19% | 0 | 1 |
-| 12 | `TSEN-MOABB` | EEG Classical | 30/30 | 29.50 | 56.22% | 55.04% | 0 | 2 |
-| 13 | `LaBraM-FT` | EEG Foundation | 30/30 | 29.93 | 56.54% | 56.19% | 0 | 2 |
-| 14 | `AUG-TANG-SVM-MOABB` | EEG Classical | 25/30 | 30.29 | 56.80% | 54.71% | 2 | 5 |
-| 15 | `TSSVM-MOABB` | EEG Classical | 30/30 | 30.57 | 56.15% | 53.92% | 1 | 2 |
+| 1 | `HC2` | General TSML | 90/90 | 14.07 | 56.36% | 53.75% | 5 | 23 |
+| 2 | `Arsenal` | General TSML | 90/90 | 16.50 | 55.88% | 52.55% | 2 | 16 |
+| 3 | `REVE-FT` | EEG Foundation | 90/90 | 18.99 | 55.16% | 54.04% | 11 | 18 |
+| 4 | `DrCIF` | General TSML | 90/90 | 19.08 | 54.33% | 50.30% | 2 | 11 |
+| 5 | `STC` | General TSML | 90/90 | 20.50 | 54.33% | 50.91% | 1 | 10 |
+| 6 | `QUANT` | General TSML | 90/90 | 22.37 | 53.97% | 49.96% | 1 | 7 |
+| 7 | `RDST` | General TSML | 90/90 | 23.22 | 53.44% | 50.09% | 2 | 8 |
+| 8 | `MRHydra` | General TSML | 90/90 | 24.13 | 53.27% | 50.56% | 4 | 6 |
+| 9 | `RotationForest` | Tabular | 80/90 | 26.60 | 51.68% | 47.89% | 4 | 7 |
+| 10 | `EEGNeX-NB` | EEG Supervised DL | 90/90 | 26.80 | 51.47% | 51.79% | 5 | 9 |
+| 11 | `TSSVM-MOABB` | EEG Classical | 90/90 | 26.85 | 52.68% | 48.76% | 1 | 4 |
+| 12 | `EEGInceptionMI-NB` | EEG Supervised DL | 90/90 | 27.36 | 51.91% | 51.09% | 1 | 5 |
+| 13 | `LaBraM-FT` | EEG Foundation | 90/90 | 28.72 | 51.62% | 51.18% | 0 | 7 |
+| 14 | `DE-LR` | EEG Classical | 90/90 | 28.96 | 51.23% | 48.78% | 0 | 6 |
+| 15 | `TSception-NB` | EEG Supervised DL | 90/90 | 29.55 | 50.97% | 50.63% | 1 | 3 |
+| 16 | `CoSpectraLR-NB` | EEG Classical | 90/90 | 29.87 | 51.20% | 49.46% | 1 | 5 |
+| 17 | `DLCSP-shLDA-MOABB` | EEG Classical | 90/90 | 30.03 | 51.84% | 47.54% | 1 | 2 |
+| 18 | `DE-SVM` | EEG Classical | 90/90 | 30.04 | 51.30% | 47.57% | 1 | 6 |
+| 19 | `TSLR-MOABB` | EEG Classical | 90/90 | 30.08 | 51.40% | 48.86% | 1 | 3 |
+| 20 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | 88/90 | 30.25 | 50.46% | 47.07% | 0 | 3 |
+| 21 | `TSEN-MOABB` | EEG Classical | 90/90 | 30.76 | 51.27% | 48.78% | 1 | 3 |
+| 22 | `TSLR-NB` | EEG Classical | 90/90 | 31.38 | 50.21% | 48.08% | 0 | 3 |
+| 23 | `CSP-SVM-MOABB` | EEG Classical | 90/90 | 31.50 | 52.20% | 48.34% | 2 | 5 |
+| 24 | `XdawnTSLR-NB` | EEG Classical | 90/90 | 31.59 | 49.63% | 48.83% | 0 | 5 |
+| 25 | `CSP-LDA-MOABB` | EEG Classical | 90/90 | 31.71 | 51.49% | 47.32% | 1 | 4 |
+| 26 | `TMSANet-NB` | EEG Supervised DL | 90/90 | 31.86 | 50.22% | 50.52% | 0 | 3 |
+| 27 | `LUNA-FT` | EEG Foundation | 90/90 | 32.03 | 49.60% | 49.25% | 0 | 6 |
+| 28 | `SPARCNet-NB` | EEG Supervised DL | 90/90 | 32.05 | 49.46% | 49.10% | 0 | 1 |
+| 29 | `EEGSimpleConv-NB` | EEG Supervised DL | 89/90 | 32.07 | 50.47% | 49.22% | 1 | 2 |
+| 30 | `BrainModule-NB` | EEG Supervised DL | 90/90 | 32.58 | 50.20% | 49.41% | 0 | 5 |
+| 31 | `Catch22` | General TSML | 88/90 | 32.65 | 49.94% | 45.66% | 0 | 4 |
+| 32 | `EEGConformer-NB` | EEG Supervised DL | 87/90 | 32.96 | 49.65% | 49.89% | 1 | 2 |
+| 33 | `TCFormer-NB` | EEG Supervised DL | 90/90 | 33.50 | 49.92% | 49.24% | 1 | 3 |
+| 34 | `FBCSP-SVM-MOABB` | EEG Classical | 90/90 | 33.63 | 50.58% | 46.78% | 0 | 6 |
+| 35 | `Deep4Net-NB` | EEG Supervised DL | 88/90 | 34.19 | 48.91% | 48.91% | 0 | 6 |
+| 36 | `CTNet-NB` | EEG Supervised DL | 88/90 | 34.43 | 49.71% | 49.27% | 0 | 0 |
+| 37 | `FgMDM-MOABB` | EEG Classical | 90/90 | 35.01 | 49.35% | 47.50% | 0 | 2 |
+| 38 | `ShallowFBCSPNet-NB` | EEG Supervised DL | 88/90 | 36.00 | 48.15% | 47.68% | 0 | 1 |
+| 39 | `CBraMod-FT` | EEG Foundation | 90/90 | 36.79 | 48.54% | 48.34% | 1 | 2 |
+| 40 | `LogVar-SVM-MOABB` | EEG Classical | 89/90 | 36.98 | 48.69% | 45.05% | 0 | 0 |
+| 41 | `LogVar-LDA-MOABB` | EEG Classical | 90/90 | 37.39 | 48.16% | 45.48% | 0 | 0 |
+| 42 | `LITETime-MV` | General TSML | 76/90 | 37.47 | 48.49% | 46.36% | 1 | 3 |
+| 43 | `EEGInceptionERP-NB` | EEG Supervised DL | 90/90 | 38.05 | 47.73% | 48.31% | 0 | 2 |
+| 44 | `EEGNet-NB` | EEG Supervised DL | 87/90 | 38.17 | 47.90% | 48.38% | 0 | 0 |
+| 45 | `CNN` | General TSML | 83/90 | 38.23 | 47.95% | 44.51% | 0 | 2 |
+| 46 | `InceptionTime` | General TSML | 90/90 | 39.15 | 47.58% | 45.62% | 2 | 4 |
+| 47 | `SVM` | Tabular | 86/90 | 39.23 | 47.04% | 42.89% | 0 | 2 |
+| 48 | `EEGPT-FT` | EEG Foundation | 90/90 | 39.63 | 47.08% | 46.12% | 1 | 4 |
+| 49 | `MDM-MOABB` | EEG Classical | 90/90 | 39.93 | 48.04% | 46.94% | 1 | 3 |
+| 50 | `AttentionBaseNet-NB` | EEG Supervised DL | 90/90 | 40.27 | 47.49% | 47.58% | 0 | 0 |
+| 51 | `ERPCov-MDM-MOABB` | EEG Classical | 90/90 | 40.82 | 47.77% | 46.90% | 0 | 3 |
+| 52 | `ATCNet-NB` | EEG Supervised DL | 90/90 | 41.02 | 47.53% | 47.32% | 0 | 0 |
+| 53 | `RandomForest` | Tabular | 86/90 | 41.10 | 45.96% | 43.20% | 0 | 1 |
+| 54 | `BIOT-FT` | EEG Foundation | 90/90 | 41.37 | 47.48% | 46.78% | 1 | 4 |
+| 55 | `MSCFormer-NB` | EEG Supervised DL | 90/90 | 41.95 | 46.28% | 46.74% | 0 | 0 |
+| 56 | `XdawnCov-MDM-MOABB` | EEG Classical | 89/90 | 42.17 | 47.51% | 46.63% | 2 | 2 |
+| 57 | `LogisticRegression` | Tabular | 86/90 | 42.56 | 45.85% | 44.24% | 1 | 1 |
+| 58 | `RiemannianKNN-OAS-BP140` | EEG Classical | 90/90 | 43.27 | 46.61% | 45.01% | 1 | 2 |
+| 59 | `EEGITNet-NB` | EEG Supervised DL | 90/90 | 43.50 | 45.30% | 46.80% | 0 | 3 |
+| 60 | `BDTCN-NB` | EEG Supervised DL | 90/90 | 43.99 | 45.28% | 45.33% | 0 | 2 |
+| 61 | `GCNsNet-NB` | EEG Supervised DL | 90/90 | 44.08 | 46.13% | 45.49% | 0 | 0 |
+| 62 | `MSVTNet-NB` | EEG Supervised DL | 90/90 | 45.31 | 45.66% | 46.33% | 0 | 0 |
+| 63 | `EEGMiner-NB` | EEG Supervised DL | 90/90 | 46.79 | 44.49% | 44.69% | 0 | 0 |
+| 64 | `xDAWN-LDA-MOABB` | EEG Classical | 90/90 | 47.55 | 44.44% | 42.32% | 0 | 1 |
+| 65 | `EEGTCNet-NB` | EEG Supervised DL | 77/90 | 48.83 | 44.09% | 43.89% | 0 | 0 |
+| 66 | `TRCA-BP640` | EEG Classical | 90/90 | 49.68 | 42.40% | 42.46% | 0 | 0 |
+| 67 | `SyncNet-NB` | EEG Supervised DL | 90/90 | 50.43 | 43.20% | 42.55% | 0 | 0 |
+| 68 | `FBTRCA` | EEG Classical | 90/90 | 51.75 | 42.20% | 42.27% | 2 | 2 |
+| 69 | `TemplateCCA-BP640` | EEG Classical | 90/90 | 53.63 | 41.12% | 42.07% | 0 | 1 |
 
-#### Clinical (30 problems; 12 common; 70 classifiers &ge;24/30)
-
-| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
-|---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `Arsenal` | General TSML | 30/30 | 20.29 | 61.67% | 56.47% | 0 | 3 |
-| 2 | `EEGInceptionMI-NB` | EEG Supervised DL | 30/30 | 21.58 | 61.32% | 56.94% | 0 | 1 |
-| 3 | `HC2` | General TSML | 30/30 | 21.88 | 59.94% | 56.49% | 0 | 2 |
-| 4 | `DE-SVM` | EEG Classical | 30/30 | 24.46 | 60.04% | 56.17% | 0 | 4 |
-| 5 | `AUG-TANG-SVM-MOABB` | EEG Classical | 24/30 | 24.96 | 59.75% | 53.90% | 1 | 3 |
-| 6 | `TSSVM-MOABB` | EEG Classical | 30/30 | 25.12 | 58.67% | 53.12% | 0 | 1 |
-| 7 | `CTNet-NB` | EEG Supervised DL | 30/30 | 25.17 | 58.91% | 57.30% | 0 | 0 |
-| 8 | `MRHydra` | General TSML | 30/30 | 25.25 | 59.38% | 54.97% | 1 | 2 |
-| 9 | `TSLR-NB` | EEG Classical | 30/30 | 26.12 | 59.86% | 55.83% | 0 | 0 |
-| 10 | `STC` | General TSML | 30/30 | 26.79 | 59.89% | 56.18% | 1 | 2 |
-| 11 | `QUANT` | General TSML | 30/30 | 28.75 | 57.58% | 52.74% | 0 | 2 |
-| 12 | `ATCNet-NB` | EEG Supervised DL | 30/30 | 29.21 | 59.94% | 59.18% | 0 | 0 |
-| 13 | `MSVTNet-NB` | EEG Supervised DL | 30/30 | 29.46 | 58.20% | 60.10% | 0 | 0 |
-| 14 | `TSception-NB` | EEG Supervised DL | 30/30 | 29.50 | 57.74% | 56.00% | 1 | 1 |
-| 15 | `Catch22` | General TSML | 29/30 | 29.58 | 58.01% | 52.76% | 0 | 0 |
-
-#### Cognitive (30 problems; 14 common; 78 classifiers &ge;24/30)
-
-| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
-|---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `REVE-FT` | EEG Foundation | 30/30 | 13.96 | 50.76% | 49.82% | 1 | 3 |
-| 2 | `DrCIF` | General TSML | 30/30 | 16.75 | 50.68% | 45.58% | 0 | 2 |
-| 3 | `HC2` | General TSML | 30/30 | 17.39 | 51.13% | 47.91% | 3 | 5 |
-| 4 | `FreshPRINCE` | General TSML | 27/30 | 19.86 | 49.81% | 45.42% | 0 | 2 |
-| 5 | `Arsenal` | General TSML | 30/30 | 20.54 | 50.32% | 46.21% | 0 | 4 |
-| 6 | `STC` | General TSML | 30/30 | 21.07 | 49.26% | 45.10% | 0 | 3 |
-| 7 | `QUANT` | General TSML | 30/30 | 21.64 | 49.86% | 45.05% | 1 | 2 |
-| 8 | `RotationForest` | Tabular | 29/30 | 21.75 | 48.88% | 43.80% | 1 | 2 |
-| 9 | `RDST` | General TSML | 30/30 | 22.75 | 49.42% | 45.78% | 0 | 1 |
-| 10 | `LaBraM-FT` | EEG Foundation | 30/30 | 24.82 | 48.19% | 48.71% | 0 | 3 |
-| 11 | `DE-LR` | EEG Classical | 30/30 | 27.25 | 49.13% | 44.95% | 0 | 3 |
-| 12 | `TSception-NB` | EEG Supervised DL | 30/30 | 27.71 | 45.85% | 46.44% | 0 | 0 |
-| 13 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 28.00 | 45.86% | 46.62% | 2 | 3 |
-| 14 | `TIDNet-NB` | EEG Supervised DL | 27/30 | 28.29 | 46.06% | 45.84% | 0 | 0 |
-| 15 | `CBraMod-FT` | EEG Foundation | 30/30 | 28.39 | 47.41% | 46.62% | 0 | 1 |
-
-#### All Scalp EEG (115 problems; 55 common; 73 classifiers &ge;92/114 evaluated)
-
-| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
-|---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | 112/115 | 13.47 | 58.70% | 55.02% | 6 | 25 |
-| 2 | `Arsenal` | General TSML | 114/115 | 15.51 | 58.04% | 53.73% | 2 | 20 |
-| 3 | `DrCIF` | General TSML | 113/115 | 19.15 | 56.57% | 51.67% | 2 | 9 |
-| 4 | `STC` | General TSML | 112/115 | 21.05 | 56.81% | 52.44% | 1 | 10 |
-| 5 | `QUANT` | General TSML | 114/115 | 23.07 | 56.11% | 51.26% | 0 | 7 |
-| 6 | `RDST` | General TSML | 113/115 | 24.33 | 55.67% | 51.29% | 2 | 7 |
-| 7 | `MRHydra` | General TSML | 113/115 | 25.88 | 54.99% | 51.69% | 3 | 4 |
-| 8 | `RotationForest` | Tabular | 100/115 | 25.98 | 54.84% | 49.98% | 3 | 6 |
-| 9 | `EEGNeX-NB` | EEG Supervised DL | 113/115 | 27.96 | 52.78% | 53.81% | 6 | 11 |
-| 10 | `TSSVM-MOABB` | EEG Classical | 113/115 | 28.04 | 54.23% | 49.38% | 2 | 3 |
-| 11 | `EEGInceptionMI-NB` | EEG Supervised DL | 113/115 | 28.38 | 54.46% | 53.91% | 1 | 5 |
-| 12 | `DLCSP-shLDA-MOABB` | EEG Classical | 114/115 | 29.38 | 53.81% | 48.79% | 1 | 2 |
-| 13 | `LaBraM-FT` | EEG Foundation | 104/115 | 29.71 | 55.25% | 55.04% | 0 | 8 |
-| 14 | `TIDNet-NB` | EEG Supervised DL | 94/115 | 29.96 | 51.88% | 52.19% | 0 | 2 |
-| 15 | `DE-LR` | EEG Classical | 114/115 | 30.23 | 53.24% | 49.43% | 0 | 6 |
-
-#### BCI (All) (54 problems; 30 common; 74 classifiers &ge;43/53 evaluated)
+#### Motor Imagery (30 problems; 21 common; 81 classifiers &ge;24/30)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | 51/54 | 12.15 | 57.82% | 56.93% | 2 | 13 |
-| 2 | `Arsenal` | General TSML | 53/54 | 15.40 | 56.35% | 55.45% | 1 | 8 |
-| 3 | `DrCIF` | General TSML | 52/54 | 16.98 | 56.35% | 54.57% | 1 | 6 |
-| 4 | `STC` | General TSML | 51/54 | 19.58 | 56.14% | 54.61% | 0 | 4 |
-| 5 | `QUANT` | General TSML | 53/54 | 21.60 | 55.25% | 53.56% | 0 | 4 |
-| 6 | `RotationForest` | Tabular | 45/54 | 22.07 | 55.90% | 54.25% | 2 | 4 |
-| 7 | `RDST` | General TSML | 52/54 | 22.85 | 54.38% | 53.00% | 2 | 5 |
-| 8 | `MRHydra` | General TSML | 52/54 | 23.33 | 53.75% | 52.96% | 2 | 2 |
-| 9 | `EEGNeX-NB` | EEG Supervised DL | 53/54 | 24.98 | 53.48% | 53.40% | 5 | 9 |
-| 10 | `TIDNet-NB` | EEG Supervised DL | 51/54 | 26.27 | 52.27% | 52.54% | 0 | 1 |
-| 11 | `XdawnTSLR-NB` | EEG Classical | 53/54 | 27.23 | 52.21% | 51.81% | 1 | 3 |
-| 12 | `LaBraM-FT` | EEG Foundation | 43/54 | 27.35 | 56.47% | 56.32% | 0 | 5 |
-| 13 | `TSception-NB` | EEG Supervised DL | 45/54 | 28.70 | 52.16% | 52.17% | 0 | 3 |
-| 14 | `EEGInceptionMI-NB` | EEG Supervised DL | 53/54 | 28.73 | 53.77% | 54.20% | 0 | 2 |
-| 15 | `TSLR-MOABB` | EEG Classical | 53/54 | 29.07 | 51.51% | 50.65% | 0 | 4 |
+| 1 | `REVE-FT` | EEG Foundation | 30/30 | 14.43 | 62.06% | 62.06% | 7 | 11 |
+| 2 | `HC2` | General TSML | 30/30 | 15.10 | 60.73% | 59.57% | 0 | 7 |
+| 3 | `DrCIF` | General TSML | 30/30 | 18.93 | 59.96% | 57.57% | 1 | 6 |
+| 4 | `Arsenal` | General TSML | 30/30 | 19.05 | 59.57% | 58.37% | 0 | 4 |
+| 5 | `STC` | General TSML | 30/30 | 24.55 | 58.39% | 56.31% | 0 | 2 |
+| 6 | `QUANT` | General TSML | 30/30 | 24.71 | 58.80% | 56.52% | 0 | 2 |
+| 7 | `RDST` | General TSML | 30/30 | 24.98 | 57.61% | 55.71% | 2 | 3 |
+| 8 | `MRHydra` | General TSML | 30/30 | 26.31 | 57.04% | 56.02% | 1 | 2 |
+| 9 | `RotationForest` | Tabular | 26/30 | 26.79 | 57.34% | 55.10% | 2 | 3 |
+| 10 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 27.55 | 56.70% | 56.40% | 2 | 5 |
+| 11 | `TSLR-MOABB` | EEG Classical | 30/30 | 28.26 | 56.29% | 55.19% | 0 | 1 |
+| 12 | `TSEN-MOABB` | EEG Classical | 30/30 | 29.17 | 56.22% | 55.04% | 0 | 2 |
+| 13 | `LaBraM-FT` | EEG Foundation | 30/30 | 29.55 | 56.54% | 56.19% | 0 | 2 |
+| 14 | `AUG-TANG-SVM-MOABB` | EEG Classical | 25/30 | 29.95 | 56.80% | 54.71% | 2 | 5 |
+| 15 | `TSSVM-MOABB` | EEG Classical | 30/30 | 30.19 | 56.15% | 53.92% | 1 | 2 |
 
-#### Motor Execution (6 problems; 4 common; 75 classifiers &ge;5/6)
+#### Clinical (30 problems; 12 common; 69 classifiers &ge;24/30)
+
+| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | `Arsenal` | General TSML | 30/30 | 20.12 | 61.67% | 56.47% | 0 | 3 |
+| 2 | `EEGInceptionMI-NB` | EEG Supervised DL | 30/30 | 21.08 | 61.32% | 56.94% | 0 | 1 |
+| 3 | `HC2` | General TSML | 30/30 | 21.62 | 59.94% | 56.49% | 0 | 2 |
+| 4 | `DE-SVM` | EEG Classical | 30/30 | 24.08 | 60.04% | 56.17% | 0 | 4 |
+| 5 | `AUG-TANG-SVM-MOABB` | EEG Classical | 24/30 | 24.54 | 59.75% | 53.90% | 1 | 3 |
+| 6 | `TSSVM-MOABB` | EEG Classical | 30/30 | 24.67 | 58.67% | 53.12% | 0 | 1 |
+| 7 | `CTNet-NB` | EEG Supervised DL | 30/30 | 24.83 | 58.91% | 57.30% | 0 | 0 |
+| 8 | `MRHydra` | General TSML | 30/30 | 24.88 | 59.38% | 54.97% | 1 | 2 |
+| 9 | `TSLR-NB` | EEG Classical | 30/30 | 25.54 | 59.86% | 55.83% | 0 | 1 |
+| 10 | `STC` | General TSML | 30/30 | 26.62 | 59.89% | 56.18% | 1 | 2 |
+| 11 | `QUANT` | General TSML | 30/30 | 28.25 | 57.58% | 52.74% | 0 | 2 |
+| 12 | `ATCNet-NB` | EEG Supervised DL | 30/30 | 28.79 | 59.94% | 59.18% | 0 | 0 |
+| 13 | `EEGSimpleConv-NB` | EEG Supervised DL | 29/30 | 29.04 | 58.14% | 55.44% | 0 | 1 |
+| 14 | `TSception-NB` | EEG Supervised DL | 30/30 | 29.04 | 57.74% | 56.00% | 1 | 1 |
+| 15 | `MSVTNet-NB` | EEG Supervised DL | 30/30 | 29.12 | 58.20% | 60.10% | 0 | 0 |
+
+#### Cognitive (30 problems; 17 common; 77 classifiers &ge;24/30)
+
+| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | `HC2` | General TSML | 30/30 | 14.56 | 52.41% | 49.07% | 4 | 8 |
+| 2 | `REVE-FT` | EEG Foundation | 30/30 | 14.74 | 51.01% | 50.50% | 2 | 4 |
+| 3 | `DrCIF` | General TSML | 30/30 | 14.97 | 51.59% | 45.75% | 0 | 3 |
+| 4 | `Arsenal` | General TSML | 30/30 | 17.47 | 51.53% | 47.13% | 1 | 6 |
+| 5 | `STC` | General TSML | 30/30 | 18.24 | 50.61% | 46.05% | 0 | 5 |
+| 6 | `RDST` | General TSML | 30/30 | 19.74 | 50.77% | 46.93% | 0 | 3 |
+| 7 | `FreshPRINCE` | General TSML | 27/30 | 20.15 | 50.78% | 45.73% | 0 | 3 |
+| 8 | `RotationForest` | Tabular | 29/30 | 20.76 | 49.78% | 44.03% | 1 | 2 |
+| 9 | `QUANT` | General TSML | 30/30 | 21.24 | 50.70% | 45.06% | 1 | 2 |
+| 10 | `DE-LR` | EEG Classical | 30/30 | 26.91 | 49.21% | 45.08% | 0 | 3 |
+| 11 | `Catch22` | General TSML | 30/30 | 27.35 | 49.30% | 42.73% | 0 | 3 |
+| 12 | `EEGNeX-NB` | EEG Supervised DL | 30/30 | 27.94 | 46.58% | 47.09% | 2 | 3 |
+| 13 | `LaBraM-FT` | EEG Foundation | 30/30 | 28.88 | 48.00% | 48.83% | 0 | 3 |
+| 14 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | 29/30 | 29.12 | 48.75% | 43.30% | 0 | 1 |
+| 15 | `MRHydra` | General TSML | 30/30 | 29.50 | 48.35% | 45.39% | 0 | 1 |
+
+#### All Scalp EEG (115 problems; 58 common; 72 classifiers &ge;92/114 evaluated)
+
+| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | `HC2` | General TSML | 112/115 | 12.82 | 58.47% | 54.78% | 6 | 28 |
+| 2 | `Arsenal` | General TSML | 114/115 | 14.95 | 57.61% | 53.23% | 3 | 21 |
+| 3 | `DrCIF` | General TSML | 113/115 | 18.18 | 56.47% | 51.35% | 2 | 11 |
+| 4 | `STC` | General TSML | 112/115 | 20.03 | 56.53% | 52.06% | 2 | 12 |
+| 5 | `QUANT` | General TSML | 114/115 | 22.50 | 55.98% | 50.90% | 0 | 8 |
+| 6 | `RDST` | General TSML | 113/115 | 23.46 | 55.29% | 50.89% | 2 | 8 |
+| 7 | `RotationForest` | Tabular | 100/115 | 24.99 | 54.57% | 49.51% | 3 | 7 |
+| 8 | `MRHydra` | General TSML | 113/115 | 25.18 | 54.69% | 51.26% | 3 | 4 |
+| 9 | `TSSVM-MOABB` | EEG Classical | 113/115 | 26.77 | 54.04% | 48.96% | 2 | 4 |
+| 10 | `EEGNeX-NB` | EEG Supervised DL | 113/115 | 27.41 | 52.30% | 53.25% | 6 | 11 |
+| 11 | `EEGInceptionMI-NB` | EEG Supervised DL | 113/115 | 29.01 | 53.83% | 53.28% | 1 | 5 |
+| 12 | `DLCSP-shLDA-MOABB` | EEG Classical | 114/115 | 29.53 | 53.33% | 48.04% | 1 | 2 |
+| 13 | `DE-LR` | EEG Classical | 114/115 | 29.84 | 52.60% | 48.79% | 0 | 6 |
+| 14 | `LaBraM-FT` | EEG Foundation | 104/115 | 30.26 | 54.48% | 54.39% | 0 | 8 |
+| 15 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | 110/115 | 30.34 | 53.26% | 48.60% | 0 | 2 |
+
+#### BCI (All) (54 problems; 31 common; 73 classifiers &ge;43/53 evaluated)
+
+| # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | `HC2` | General TSML | 51/54 | 11.87 | 57.26% | 56.41% | 2 | 14 |
+| 2 | `Arsenal` | General TSML | 53/54 | 15.27 | 55.45% | 54.58% | 1 | 8 |
+| 3 | `DrCIF` | General TSML | 52/54 | 16.37 | 56.02% | 54.29% | 1 | 7 |
+| 4 | `STC` | General TSML | 51/54 | 19.11 | 55.35% | 53.86% | 0 | 4 |
+| 5 | `QUANT` | General TSML | 53/54 | 20.82 | 54.95% | 53.31% | 0 | 5 |
+| 6 | `RotationForest` | Tabular | 45/54 | 21.42 | 55.14% | 53.55% | 2 | 4 |
+| 7 | `RDST` | General TSML | 52/54 | 22.48 | 53.48% | 52.14% | 2 | 5 |
+| 8 | `MRHydra` | General TSML | 52/54 | 22.81 | 53.05% | 52.29% | 2 | 2 |
+| 9 | `EEGNeX-NB` | EEG Supervised DL | 53/54 | 24.94 | 52.46% | 52.38% | 5 | 9 |
+| 10 | `TIDNet-NB` | EEG Supervised DL | 51/54 | 27.35 | 51.20% | 51.46% | 0 | 1 |
+| 11 | `LaBraM-FT` | EEG Foundation | 43/54 | 27.53 | 55.31% | 55.17% | 0 | 5 |
+| 12 | `TSSVM-MOABB` | EEG Classical | 52/54 | 28.00 | 50.88% | 49.28% | 2 | 3 |
+| 13 | `XdawnTSLR-NB` | EEG Classical | 53/54 | 28.24 | 51.14% | 50.76% | 1 | 3 |
+| 14 | `TSLR-MOABB` | EEG Classical | 53/54 | 28.45 | 50.67% | 49.83% | 0 | 4 |
+| 15 | `TSception-NB` | EEG Supervised DL | 45/54 | 28.69 | 51.16% | 51.16% | 0 | 3 |
+
+#### Motor Execution (6 problems; 4 common; 74 classifiers &ge;5/6)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
 | 1 | `HC2` | General TSML | 6/6 | 9.25 | 72.05% | 72.05% | 0 | 2 |
 | 2 | `Arsenal` | General TSML | 6/6 | 10.50 | 70.20% | 70.28% | 0 | 1 |
 | 3 | `TCFormer-NB` | EEG Supervised DL | 6/6 | 11.50 | 70.19% | 70.25% | 2 | 2 |
-| 4 | `EEGNeX-NB` | EEG Supervised DL | 6/6 | 12.00 | 71.65% | 71.71% | 1 | 3 |
+| 4 | `EEGNeX-NB` | EEG Supervised DL | 6/6 | 11.75 | 71.65% | 71.71% | 1 | 3 |
 | 5 | `TIDNet-NB` | EEG Supervised DL | 6/6 | 13.75 | 69.94% | 69.94% | 0 | 1 |
 | 6 | `TSception-NB` | EEG Supervised DL | 5/6 | 14.12 | 69.39% | 69.48% | 0 | 1 |
 | 7 | `SPARCNet-NB` | EEG Supervised DL | 6/6 | 15.88 | 68.14% | 68.29% | 0 | 0 |
 | 8 | `RotationForest` | Tabular | 5/6 | 16.75 | 68.78% | 68.87% | 0 | 1 |
 | 9 | `STC` | General TSML | 6/6 | 17.00 | 67.90% | 67.98% | 0 | 0 |
 | 10 | `Deep4Net-NB` | EEG Supervised DL | 6/6 | 18.00 | 68.22% | 68.28% | 0 | 0 |
-| 11 | `CTNet-NB` | EEG Supervised DL | 6/6 | 19.75 | 67.17% | 67.21% | 0 | 1 |
+| 11 | `CTNet-NB` | EEG Supervised DL | 6/6 | 19.50 | 67.17% | 67.21% | 0 | 1 |
 | 12 | `DrCIF` | General TSML | 6/6 | 20.00 | 66.58% | 66.53% | 0 | 0 |
-| 13 | `EEGInceptionMI-NB` | EEG Supervised DL | 6/6 | 20.38 | 66.46% | 66.32% | 0 | 1 |
-| 14 | `EEGConformer-NB` | EEG Supervised DL | 6/6 | 20.75 | 66.54% | 66.58% | 0 | 2 |
+| 13 | `EEGConformer-NB` | EEG Supervised DL | 6/6 | 20.25 | 66.54% | 66.58% | 0 | 2 |
+| 14 | `EEGInceptionMI-NB` | EEG Supervised DL | 6/6 | 20.38 | 66.46% | 66.32% | 0 | 1 |
 | 15 | `FBMSNet-NB` | EEG Supervised DL | 6/6 | 21.12 | 65.73% | 65.63% | 0 | 0 |
 
 #### ERP / P300 (8 problems; 7 common; 67 classifiers &ge;7/8)
@@ -398,25 +397,25 @@ leaderboard(
 | 14 | `DLCSP-shLDA-MOABB` | EEG Classical | 8/8 | 18.14 | 75.99% | 51.18% | 1 | 0 |
 | 15 | `TSLR-MOABB` | EEG Classical | 8/8 | 18.93 | 75.71% | 52.30% | 1 | 0 |
 
-#### VEP / SSVEP (6 problems; 3 common; 74 classifiers &ge;4/5 evaluated)
+#### VEP / SSVEP (6 problems; 3 common; 73 classifiers &ge;4/5 evaluated)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
 | 1 | `STC` | General TSML | 4/6 | 9.33 | 38.32% | 37.42% | 0 | 1 |
 | 2 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | 5/6 | 12.50 | 55.28% | 54.58% | 0 | 0 |
 | 3 | `RDST` | General TSML | 5/6 | 13.00 | 31.64% | 31.01% | 0 | 0 |
-| 4 | `HC2` | General TSML | 4/6 | 13.33 | 31.92% | 31.15% | 0 | 1 |
-| 5 | `DrCIF` | General TSML | 5/6 | 13.33 | 31.59% | 30.50% | 0 | 0 |
-| 6 | `AUG-TANG-SVM-MOABB` | EEG Classical | 4/6 | 13.67 | 43.89% | 43.12% | 0 | 1 |
+| 4 | `AUG-TANG-SVM-MOABB` | EEG Classical | 4/6 | 13.33 | 43.89% | 43.12% | 0 | 1 |
+| 5 | `HC2` | General TSML | 4/6 | 13.33 | 31.92% | 31.15% | 0 | 1 |
+| 6 | `DrCIF` | General TSML | 5/6 | 13.33 | 31.59% | 30.50% | 0 | 0 |
 | 7 | `MRHydra` | General TSML | 5/6 | 13.83 | 30.83% | 30.27% | 0 | 0 |
 | 8 | `QUANT` | General TSML | 5/6 | 14.00 | 30.33% | 29.36% | 0 | 0 |
 | 9 | `XdawnCov-MDM-MOABB` | EEG Classical | 5/6 | 14.83 | 53.90% | 53.80% | 0 | 1 |
 | 10 | `xDAWN-LDA-MOABB` | EEG Classical | 4/6 | 15.50 | 47.87% | 47.63% | 0 | 0 |
 | 11 | `Arsenal` | General TSML | 5/6 | 17.00 | 28.58% | 27.95% | 0 | 1 |
-| 12 | `FBCSP-SVM-MOABB` | EEG Classical | 5/6 | 18.33 | 32.35% | 31.01% | 0 | 0 |
+| 12 | `FBCSP-SVM-MOABB` | EEG Classical | 5/6 | 18.17 | 32.35% | 31.01% | 0 | 0 |
 | 13 | `TemplateCCA-BP640` | EEG Classical | 5/6 | 19.00 | 50.29% | 50.29% | 0 | 1 |
-| 14 | `ERPCov-MDM-MOABB` | EEG Classical | 4/6 | 19.33 | 49.87% | 49.82% | 0 | 1 |
-| 15 | `FBTRCA` | EEG Classical | 5/6 | 19.83 | 63.75% | 63.74% | 1 | 2 |
+| 14 | `ERPCov-MDM-MOABB` | EEG Classical | 4/6 | 19.17 | 49.87% | 49.82% | 0 | 1 |
+| 15 | `FBTRCA` | EEG Classical | 5/6 | 19.50 | 63.75% | 63.74% | 1 | 2 |
 
 #### Speech BCI (4 problems; 4 common; 75 classifiers &ge;4/4)
 
@@ -438,7 +437,7 @@ leaderboard(
 | 14 | `FBCNet-NB` | EEG Supervised DL | 4/4 | 29.50 | 24.90% | 24.77% | 0 | 0 |
 | 15 | `TemplateCCA-BP640` | EEG Classical | 4/4 | 30.00 | 24.91% | 24.84% | 0 | 0 |
 
-#### Sleep Staging (1 problems; 1 common; 51 classifiers &ge;1/1)
+#### Sleep Staging (1 problems; 1 common; 50 classifiers &ge;1/1)
 
 | # | Classifier | Paradigm | Coverage | Mean Rank | Accuracy | Balanced Acc | Wins | Top-5 |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
