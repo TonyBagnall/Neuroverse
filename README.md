@@ -1,15 +1,17 @@
 # Neuroverse
 
-**Neuroverse** is an open benchmark and interactive leaderboard for electroencephalogram (EEG) time series classification. Its primary benchmark is a symmetric, 100% open-access **90-problem `30 / 30 / 30` split** (**30 Motor Imagery + 30 Clinical + 30 Cognitive** scalp EEG tasks), within an extended **115-problem open scalp EEG study** (`+ 24` Motor Execution, ERP/P300, VEP/SSVEP, and Speech BCI tasks, plus `1` Sleep staging task; `133` registered datasets in total). A curated **16-classifier Headline Leaderboard** ([`docs/primary-16-classifiers.md`](docs/primary-16-classifiers.md)) compares four leading representatives from each major modelling paradigm (**4 General TSML**: `HC2`, `Arsenal`, `STC`, `DrCIF`; **4 EEG Classical**: `CoSpectraLR-NB`, `XdawnTSLR-NB`, `TSLR-NB`, `DE-LR`; **4 EEG Deep Learning**: `EEGNeX-NB`, `TMSANet-NB`, `TCFormer-NB`, `GCNsNet-NB`; **4 Fine-Tuned EEG Foundation Models**: `LaBraM-FT`, `CBraMod-FT`, `REVE-FT`, `LUNA-FT`), with the **full 86-classifier Expanded Leaderboard** directly below (across **118 total configurations** including band-pass, covariance-shrinkage, frozen-probe, and random-weight controls).
+**Neuroverse** is an open benchmark and interactive leaderboard for electroencephalogram (EEG) time series classification. Its primary benchmark contains **90 public problems** across motor imagery, clinical EEG and cognitive EEG, with 30 in each group. The extended study covers 115 scalp EEG problems, and the archive registers 133 datasets. The [16 headline classifiers](docs/primary-16-classifiers.md) are the four from each family in the JNE bake-off. The general time series classifiers are HC2, Arsenal, STC and MR-Hydra. The expanded leaderboard also includes DrCIF, which contributes to HC2.
 
 <p align="center">
-  <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/leaderboard.html"><strong>Algorithm Leaderboard</strong></a>
+  <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/index.html"><strong>Benchmark website</strong></a>
   &middot;
-  <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/matrix.html"><strong>Overall Score Matrix (90 / 115 &times; 86)</strong></a>
+  <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/matrix.html"><strong>Overall Score Matrix (90 / 115 &times; 85)</strong></a>
   &middot;
   <a href="https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/datasets.html"><strong>Problem Explorer</strong></a>
   &middot;
   <a href="docs/core-90-datasets.md"><strong>Core 90 Table</strong></a>
+  &middot;
+  <a href="results/neuroverse/paper-core90.csv"><strong>Paper Results</strong></a>
   &middot;
   <a href="docs/cognitive-30-results.md"><strong>Cognitive 30 Results</strong></a>
   &middot;
@@ -41,122 +43,125 @@ This repository stands alone (no dependency on the `multiverse` package) while s
 
 | # | Classifier | Paradigm | Family | Cov. | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | Hybrid | 89/90 | **5.66** | **53.71%** | 51.64% | **0.6579** | **0.924** | 11 |
-| 2 | `Arsenal` | General TSML | ConvolutionBased | 90/90 | 6.02 | 53.56% | 50.50% | 0.6412 | 4.290 | 4 |
-| 3 | `REVE-FT` | EEG Foundation | DeepLearning | 90/90 | 6.07 | 51.90% | **51.75%** | 0.6480 | 1.145 | 18 |
-| 4 | `STC` | General TSML | ShapeletBased | 89/90 | 6.84 | 52.68% | 49.46% | 0.6395 | 0.954 | 6 |
-| 5 | `DrCIF` | General TSML | IntervalBased | 89/90 | 7.14 | 51.04% | 47.92% | 0.6235 | 0.987 | 8 |
-| 6 | `EEGNeX-NB` | EEG Supervised DL | DeepLearning | 90/90 | 7.69 | 49.86% | 49.94% | 0.6317 | 0.957 | 9 |
-| 7 | `LaBraM-FT` | EEG Foundation | DeepLearning | 90/90 | 8.46 | 49.05% | 49.60% | 0.6309 | 1.104 | 4 |
-| 8 | `CoSpectraLR-NB` | EEG Classical | FeatureBased | 90/90 | 8.83 | 49.29% | 47.54% | 0.5912 | 2.226 | 4 |
-| 9 | `LUNA-FT` | EEG Foundation | DeepLearning | 84/90 | 9.27 | 47.18% | 47.26% | 0.6078 | 1.006 | 2 |
-| 10 | `DE-LR` | EEG Classical | FeatureBased | 90/90 | 9.34 | 49.10% | 46.99% | 0.6034 | 1.592 | 8 |
-| 11 | `TCFormer-NB` | EEG Supervised DL | DeepLearning | 90/90 | 9.39 | 47.53% | 47.78% | 0.6144 | 0.963 | 3 |
-| 12 | `TSLR-NB` | EEG Classical | FeatureBased | 90/90 | 9.42 | 48.38% | 47.20% | 0.6039 | 1.271 | 6 |
-| 13 | `XdawnTSLR-NB` | EEG Classical | FeatureBased | 90/90 | 9.62 | 47.81% | 47.35% | 0.5989 | 1.036 | 3 |
-| 14 | `TMSANet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 10.14 | 46.38% | 47.42% | 0.6113 | 1.014 | 1 |
-| 15 | `CBraMod-FT` | EEG Foundation | DeepLearning | 90/90 | 10.37 | 46.04% | 46.42% | 0.5889 | 1.024 | 0 |
-| 16 | `GCNsNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 11.73 | 42.83% | 43.26% | 0.5520 | 1.063 | 3 |
+| 1 | `HC2` | General TSML | Hybrid | 90/90 | **5.38** | **54.95%** | **52.55%** | **0.6604** | **0.897** | 12 |
+| 2 | `Arsenal` | General TSML | ConvolutionBased | 90/90 | 5.79 | 54.69% | 51.30% | 0.6443 | 4.321 | 5 |
+| 3 | `REVE-FT` | EEG Foundation | DeepLearning | 90/90 | 6.18 | 52.83% | 52.32% | 0.6470 | 1.124 | 20 |
+| 4 | `STC` | General TSML | ShapeletBased | 90/90 | 6.81 | 53.63% | 50.09% | 0.6374 | 0.934 | 8 |
+| 5 | `EEGNeX-NB` | EEG Supervised DL | DeepLearning | 90/90 | 7.95 | 50.60% | 50.78% | 0.6332 | 0.933 | 10 |
+| 6 | `MRHydra` | General TSML | ConvolutionBased | 90/90 | 8.11 | 52.14% | 49.69% | 0.5821 | 17.249 | 8 |
+| 7 | `LaBraM-FT` | EEG Foundation | DeepLearning | 90/90 | 8.20 | 50.41% | 50.64% | 0.6355 | 1.076 | 4 |
+| 8 | `CoSpectraLR-NB` | EEG Classical | FeatureBased | 90/90 | 8.81 | 50.37% | 48.45% | 0.5949 | 2.205 | 4 |
+| 9 | `LUNA-FT` | EEG Foundation | DeepLearning | 90/90 | 9.28 | 48.08% | 48.23% | 0.6116 | 0.982 | 1 |
+| 10 | `TCFormer-NB` | EEG Supervised DL | DeepLearning | 90/90 | 9.40 | 48.41% | 48.58% | 0.6133 | 0.939 | 2 |
+| 11 | `TSLR-NB` | EEG Classical | FeatureBased | 90/90 | 9.41 | 49.41% | 47.85% | 0.6025 | 1.254 | 6 |
+| 12 | `DE-LR` | EEG Classical | FeatureBased | 90/90 | 9.42 | 50.04% | 47.73% | 0.6035 | 1.584 | 7 |
+| 13 | `XdawnTSLR-NB` | EEG Classical | FeatureBased | 90/90 | 9.56 | 48.83% | 48.27% | 0.6011 | 1.007 | 3 |
+| 14 | `TMSANet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 9.88 | 47.68% | 48.55% | 0.6141 | 0.985 | 2 |
+| 15 | `CBraMod-FT` | EEG Foundation | DeepLearning | 90/90 | 10.18 | 47.29% | 47.37% | 0.5931 | 1.004 | 1 |
+| 16 | `GCNsNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 11.65 | 44.14% | 44.39% | 0.5575 | 1.034 | 2 |
 
-*16 of 16 primary-study classifiers meet &ge;80% coverage (72/90 problems), evaluated strictly on their 83 shared completed problems (resample 0, ordered by mean accuracy rank).*
+*16 of 16 primary-study classifiers meet &ge;80% coverage (72/90 problems), evaluated strictly on their 90 shared completed problems (resample 0, ordered by mean accuracy rank).*
 
 #### 30 / 30 / 30 Core Benchmark & Extended BCI Summary
 
-| Benchmark Scope | Problems (Common) | #1 Headline | #2 Headline | #3 Headline | Best EEG-Specific (of 86) |
+| Benchmark Scope | Problems (Common) | #1 Headline | #2 Headline | #3 Headline | Best EEG-Specific (of 85) |
 |---|---:|---|---|---|---|
-| **Core 90 (30/30/30)** | 90 (83) | `HC2` (53.7%) | `Arsenal` (53.6%) | `REVE-FT` (51.9%) | `REVE-FT` (#2/66, 55.4%) |
-| **Motor Imagery** | 30 (28) | `REVE-FT` (56.4%) | `HC2` (55.8%) | `DrCIF` (55.0%) | `REVE-FT` (#1/80, 62.1%) |
-| **Clinical** | 30 (25) | `STC` (59.2%) | `TSLR-NB` (59.5%) | `Arsenal` (58.3%) | `TSLR-NB` (#1/64, 57.1%) |
-| **Cognitive** | 30 (30) | `HC2` (49.3%) | `Arsenal` (48.4%) | `REVE-FT` (47.2%) | `REVE-FT` (#3/73, 49.3%) |
-| **All Scalp EEG** | 115 (102) | `HC2` (55.9%) | `Arsenal` (55.1%) | `STC` (54.4%) | `EEGInceptionMI-NB` (#9/73, 54.3%) |
-| **BCI (All)** | 54 (42) | `HC2` (58.6%) | `Arsenal` (56.5%) | `DrCIF` (57.6%) | `EEGNeX-NB` (#9/74, 53.5%) |
-| **Motor Execution** | 6 (6) | `Arsenal` (60.2%) | `HC2` (61.2%) | `STC` (58.9%) | `TCFormer-NB` (#3/75, 70.2%) |
-| **ERP / P300** | 8 (7) | `HC2` (80.9%) | `Arsenal` (80.8%) | `DrCIF` (81.1%) | `TRCSP-LDA-MOABB` (#8/67, 76.2%) |
-| **VEP / SSVEP** | 6 (4) | `LaBraM-FT` (67.7%) | `STC` (33.2%) | `DrCIF` (37.2%) | `XdawnCov-TS-SVM-MOABB` (#2/74, 55.3%) |
-| **Speech BCI** | 4 (4) | `STC` (30.1%) | `HC2` (31.0%) | `DrCIF` (31.9%) | `RiemannianKNN-OAS-BP140` (#6/75, 30.2%) |
-| **Sleep Staging** | 1 (1) | `HC2` (66.6%) | `CoSpectraLR-NB` (65.0%) | `DrCIF` (63.9%) | `CoSpectraLR-NB` (#3/51, 65.0%) |
+| **Core 90 (30/30/30)** | 90 (90) | `HC2` (54.9%) | `Arsenal` (54.7%) | `REVE-FT` (52.8%) | `REVE-FT` (#3/69, 55.2%) |
+| **Motor Imagery** | 30 (30) | `REVE-FT` (57.7%) | `HC2` (56.7%) | `Arsenal` (55.7%) | `REVE-FT` (#1/81, 62.1%) |
+| **Clinical** | 30 (30) | `Arsenal` (60.0%) | `STC` (60.2%) | `TSLR-NB` (59.9%) | `EEGInceptionMI-NB` (#2/69, 61.3%) |
+| **Cognitive** | 30 (30) | `HC2` (49.3%) | `Arsenal` (48.4%) | `REVE-FT` (47.2%) | `REVE-FT` (#2/77, 51.0%) |
+| **All Scalp EEG** | 115 (103) | `HC2` (56.0%) | `Arsenal` (55.2%) | `STC` (54.5%) | `TSSVM-MOABB` (#9/72, 54.0%) |
+| **BCI (All)** | 54 (43) | `HC2` (58.7%) | `Arsenal` (56.6%) | `STC` (56.0%) | `EEGNeX-NB` (#9/73, 52.5%) |
+| **Motor Execution** | 6 (6) | `Arsenal` (60.2%) | `HC2` (61.2%) | `STC` (58.9%) | `TCFormer-NB` (#3/74, 70.2%) |
+| **ERP / P300** | 8 (7) | `HC2` (80.9%) | `Arsenal` (80.8%) | `STC` (79.7%) | `TRCSP-LDA-MOABB` (#8/67, 76.2%) |
+| **VEP / SSVEP** | 6 (4) | `LaBraM-FT` (67.7%) | `HC2` (36.9%) | `STC` (33.2%) | `XdawnCov-TS-SVM-MOABB` (#2/73, 55.3%) |
+| **Speech BCI** | 4 (4) | `STC` (30.1%) | `HC2` (31.0%) | `CoSpectraLR-NB` (26.4%) | `RiemannianKNN-OAS-BP140` (#6/75, 30.2%) |
+| **Sleep Staging** | 1 (1) | `HC2` (66.6%) | `CoSpectraLR-NB` (65.0%) | `LaBraM-FT` (63.4%) | `CoSpectraLR-NB` (#3/50, 65.0%) |
 
-#### Full Expanded Classifier Leaderboard: Core 90 (66 Distinct Classifiers on 43 Shared Problems)
+#### Full Expanded Classifier Leaderboard: Core 90 (69 Distinct Classifiers on 55 Shared Problems)
 
 | # | Classifier | Paradigm | Family | Cov. | Mean Rank | Accuracy | Balanced Acc | AUROC | Log Loss &darr; | Wins |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `HC2` | General TSML | Hybrid | 89/90 | **14.59** | 54.97% | 52.88% | 0.6766 | **0.904** | 4 |
-| 2 | `REVE-FT` | EEG Foundation | DeepLearning | 90/90 | 14.88 | **55.44%** | **54.76%** | **0.6839** | 1.036 | 9 |
-| 3 | `Arsenal` | General TSML | ConvolutionBased | 90/90 | 16.30 | 54.76% | 52.15% | 0.6637 | 4.385 | 1 |
-| 4 | `DrCIF` | General TSML | IntervalBased | 89/90 | 20.15 | 52.68% | 49.36% | 0.6497 | 0.959 | 1 |
-| 5 | `STC` | General TSML | ShapeletBased | 89/90 | 20.53 | 53.06% | 50.18% | 0.6515 | 0.934 | 1 |
-| 6 | `RDST` | General TSML | ShapeletBased | 90/90 | 22.40 | 52.27% | 49.53% | 0.5895 | 16.485 | 2 |
-| 7 | `QUANT` | General TSML | IntervalBased | 90/90 | 22.91 | 52.30% | 49.00% | 0.6311 | 1.379 | 1 |
-| 8 | `EEGNeX-NB` | EEG Supervised DL | DeepLearning | 90/90 | 24.74 | 50.62% | 50.78% | 0.6397 | 0.933 | 4 |
-| 9 | `RotationForest` | Tabular | Tabular | 80/90 | 25.15 | 50.59% | 47.22% | 0.6050 | 1.018 | 3 |
-| 10 | `MRHydra` | General TSML | ConvolutionBased | 90/90 | 25.38 | 51.43% | 49.51% | 0.5863 | 16.775 | 3 |
-| 11 | `TSSVM-MOABB` | EEG Classical | FeatureBased | 90/90 | 26.36 | 51.24% | 48.13% | 0.6206 | 1.174 | 1 |
-| 12 | `DE-LR` | EEG Classical | FeatureBased | 90/90 | 26.81 | 50.56% | 48.51% | 0.6238 | 1.391 | 0 |
-| 13 | `EEGInceptionMI-NB` | EEG Supervised DL | DeepLearning | 90/90 | 27.27 | 50.15% | 49.97% | 0.6312 | 1.085 | 1 |
-| 14 | `LaBraM-FT` | EEG Foundation | DeepLearning | 90/90 | 27.30 | 50.52% | 50.29% | 0.6332 | 1.057 | 0 |
-| 15 | `XdawnTSLR-NB` | EEG Classical | FeatureBased | 90/90 | 27.50 | 49.30% | 48.51% | 0.6146 | 1.058 | 0 |
-| 16 | `TSception-NB` | EEG Supervised DL | DeepLearning | 90/90 | 27.92 | 49.57% | 49.47% | 0.6205 | 0.951 | 1 |
-| 17 | `TSLR-MOABB` | EEG Classical | FeatureBased | 86/90 | 28.22 | 50.57% | 48.68% | 0.6254 | 1.608 | 1 |
-| 18 | `DLCSP-shLDA-MOABB` | EEG Classical | FeatureBased | 90/90 | 28.48 | 50.64% | 47.04% | 0.6032 | 0.990 | 1 |
-| 19 | `DE-SVM` | EEG Classical | FeatureBased | 90/90 | 28.87 | 49.69% | 46.57% | 0.6072 | 1.028 | 1 |
-| 20 | `TSEN-MOABB` | EEG Classical | FeatureBased | 90/90 | 29.14 | 50.36% | 48.43% | 0.6217 | 1.543 | 1 |
-| 21 | `CoSpectraLR-NB` | EEG Classical | FeatureBased | 90/90 | 29.45 | 50.01% | 48.84% | 0.6131 | 2.129 | 1 |
-| 22 | `TMSANet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 30.05 | 49.26% | 49.60% | 0.6274 | 0.966 | 0 |
-| 23 | `CSP-SVM-MOABB` | EEG Classical | FeatureBased | 90/90 | 30.22 | 51.14% | 47.80% | 0.6127 | 1.032 | 2 |
-| 24 | `CSP-LDA-MOABB` | EEG Classical | FeatureBased | 86/90 | 30.29 | 50.19% | 46.75% | 0.5990 | 1.011 | 1 |
-| 25 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | FeatureBased | 84/90 | 30.31 | 48.52% | 45.70% | 0.5740 | 1.280 | 0 |
-| 26 | `Deep4Net-NB` | EEG Supervised DL | DeepLearning | 88/90 | 30.49 | 48.70% | 48.37% | 0.6134 | 0.973 | 0 |
-| 27 | `LUNA-FT` | EEG Foundation | DeepLearning | 84/90 | 30.78 | 49.03% | 48.37% | 0.6147 | 0.968 | 0 |
-| 28 | `FgMDM-MOABB` | EEG Classical | DistanceBased | 90/90 | 31.53 | 48.94% | 47.59% | 0.6162 | 0.968 | 0 |
-| 29 | `TSLR-NB` | EEG Classical | FeatureBased | 90/90 | 31.67 | 48.50% | 47.04% | 0.6018 | 1.211 | 0 |
-| 30 | `TCFormer-NB` | EEG Supervised DL | DeepLearning | 90/90 | 32.19 | 48.88% | 48.01% | 0.6051 | 0.940 | 0 |
-| 31 | `SPARCNet-NB` | EEG Supervised DL | DeepLearning | 88/90 | 32.72 | 47.60% | 47.45% | 0.6104 | 1.005 | 0 |
-| 32 | `TRACE` | EEG Classical | DistanceBased | 75/90 | 32.79 | 48.64% | 47.35% | 0.5950 | 6.325 | 0 |
-| 33 | `EEGSimpleConv-NB` | EEG Supervised DL | DeepLearning | 77/90 | 32.92 | 48.58% | 47.30% | 0.6048 | 1.005 | 1 |
-| 34 | `FBCSP-SVM-MOABB` | EEG Classical | FeatureBased | 90/90 | 33.16 | 48.98% | 46.03% | 0.5840 | 1.104 | 0 |
-| 35 | `EEGConformer-NB` | EEG Supervised DL | DeepLearning | 87/90 | 33.52 | 47.73% | 48.65% | 0.6214 | 0.966 | 1 |
-| 36 | `LogVar-LDA-MOABB` | EEG Classical | FeatureBased | 90/90 | 33.60 | 47.92% | 45.58% | 0.5831 | 1.668 | 0 |
-| 37 | `Catch22` | General TSML | FeatureBased | 88/90 | 33.88 | 47.49% | 43.94% | 0.5682 | 0.973 | 0 |
-| 38 | `LogVar-SVM-MOABB` | EEG Classical | FeatureBased | 89/90 | 34.40 | 48.10% | 44.83% | 0.5795 | 1.309 | 0 |
-| 39 | `ShallowFBCSPNet-NB` | EEG Supervised DL | DeepLearning | 88/90 | 34.41 | 46.81% | 46.37% | 0.5864 | 1.246 | 0 |
-| 40 | `CTNet-NB` | EEG Supervised DL | DeepLearning | 88/90 | 34.95 | 48.07% | 47.65% | 0.6081 | 1.182 | 0 |
-| 41 | `EEGInceptionERP-NB` | EEG Supervised DL | DeepLearning | 90/90 | 35.94 | 47.29% | 47.33% | 0.5907 | 0.945 | 0 |
-| 42 | `EEGNet-NB` | EEG Supervised DL | DeepLearning | 87/90 | 36.33 | 46.71% | 47.22% | 0.5921 | 0.955 | 0 |
-| 43 | `CNN` | General TSML | DeepLearning | 83/90 | 36.63 | 46.78% | 43.94% | 0.5553 | 3.273 | 0 |
-| 44 | `MDM-MOABB` | EEG Classical | DistanceBased | 86/90 | 36.88 | 47.78% | 46.56% | 0.6069 | 2.170 | 1 |
-| 45 | `CBraMod-FT` | EEG Foundation | DeepLearning | 90/90 | 37.01 | 46.55% | 46.89% | 0.5850 | 0.987 | 0 |
-| 46 | `InceptionTime` | General TSML | DeepLearning | 90/90 | 37.83 | 46.12% | 44.39% | 0.5714 | 3.132 | 1 |
-| 47 | `SVM` | Tabular | Tabular | 86/90 | 37.92 | 45.32% | 41.79% | 0.5364 | 1.127 | 0 |
-| 48 | `LITETime-MV` | General TSML | DeepLearning | 73/90 | 38.14 | 46.58% | 44.85% | 0.5854 | 3.147 | 1 |
-| 49 | `ERPCov-MDM-MOABB` | EEG Classical | DistanceBased | 86/90 | 38.78 | 47.06% | 45.93% | 0.5926 | 3.603 | 0 |
-| 50 | `AttentionBaseNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 39.56 | 46.17% | 45.93% | 0.5713 | 0.971 | 0 |
-| 51 | `ATCNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 40.40 | 46.35% | 45.77% | 0.5742 | 0.961 | 0 |
-| 52 | `XdawnCov-MDM-MOABB` | EEG Classical | DistanceBased | 85/90 | 40.47 | 46.53% | 45.57% | 0.5831 | 1.293 | 1 |
-| 53 | `EEGITNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 40.48 | 44.86% | 46.05% | 0.5813 | 0.968 | 0 |
-| 54 | `RandomForest` | Tabular | Tabular | 86/90 | 40.48 | 44.84% | 41.89% | 0.5371 | 1.196 | 0 |
-| 55 | `LogisticRegression` | Tabular | Tabular | 86/90 | 40.64 | 44.19% | 43.14% | 0.5461 | 5.647 | 1 |
-| 56 | `MSCFormer-NB` | EEG Supervised DL | DeepLearning | 90/90 | 41.95 | 44.03% | 45.05% | 0.5607 | 0.992 | 0 |
-| 57 | `BDTCN-NB` | EEG Supervised DL | DeepLearning | 90/90 | 42.08 | 43.96% | 43.83% | 0.5413 | 0.990 | 0 |
-| 58 | `RiemannianKNN-OAS-BP140` | EEG Classical | DistanceBased | 89/90 | 42.72 | 44.69% | 44.02% | 0.5548 | 6.787 | 1 |
-| 59 | `GCNsNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 43.91 | 43.96% | 44.04% | 0.5442 | 1.027 | 0 |
-| 60 | `EEGMiner-NB` | EEG Supervised DL | DeepLearning | 86/90 | 44.87 | 43.40% | 43.99% | 0.5489 | 1.013 | 0 |
-| 61 | `xDAWN-LDA-MOABB` | EEG Classical | FeatureBased | 86/90 | 45.59 | 43.10% | 41.36% | 0.5155 | 8.255 | 0 |
-| 62 | `MSVTNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 46.60 | 43.16% | 43.49% | 0.5455 | 1.024 | 0 |
-| 63 | `TRCA-BP640` | EEG Classical | DistanceBased | 85/90 | 48.03 | 41.06% | 41.24% | 0.5127 | 1.249 | 0 |
-| 64 | `SyncNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 48.37 | 42.05% | 40.85% | 0.5040 | 1.016 | 0 |
-| 65 | `FBTRCA` | EEG Classical | DistanceBased | 90/90 | 50.03 | 41.04% | 41.10% | 0.5190 | 1.508 | 2 |
-| 66 | `TemplateCCA-BP640` | EEG Classical | DistanceBased | 85/90 | 51.09 | 40.93% | 41.10% | 0.5126 | 1.002 | 0 |
+| 1 | `HC2` | General TSML | Hybrid | 90/90 | **14.07** | **56.36%** | 53.75% | **0.6711** | **0.869** | 5 |
+| 2 | `Arsenal` | General TSML | ConvolutionBased | 90/90 | 16.50 | 55.88% | 52.55% | 0.6582 | 4.326 | 2 |
+| 3 | `REVE-FT` | EEG Foundation | DeepLearning | 90/90 | 18.99 | 55.16% | **54.04%** | 0.6617 | 1.055 | 11 |
+| 4 | `DrCIF` | General TSML | IntervalBased | 90/90 | 19.08 | 54.33% | 50.30% | 0.6479 | 0.916 | 2 |
+| 5 | `STC` | General TSML | ShapeletBased | 90/90 | 20.50 | 54.33% | 50.91% | 0.6453 | 0.904 | 1 |
+| 6 | `QUANT` | General TSML | IntervalBased | 90/90 | 22.37 | 53.97% | 49.96% | 0.6288 | 1.316 | 1 |
+| 7 | `RDST` | General TSML | ShapeletBased | 90/90 | 23.22 | 53.44% | 50.09% | 0.5832 | 16.780 | 2 |
+| 8 | `MRHydra` | General TSML | ConvolutionBased | 90/90 | 24.13 | 53.27% | 50.56% | 0.5860 | 16.842 | 4 |
+| 9 | `RotationForest` | Tabular | Tabular | 80/90 | 26.60 | 51.68% | 47.89% | 0.6049 | 0.968 | 4 |
+| 10 | `EEGNeX-NB` | EEG Supervised DL | DeepLearning | 90/90 | 26.80 | 51.47% | 51.79% | 0.6378 | 0.912 | 5 |
+| 11 | `TSSVM-MOABB` | EEG Classical | FeatureBased | 90/90 | 26.85 | 52.68% | 48.76% | 0.6134 | 1.216 | 1 |
+| 12 | `EEGInceptionMI-NB` | EEG Supervised DL | DeepLearning | 90/90 | 27.36 | 51.91% | 51.09% | 0.6350 | 1.043 | 1 |
+| 13 | `LaBraM-FT` | EEG Foundation | DeepLearning | 90/90 | 28.72 | 51.62% | 51.18% | 0.6333 | 1.040 | 0 |
+| 14 | `DE-LR` | EEG Classical | FeatureBased | 90/90 | 28.96 | 51.23% | 48.78% | 0.6152 | 1.408 | 0 |
+| 15 | `TSception-NB` | EEG Supervised DL | DeepLearning | 90/90 | 29.55 | 50.97% | 50.63% | 0.6202 | 0.923 | 1 |
+| 16 | `CoSpectraLR-NB` | EEG Classical | FeatureBased | 90/90 | 29.87 | 51.20% | 49.46% | 0.6092 | 2.038 | 1 |
+| 17 | `DLCSP-shLDA-MOABB` | EEG Classical | FeatureBased | 90/90 | 30.03 | 51.84% | 47.54% | 0.6003 | 0.948 | 1 |
+| 18 | `DE-SVM` | EEG Classical | FeatureBased | 90/90 | 30.04 | 51.30% | 47.57% | 0.6048 | 1.089 | 1 |
+| 19 | `TSLR-MOABB` | EEG Classical | FeatureBased | 90/90 | 30.08 | 51.40% | 48.86% | 0.6170 | 1.682 | 1 |
+| 20 | `XdawnCov-TS-SVM-MOABB` | EEG Classical | FeatureBased | 88/90 | 30.25 | 50.46% | 47.07% | 0.5790 | 1.317 | 0 |
+| 21 | `TSEN-MOABB` | EEG Classical | FeatureBased | 90/90 | 30.76 | 51.27% | 48.78% | 0.6136 | 1.600 | 1 |
+| 22 | `TSLR-NB` | EEG Classical | FeatureBased | 90/90 | 31.38 | 50.21% | 48.08% | 0.5996 | 1.189 | 0 |
+| 23 | `CSP-SVM-MOABB` | EEG Classical | FeatureBased | 90/90 | 31.50 | 52.20% | 48.34% | 0.6067 | 1.047 | 2 |
+| 24 | `XdawnTSLR-NB` | EEG Classical | FeatureBased | 90/90 | 31.59 | 49.63% | 48.83% | 0.6031 | 1.007 | 0 |
+| 25 | `CSP-LDA-MOABB` | EEG Classical | FeatureBased | 90/90 | 31.71 | 51.49% | 47.32% | 0.5961 | 0.966 | 1 |
+| 26 | `TMSANet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 31.86 | 50.22% | 50.52% | 0.6255 | 0.940 | 0 |
+| 27 | `LUNA-FT` | EEG Foundation | DeepLearning | 90/90 | 32.03 | 49.60% | 49.25% | 0.6130 | 0.954 | 0 |
+| 28 | `SPARCNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 32.05 | 49.46% | 49.10% | 0.6120 | 0.996 | 0 |
+| 29 | `EEGSimpleConv-NB` | EEG Supervised DL | DeepLearning | 89/90 | 32.07 | 50.47% | 49.22% | 0.6119 | 0.963 | 1 |
+| 30 | `BrainModule-NB` | EEG Supervised DL | DeepLearning | 90/90 | 32.58 | 50.20% | 49.41% | 0.6047 | 0.974 | 0 |
+| 31 | `Catch22` | General TSML | FeatureBased | 88/90 | 32.65 | 49.94% | 45.66% | 0.5802 | 0.924 | 0 |
+| 32 | `EEGConformer-NB` | EEG Supervised DL | DeepLearning | 87/90 | 32.96 | 49.65% | 49.89% | 0.6208 | 0.957 | 1 |
+| 33 | `TCFormer-NB` | EEG Supervised DL | DeepLearning | 90/90 | 33.50 | 49.92% | 49.24% | 0.6068 | 0.911 | 1 |
+| 34 | `FBCSP-SVM-MOABB` | EEG Classical | FeatureBased | 90/90 | 33.63 | 50.58% | 46.78% | 0.5776 | 1.049 | 0 |
+| 35 | `Deep4Net-NB` | EEG Supervised DL | DeepLearning | 88/90 | 34.19 | 48.91% | 48.91% | 0.6086 | 0.964 | 0 |
+| 36 | `CTNet-NB` | EEG Supervised DL | DeepLearning | 88/90 | 34.43 | 49.71% | 49.27% | 0.6132 | 1.131 | 0 |
+| 37 | `FgMDM-MOABB` | EEG Classical | DistanceBased | 90/90 | 35.01 | 49.35% | 47.50% | 0.6003 | 0.942 | 0 |
+| 38 | `ShallowFBCSPNet-NB` | EEG Supervised DL | DeepLearning | 88/90 | 36.00 | 48.15% | 47.68% | 0.5878 | 1.314 | 0 |
+| 39 | `CBraMod-FT` | EEG Foundation | DeepLearning | 90/90 | 36.79 | 48.54% | 48.34% | 0.5895 | 0.967 | 1 |
+| 40 | `LogVar-SVM-MOABB` | EEG Classical | FeatureBased | 89/90 | 36.98 | 48.69% | 45.05% | 0.5717 | 1.439 | 0 |
+| 41 | `LogVar-LDA-MOABB` | EEG Classical | FeatureBased | 90/90 | 37.39 | 48.16% | 45.48% | 0.5697 | 1.788 | 0 |
+| 42 | `LITETime-MV` | General TSML | DeepLearning | 76/90 | 37.47 | 48.49% | 46.36% | 0.5873 | 3.068 | 1 |
+| 43 | `EEGInceptionERP-NB` | EEG Supervised DL | DeepLearning | 90/90 | 38.05 | 47.73% | 48.31% | 0.5934 | 0.926 | 0 |
+| 44 | `EEGNet-NB` | EEG Supervised DL | DeepLearning | 87/90 | 38.17 | 47.90% | 48.38% | 0.5943 | 0.918 | 0 |
+| 45 | `CNN` | General TSML | DeepLearning | 83/90 | 38.23 | 47.95% | 44.51% | 0.5437 | 3.358 | 0 |
+| 46 | `InceptionTime` | General TSML | DeepLearning | 90/90 | 39.15 | 47.58% | 45.62% | 0.5684 | 3.245 | 2 |
+| 47 | `SVM` | Tabular | Tabular | 86/90 | 39.23 | 47.04% | 42.89% | 0.5355 | 1.115 | 0 |
+| 48 | `EEGPT-FT` | EEG Foundation | DeepLearning | 90/90 | 39.63 | 47.08% | 46.12% | 0.5817 | 1.028 | 1 |
+| 49 | `MDM-MOABB` | EEG Classical | DistanceBased | 90/90 | 39.93 | 48.04% | 46.94% | 0.5987 | 3.056 | 1 |
+| 50 | `AttentionBaseNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 40.27 | 47.49% | 47.58% | 0.5818 | 0.934 | 0 |
+| 51 | `ERPCov-MDM-MOABB` | EEG Classical | DistanceBased | 90/90 | 40.82 | 47.77% | 46.90% | 0.5891 | 4.673 | 0 |
+| 52 | `ATCNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 41.02 | 47.53% | 47.32% | 0.5816 | 0.931 | 0 |
+| 53 | `RandomForest` | Tabular | Tabular | 86/90 | 41.10 | 45.96% | 43.20% | 0.5387 | 1.197 | 0 |
+| 54 | `BIOT-FT` | EEG Foundation | DeepLearning | 90/90 | 41.37 | 47.48% | 46.78% | 0.5817 | 0.996 | 1 |
+| 55 | `MSCFormer-NB` | EEG Supervised DL | DeepLearning | 90/90 | 41.95 | 46.28% | 46.74% | 0.5665 | 0.956 | 0 |
+| 56 | `XdawnCov-MDM-MOABB` | EEG Classical | DistanceBased | 89/90 | 42.17 | 47.51% | 46.63% | 0.5859 | 1.288 | 2 |
+| 57 | `LogisticRegression` | Tabular | Tabular | 86/90 | 42.56 | 45.85% | 44.24% | 0.5455 | 5.308 | 1 |
+| 58 | `RiemannianKNN-OAS-BP140` | EEG Classical | DistanceBased | 90/90 | 43.27 | 46.61% | 45.01% | 0.5512 | 7.582 | 1 |
+| 59 | `EEGITNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 43.50 | 45.30% | 46.80% | 0.5774 | 0.945 | 0 |
+| 60 | `BDTCN-NB` | EEG Supervised DL | DeepLearning | 90/90 | 43.99 | 45.28% | 45.33% | 0.5536 | 0.952 | 0 |
+| 61 | `GCNsNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 44.08 | 46.13% | 45.49% | 0.5529 | 0.995 | 0 |
+| 62 | `MSVTNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 45.31 | 45.66% | 46.33% | 0.5661 | 0.992 | 0 |
+| 63 | `EEGMiner-NB` | EEG Supervised DL | DeepLearning | 90/90 | 46.79 | 44.49% | 44.69% | 0.5442 | 0.990 | 0 |
+| 64 | `xDAWN-LDA-MOABB` | EEG Classical | FeatureBased | 90/90 | 47.55 | 44.44% | 42.32% | 0.5141 | 8.417 | 0 |
+| 65 | `EEGTCNet-NB` | EEG Supervised DL | DeepLearning | 77/90 | 48.83 | 44.09% | 43.89% | 0.5390 | 0.950 | 0 |
+| 66 | `TRCA-BP640` | EEG Classical | DistanceBased | 90/90 | 49.68 | 42.40% | 42.46% | 0.5152 | 1.183 | 0 |
+| 67 | `SyncNet-NB` | EEG Supervised DL | DeepLearning | 90/90 | 50.43 | 43.20% | 42.55% | 0.5050 | 0.980 | 0 |
+| 68 | `FBTRCA` | EEG Classical | DistanceBased | 90/90 | 51.75 | 42.20% | 42.27% | 0.5192 | 1.506 | 2 |
+| 69 | `TemplateCCA-BP640` | EEG Classical | DistanceBased | 90/90 | 53.63 | 41.12% | 42.07% | 0.5107 | 0.967 | 0 |
 
-*Full distinct-classifier pool (86 canonical classifiers; 118 total configurations including preprocessing, probe, and random-weight controls in the interactive dashboard).*
+*Full distinct-classifier pool (85 canonical classifiers; 118 total configurations including preprocessing, probe, and random-weight controls in the interactive dashboard).*
 <!-- LEADERBOARD:END -->
 
 ### Interactive Views
 
 Rebuilt automatically via `python -m neuroverse.experiments.tables`, which generates three self-contained interactive HTML dashboards in [`results/neuroverse/`](results/neuroverse/) (each including an interactive **Download Results** modal in the top navigation bar):
 
-- **[`results/neuroverse/leaderboard.html`](results/neuroverse/leaderboard.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/leaderboard.html)): Opens on the **16-classifier Primary-Study Headline Leaderboard** across the **Core 90 (`30 MI + 30 Clinical + 30 Cognitive`)** benchmark with the **full 86-classifier Expanded Leaderboard** directly below, one-click switching to **all 118 configurations**, tabs for every Core and Extended domain (`All Scalp EEG`, `BCI`, `Motor Execution`, `ERP`, `VEP`, `Speech`, `Sleep`), Standard Metrics vs Split-by-Problem-Type views, and Wilcoxon-Holm critical difference diagrams.
-- **[`results/neuroverse/matrix.html`](results/neuroverse/matrix.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/matrix.html)): Interactive **90 (or 115) Problems &times; 16 / 86 / 118 Classifiers** score matrix grouped by problem type and algorithm paradigm, with metric switching (`Balanced Accuracy`, `Accuracy`, `AUROC`, `Log Loss`), row-normalised or baseline-gain heatmap shading, and multi-metric hover tooltips.
-- **[`results/neuroverse/datasets.html`](results/neuroverse/datasets.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/datasets.html)): Per-problem explorer comparing the constant test-majority `Default` floor, median, ceiling, winning algorithm, and spread across the Core 90 and Extended 115 tasks.
+- **[Leaderboard](results/neuroverse/leaderboard.html)** opens with the 16 paper classifiers on the Core90 benchmark. Choose a problem group or classifier pool to expand the comparison. Open **Ranking and filters** for coverage and column options.
+- **[`results/neuroverse/matrix.html`](results/neuroverse/matrix.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/matrix.html)): Interactive **90 (or 115) Problems &times; 16 / 86 / 119 Classifiers** score matrix grouped by problem type and algorithm paradigm, with metric switching (`Balanced Accuracy`, `Accuracy`, `AUROC`, `Log Loss`), row-normalised or baseline-gain heatmap shading, and multi-metric hover tooltips.
+- **[`results/neuroverse/datasets.html`](results/neuroverse/datasets.html)** ([live preview](https://raw.githack.com/TonyBagnall/Neuroverse/main/results/neuroverse/datasets.html)): Per-problem explorer comparing the training-majority `Default` baseline, median, ceiling, winning algorithm, and spread across the Core 90 and Extended 115 tasks.
 - Full Headline and Expanded Top-15 Markdown tables per problem type are also written to [`docs/leaderboard.md`](docs/leaderboard.md).
 
 ---
@@ -187,7 +192,7 @@ import neuroverse as nv
 # 1. Load the 16 headline classifiers on the primary 30/30/30 (90-problem) split
 balacc = nv.load_results(metric="balacc", split="core90", estimators="headline")
 
-# 2. Load a ranked league table or tidy long-form table across all 86 distinct classifiers
+# 2. Load a ranked league table or tidy long-form table across all 85 distinct classifiers
 league = nv.load_results(metric="balacc", split="MI", estimators="canonical", format="league")
 tidy = nv.load_results(metric="all", split="core90", estimators="canonical", format="long")
 
@@ -276,12 +281,12 @@ See [`docs/evaluation.md`](docs/evaluation.md) for metric definitions, baseline 
 Neuroverse/
 ├── docs/                        # Dataset provenance, taxonomy, evaluation & domain tables
 ├── results/
-│   ├── neuroverse/              # Wide CSVs (86 distinct classifiers, 118 configs; 16 headline) & HTML suite
+│   ├── neuroverse/              # Wide CSVs (85 distinct classifiers, 118 configs; 16 headline) & HTML suite
 │   ├── neuroverse_paper_2026/   # Archived 30-problem DMLR 2026 Multiverse CSVs & pages
 │   └── tsml-eval-20261111/      # Dated tsml-eval wide snapshot export
 ├── neuroverse/                  # Python package (metadata, result downloader & leaderboard tooling)
 │   ├── datasets.py              # Archive registry (133 total, 90 open Core 30/30/30, 115 open scalp EEG)
-│   ├── estimators.py            # Classifier metadata (16 headline -> 86 canonical -> 118 configs)
+│   ├── estimators.py            # Classifier metadata (16 headline -> 85 canonical -> 118 configs)
 │   ├── results.py               # Python API & interactive CLI (`neuroverse-results`) result downloader
 │   └── experiments/             # Benchmark runners, wide/Multiverse ingest, HTML builders
 └── tools/                       # Dataset import, validation & cluster collation utilities

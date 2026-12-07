@@ -483,8 +483,15 @@ def test_build_benchmark_site_writes_self_contained_pages(tmp_path):
 
     paths = build_benchmark_site(snap_dir, render_cd=False)
     assert set(paths) == {"leaderboard", "index", "matrix", "datasets"}
+    home = paths["index"].read_text(encoding="utf-8")
+    for filename in ("leaderboard.html", "matrix.html", "datasets.html", "paper-core90.csv"):
+        assert f'href="{filename}"' in home
+    assert 'id="benchData"' not in home
+    assert "<table" not in home
     node_bin = shutil.which("node")
     for page_key, page_path in paths.items():
+        if page_key == "index":
+            continue
         html = page_path.read_text(encoding="utf-8")
         assert "http://" not in html
         assert 'src="http' not in html
@@ -499,6 +506,8 @@ def test_build_benchmark_site_writes_self_contained_pages(tmp_path):
         )
         assert match is not None
         payload = json.loads(match.group(1))
+        if page_key != "leaderboard":
+            assert "cd_diagrams_by_pool" not in payload
         assert [e["name"] for e in payload["estimators"]] == sorted(sample_estimators)
         by_name = {e["name"]: e for e in payload["estimators"]}
         assert by_name["HC2"]["is_canonical"] is True
@@ -523,10 +532,14 @@ def test_build_benchmark_site_writes_self_contained_pages(tmp_path):
 
     lb_html = paths["leaderboard"].read_text(encoding="utf-8")
     assert 'id="viewSelect"' in lb_html
-    assert 'id="poolSeg"' in lb_html
-    assert 'data-pool="headline"' in lb_html
-    assert 'data-pool="canonical"' in lb_html
-    assert 'data-pool="all"' in lb_html
+    assert 'id="scopeSelect"' in lb_html
+    assert 'id="poolSelect"' in lb_html
+    assert 'value="headline"' in lb_html
+    assert 'value="canonical"' in lb_html
+    assert 'value="all"' in lb_html
+    assert "<summary>Ranking and filters</summary>" in lb_html
+    assert 'id="analysisDetails"' in lb_html
+    assert "<table class=\"data-table\" id=\"fullTable\">" not in lb_html
     assert 'id="algModal"' in lb_html
     assert 'id="exportLbCsv"' in lb_html
     matrix_html = paths["matrix"].read_text(encoding="utf-8")

@@ -9,7 +9,7 @@ fetching the published CSV tables from GitHub when installed standalone::
     # Load the 16 headline classifiers on the primary 30/30/30 (90-problem) split
     balacc = nv.load_results(metric="balacc", split="core90", estimators="headline")
 
-    # Load a tidy long-form table across all 86 distinct classifiers on Motor Imagery
+    # Load a tidy long-form table across all 85 distinct classifiers on Motor Imagery
     tidy = nv.load_results(metric="all", split="MI", estimators="canonical", format="long")
 
     # Download a self-contained folder of CSVs (or Multiverse per-estimator layout)
@@ -476,7 +476,7 @@ def load_results(
         ``"Sleep"``, ``"paper2026"``, or an explicit sequence of dataset names.
     estimators : str or sequence of str, default="headline"
         Classifier pool: ``"headline"`` (16 primary classifiers), ``"canonical"``
-        (86 distinct classifiers), ``"all"`` (all 118 configurations), a
+        (85 distinct classifiers), ``"all"`` (all 118 configurations), a
         paradigm key (``"TSML"``, ``"EEG-Classical"``, ``"EEG-DL"``, ``"EEG-FM"``,
         ``"Tabular"``), or an explicit sequence of estimator names.
     format : {"wide", "long", "league"}, default="wide"

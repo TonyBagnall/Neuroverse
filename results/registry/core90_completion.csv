@@ -79,7 +79,6 @@ XdawnCov-TS-SVM-MOABB,EEG-Classical,False,27,28,29,84,"4 pending, 2 failed"
 CNN,TSML,False,30,27,26,83,7 pending
 RotationForest,Tabular,False,26,25,29,80,"8 failed, 2 submitted"
 EEGSimpleConv-NB,EEG-DL,False,29,19,29,77,"9 pending, 4 queued"
-TRACE,EEG-Classical,False,29,26,20,75,"7 failed, 5 running, 3 pending"
 LaBraM-FT-random,EEG-FM,True,24,20,30,74,"8 queued, 4 pending, 3 unscheduled, 1 waiting"
 DrCIF,TSML,False,28,25,20,73,"13 failed, 2 queued, 2 unscheduled"
 LITETime-MV,TSML,False,27,23,23,73,"5 pending, 4 failed, 4 queued, 4 running"

@@ -79,11 +79,12 @@ DROPPED = {
     "FBLightConvNet-NB",
     "SleepStagerChambon2018-NB",
     "LaBraM-FT-mid16",
+    "TRACE",
 }
 FALLBACK_ESTIMATORS = {"LaBraM-FT": ("LaBraM-FT-mid16",)}
 TEST, TRAIN = "testResample0.csv", "trainResample0.csv"
-# The four HC2 components and TRACE: the only classifiers we generate train files for.
-TRAIN_CLASSIFIERS = ("Arsenal", "DrCIF", "DrCIF-500", "STC-aeon", "TDE", "TRACE")
+# The four HC2 components: the only classifiers we generate train files for.
+TRAIN_CLASSIFIERS = ("Arsenal", "DrCIF", "DrCIF-500", "STC-aeon", "TDE")
 TRAIN_OUT = OUT / "train"
 SAFE = re.compile(r"^[\w.+-]+/[\w.+-]+/Predictions/[\w.+-]+/(test|train)Resample0\.csv$")
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15"]
@@ -250,7 +251,7 @@ def _build(results, datasets_file, classifiers_file, train, universe=None) -> pd
     name, out = (TRAIN, TRAIN_OUT) if train else (TEST, OUT)
     clus = _cluster_cells(set(datasets), train)
     if train:
-        # families come from the test registry, so TRACE needs no classifiers.csv row
+        # families come from the test registry
         keep = universe.classifier.isin(TRAIN_CLASSIFIERS)
         cells = universe.loc[keep, ["classifier", "family", "dataset"]].reset_index(drop=True)
     else:

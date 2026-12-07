@@ -1,6 +1,6 @@
 {
  "cluster": "iridis",
- "taken": "2026-12-02 08:37",
+ "taken": "2026-12-03 08:15",
  "experiments": [
   {
    "experiment": "eeg-aeon",
@@ -82373,7 +82373,7 @@
   },
   {
    "experiment": "eeg-clincog-cv-eegnex-x",
-   "config": "/home/ajb2u23/tsml-configs/clincogcv/iridisx_eeg_clincog_cv_eegnex.toml",
+   "config": "/home/ajb2u23/Code/tsml-eval-gpu/_tsml_research_resources/slurm/experiments/iridisx_eeg_clincog_cv_eegnex.toml",
    "error": null,
    "cells": [
     [
@@ -84551,12 +84551,12 @@
    "results_dir": "/home/ajb2u23/Results/EEG-CV",
    "cv": true,
    "train_files": false,
-   "stopped": false,
+   "stopped": true,
    "submissions": 323
   },
   {
    "experiment": "eeg-clincog-cv-reve-x",
-   "config": "/home/ajb2u23/tsml-configs/clincogcv/iridisx_eeg_clincog_cv_reve.toml",
+   "config": "/home/ajb2u23/Code/tsml-eval-gpu/_tsml_research_resources/slurm/experiments/iridisx_eeg_clincog_cv_reve.toml",
    "error": null,
    "cells": [
     [
@@ -84599,14 +84599,14 @@
      "REVE-FT",
      "AcuteTBIVisualMemory",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "AcuteTBIVisualMemory",
      6,
-     "not submitted"
+     "submitted"
     ],
     [
      "DeepLearning",
@@ -84669,14 +84669,14 @@
      "REVE-FT",
      "AdultSeizures",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "AdultSeizures",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -84767,14 +84767,14 @@
      "REVE-FT",
      "AlcoholUseBandit",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "AlcoholUseBandit",
      6,
-     "not submitted"
+     "submitted"
     ],
     [
      "DeepLearning",
@@ -84844,14 +84844,14 @@
      "REVE-FT",
      "Alzheimers",
      5,
-     "submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "Alzheimers",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -84914,14 +84914,14 @@
      "REVE-FT",
      "AlzheimersAuditory",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "AlzheimersAuditory",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -84991,7 +84991,7 @@
      "REVE-FT",
      "ChildhoodSeizures",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85068,7 +85068,7 @@
      "REVE-FT",
      "PostCovidRest",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85145,231 +85145,231 @@
      "REVE-FT",
      "FamilialAlzheimersRest",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "FamilialAlzheimersRest",
      6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FamilialAlzheimersRest",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FamilialAlzheimersRest",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FamilialAlzheimersRest",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FamilialAlzheimersRest",
-     10,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "LearningDifficulties",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MigraineRest",
-     10,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ObsessiveCompulsiveSymptoms",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ObsessiveCompulsiveSymptoms",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ObsessiveCompulsiveSymptoms",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ObsessiveCompulsiveSymptoms",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ObsessiveCompulsiveSymptoms",
-     4,
      "submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
+     "FamilialAlzheimersRest",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FamilialAlzheimersRest",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FamilialAlzheimersRest",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FamilialAlzheimersRest",
+     10,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "LearningDifficulties",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     6,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
+     10,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ObsessiveCompulsiveSymptoms",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ObsessiveCompulsiveSymptoms",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ObsessiveCompulsiveSymptoms",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ObsessiveCompulsiveSymptoms",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ObsessiveCompulsiveSymptoms",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "ObsessiveCompulsiveSymptoms",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85432,7 +85432,7 @@
      "REVE-FT",
      "ParkinsonsPedalling",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85502,14 +85502,14 @@
      "REVE-FT",
      "ParkinsonsReinforcement",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "ParkinsonsReinforcement",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85572,14 +85572,14 @@
      "REVE-FT",
      "ParkinsonsRest",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "ParkinsonsRest",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85642,7 +85642,7 @@
      "REVE-FT",
      "ParkinsonsRestIowa",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85712,14 +85712,14 @@
      "REVE-FT",
      "ParkinsonsRestUCSD",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "ParkinsonsRestUCSD",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85789,7 +85789,7 @@
      "REVE-FT",
      "ParkinsonsWalking",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85866,14 +85866,14 @@
      "REVE-FT",
      "DementiaPhotic",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "DementiaPhotic",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -85943,7 +85943,7 @@
      "REVE-FT",
      "PostCovidVigilance",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -86006,1022 +86006,1022 @@
      "REVE-FT",
      "PsychosisRestCohort1",
      4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort1",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort1",
+     6,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort1",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort1",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort1",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort1",
+     10,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     6,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
+     10,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     6,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaConflict",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     6,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     10,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     6,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "StrokeHandCues",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     10,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AffectiveMusic",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AffectiveMusic",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AffectiveMusic",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AffectiveMusic",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AffectiveMusic",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AffectiveMusic",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AffectiveMusic",
+     6,
      "submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort1",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "PsychosisRestCohort1",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "PsychosisRestCohort1",
+     "AffectiveMusic",
      7,
      "not submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort1",
+     "AffectiveMusic",
      8,
      "not submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort1",
+     "AffectiveMusic",
      9,
      "not submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort1",
+     "AffectiveMusic",
      10,
      "not submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
+     "ArithmeticDifficulty",
      0,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
+     "ArithmeticDifficulty",
      1,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
+     "ArithmeticDifficulty",
      2,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
+     "ArithmeticDifficulty",
      3,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
+     "ArithmeticDifficulty",
      4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ArithmeticDifficulty",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ArithmeticDifficulty",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ArithmeticDifficulty",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ArithmeticDifficulty",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AuditoryDeviance",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AuditoryDeviance",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AuditoryDeviance",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AuditoryDeviance",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AuditoryDeviance",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AuditoryDeviance",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AuditoryDeviance",
+     6,
      "submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "PsychosisRestCohort2",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "PsychosisRestCohort2",
+     "AuditoryDeviance",
      7,
      "not submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
+     "AuditoryDeviance",
      8,
      "not submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
+     "AuditoryDeviance",
      9,
      "not submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "PsychosisRestCohort2",
-     10,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaConflict",
+     "BanditGambling",
      0,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "SchizophreniaConflict",
+     "BanditGambling",
      1,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "SchizophreniaConflict",
+     "BanditGambling",
      2,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "SchizophreniaConflict",
+     "BanditGambling",
      3,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "SchizophreniaConflict",
+     "BanditGambling",
      4,
      "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "SchizophreniaConflict",
+     "BanditGambling",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "SchizophreniaConflict",
+     "BanditGambling",
      6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaConflict",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaConflict",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaConflict",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaMotion",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SchizophreniaUltimatum",
-     10,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ParkinsonsShortInterval",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "StrokeHandCues",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "TBIAuditoryOddball",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ZosterNeuralgiaSleep",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "DepressionRest",
-     10,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AdultADHDAttention",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AffectiveMusic",
-     10,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     5,
      "submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "ArithmeticDifficulty",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "AuditoryDeviance",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "BanditGambling",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "BanditGambling",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "BanditGambling",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "BanditGambling",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "BanditGambling",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "BanditGambling",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "BanditGambling",
-     6,
-     "not submitted"
     ],
     [
      "DeepLearning",
@@ -87098,14 +87098,14 @@
      "REVE-FT",
      "CognitiveLoadTasks",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "CognitiveLoadTasks",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -87168,364 +87168,364 @@
      "REVE-FT",
      "FaceStimuli",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "FaceStimuli",
      6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FaceStimuli",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FaceStimuli",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FaceStimuli",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "FlankerConflict",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SemanticTargets",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "IllusoryMovement",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "InternalAttention",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MentalArithmetic",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MentalArithmetic",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MentalArithmetic",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MentalArithmetic",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MentalArithmetic",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "MentalArithmetic",
-     5,
      "submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
+     "FaceStimuli",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FaceStimuli",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FaceStimuli",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FlankerConflict",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SemanticTargets",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "IllusoryMovement",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "InternalAttention",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MentalArithmetic",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MentalArithmetic",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MentalArithmetic",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MentalArithmetic",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MentalArithmetic",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MentalArithmetic",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "MentalArithmetic",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -87581,14 +87581,14 @@
      "REVE-FT",
      "MoralConflict",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "MoralConflict",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -87658,7 +87658,7 @@
      "REVE-FT",
      "MultitaskWorkload",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -87763,14 +87763,14 @@
      "REVE-FT",
      "NBackDifficulty",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "NBackDifficulty",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -87826,14 +87826,14 @@
      "REVE-FT",
      "NarrativeReward",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "NarrativeReward",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -87896,14 +87896,14 @@
      "REVE-FT",
      "NaturalisticEmotion",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "NaturalisticEmotion",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -87959,14 +87959,14 @@
      "REVE-FT",
      "ProbabilisticFeedback",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "ProbabilisticFeedback",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88022,14 +88022,14 @@
      "REVE-FT",
      "PythonCodeReading",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "PythonCodeReading",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88099,305 +88099,305 @@
      "REVE-FT",
      "RestingEyeState",
      5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "RestingEyeState",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "RestingEyeState",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "RestingEyeState",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "RestingEyeState",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SentenceViolations",
+     10,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     6,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SleepDeprivationRest",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     6,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     7,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     8,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SongFamiliarity",
+     9,
+     "not submitted"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SpatialAttention",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SpatialAttention",
+     1,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SpatialAttention",
+     2,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SpatialAttention",
+     3,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SpatialAttention",
+     4,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SpatialAttention",
+     5,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SpatialAttention",
+     6,
      "submitted"
     ],
     [
      "DeepLearning",
      "REVE-FT",
-     "RestingEyeState",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "RestingEyeState",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "RestingEyeState",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "RestingEyeState",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SentenceViolations",
-     10,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SleepDeprivationRest",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     7,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     8,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SongFamiliarity",
-     9,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SpatialAttention",
-     0,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SpatialAttention",
-     1,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SpatialAttention",
-     2,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SpatialAttention",
-     3,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SpatialAttention",
-     4,
-     "done"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SpatialAttention",
-     5,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
-     "SpatialAttention",
-     6,
-     "not submitted"
-    ],
-    [
-     "DeepLearning",
-     "REVE-FT",
      "SpatialAttention",
      7,
      "not submitted"
@@ -88456,14 +88456,14 @@
      "REVE-FT",
      "SternbergMemory",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "SternbergMemory",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88540,14 +88540,14 @@
      "REVE-FT",
      "StylisedFaceEmotion",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "StylisedFaceEmotion",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88603,14 +88603,14 @@
      "REVE-FT",
      "TaskStress",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "TaskStress",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88673,14 +88673,14 @@
      "REVE-FT",
      "VerbalWorkingMemory",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "VerbalWorkingMemory",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88743,7 +88743,7 @@
      "REVE-FT",
      "VideoEmotions",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88820,14 +88820,14 @@
      "REVE-FT",
      "VisualSymmetry",
      5,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
      "REVE-FT",
      "VisualSymmetry",
      6,
-     "not submitted"
+     "done"
     ],
     [
      "DeepLearning",
@@ -88939,8 +88939,8 @@
    "results_dir": "/home/ajb2u23/Results/EEG-CV",
    "cv": true,
    "train_files": false,
-   "stopped": false,
-   "submissions": 299
+   "stopped": true,
+   "submissions": 397
   },
   {
    "experiment": "eeg-clinwin-eegnex-x",
@@ -89257,6 +89257,292 @@
    "submissions": 43
   },
   {
+   "experiment": "eeg-clinwin-hc2-long-6",
+   "config": "/home/ajb2u23/tsml-configs/clinwin/iridis6_clinwin_hc2_long.toml",
+   "error": null,
+   "cells": [
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "ZosterNeuralgiaSleep-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "ParkinsonsRestUCSD-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "LearningDifficulties-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "AlcoholUseBandit-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "FamilialAlzheimersRest-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "SchizophreniaConflict-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "ParkinsonsPedalling-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "PsychosisRestCohort2-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "MigraineRest-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "ParkinsonsRestIowa-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "ParkinsonsRestUCSD-256Hz-Full",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "ParkinsonsPedalling-256Hz-Full",
+     0,
+     "done"
+    ],
+    [
+     "ConvolutionBased",
+     "Arsenal",
+     "PsychosisRestCohort2-256Hz-Full",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "ZosterNeuralgiaSleep-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "ParkinsonsRestUCSD-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "LearningDifficulties-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "AlcoholUseBandit-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "FamilialAlzheimersRest-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "SchizophreniaConflict-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "ParkinsonsPedalling-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "PsychosisRestCohort2-256Hz-W120s",
+     0,
+     "running"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "MigraineRest-256Hz-W120s",
+     0,
+     "running"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "ParkinsonsRestIowa-256Hz-W120s",
+     0,
+     "running"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "ParkinsonsRestUCSD-256Hz-Full",
+     0,
+     "done"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "ParkinsonsPedalling-256Hz-Full",
+     0,
+     "running"
+    ],
+    [
+     "IntervalBased",
+     "DrCIF-500",
+     "PsychosisRestCohort2-256Hz-Full",
+     0,
+     "running"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "ZosterNeuralgiaSleep-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "ParkinsonsRestUCSD-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "LearningDifficulties-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "AlcoholUseBandit-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "FamilialAlzheimersRest-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "SchizophreniaConflict-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "ParkinsonsPedalling-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "PsychosisRestCohort2-256Hz-W120s",
+     0,
+     "running"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "MigraineRest-256Hz-W120s",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "ParkinsonsRestIowa-256Hz-W120s",
+     0,
+     "running"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "ParkinsonsRestUCSD-256Hz-Full",
+     0,
+     "done"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "ParkinsonsPedalling-256Hz-Full",
+     0,
+     "running"
+    ],
+    [
+     "ShapeletBased",
+     "STC-aeon",
+     "PsychosisRestCohort2-256Hz-Full",
+     0,
+     "running"
+    ]
+   ],
+   "cluster": "iridis6",
+   "results_dir": "/iridisfs/home/ajb2u23/Results/EEG-ClinWin",
+   "cv": false,
+   "train_files": true,
+   "stopped": false,
+   "submissions": 2
+  },
+  {
    "experiment": "eeg-clinwin-hc2-long-x",
    "config": "/home/ajb2u23/tsml-configs/clinwin/iridisx_clinwin_hc2_long.toml",
    "error": null,
@@ -89266,140 +89552,140 @@
      "Arsenal",
      "ZosterNeuralgiaSleep-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "ParkinsonsRestUCSD-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "LearningDifficulties-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "AlcoholUseBandit-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "FamilialAlzheimersRest-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "SchizophreniaConflict-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "ParkinsonsPedalling-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "PsychosisRestCohort2-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "MigraineRest-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "ParkinsonsRestIowa-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "ParkinsonsRestUCSD-256Hz-Full",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "ParkinsonsPedalling-256Hz-Full",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ConvolutionBased",
      "Arsenal",
      "PsychosisRestCohort2-256Hz-Full",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "ZosterNeuralgiaSleep-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "ParkinsonsRestUCSD-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "LearningDifficulties-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "AlcoholUseBandit-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "FamilialAlzheimersRest-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "SchizophreniaConflict-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "ParkinsonsPedalling-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
@@ -89427,7 +89713,7 @@
      "DrCIF-500",
      "ParkinsonsRestUCSD-256Hz-Full",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
@@ -89448,49 +89734,49 @@
      "STC-aeon",
      "ZosterNeuralgiaSleep-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
      "STC-aeon",
      "ParkinsonsRestUCSD-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
      "STC-aeon",
      "LearningDifficulties-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
      "STC-aeon",
      "AlcoholUseBandit-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
      "STC-aeon",
      "FamilialAlzheimersRest-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
      "STC-aeon",
      "SchizophreniaConflict-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
      "STC-aeon",
      "ParkinsonsPedalling-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
@@ -89504,7 +89790,7 @@
      "STC-aeon",
      "MigraineRest-256Hz-W120s",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
@@ -89518,7 +89804,7 @@
      "STC-aeon",
      "ParkinsonsRestUCSD-256Hz-Full",
      0,
-     "submitted"
+     "done"
     ],
     [
      "ShapeletBased",
@@ -89539,7 +89825,7 @@
    "results_dir": "/home/ajb2u23/Results/EEG-ClinWin",
    "cv": false,
    "train_files": true,
-   "stopped": false,
+   "stopped": true,
    "submissions": 1
   },
   {
@@ -90815,7 +91101,7 @@
   },
   {
    "experiment": "eeg-cog-cv-hc2-6",
-   "config": "/home/ajb2u23/tsml-configs/clincogcv/iridis6_eeg_cog_cv_hc2.toml",
+   "config": "/home/ajb2u23/Code/tsml-eval-gpu/_tsml_research_resources/slurm/experiments/iridis6_eeg_cog_cv_hc2.toml",
    "error": null,
    "cells": [
     [
@@ -94372,42 +94658,42 @@
      "DrCIF-500",
      "SentenceViolations",
      2,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "SentenceViolations",
      3,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "SentenceViolations",
      4,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "SentenceViolations",
      5,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "SentenceViolations",
      6,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "SentenceViolations",
      7,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
@@ -94862,70 +95148,70 @@
      "DrCIF-500",
      "VerbalWorkingMemory",
      0,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      1,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      2,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      3,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      4,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      5,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      6,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      7,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      8,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
      "DrCIF-500",
      "VerbalWorkingMemory",
      9,
-     "submitted"
+     "done"
     ],
     [
      "IntervalBased",
@@ -97333,8 +97619,245 @@
    "results_dir": "/iridisfs/home/ajb2u23/Results/EEG-CV",
    "cv": true,
    "train_files": true,
-   "stopped": false,
+   "stopped": true,
    "submissions": 5
+  },
+  {
+   "experiment": "eeg-coggs-eegnex-x",
+   "config": "/home/ajb2u23/tsml-configs/cogguard/iridisx_coggs_eegnex.toml",
+   "error": null,
+   "cells": [
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-ShiftG",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-Fix0",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-FixM100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-FixM50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-FixP50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-FixP100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-ShiftG",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-Fix0",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-FixM100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-FixM50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-FixP50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-FixP100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-ShiftG",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-Fix0",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-FixM100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-FixM50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-FixP50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-FixP100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-ShiftG",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-Fix0",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-FixM100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-FixM50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-FixP50",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-FixP100",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-Surr",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "SemanticTargets-SurrIndep",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-Surr",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "StylisedFaceEmotion-SurrIndep",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-Surr",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "WordRelatedness-SurrIndep",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-Surr",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "EEGNeX-NB",
+     "FaceStimuli-SurrIndep",
+     0,
+     "done"
+    ]
+   ],
+   "cluster": "iridisx",
+   "results_dir": "/home/ajb2u23/Results/EEG-CogShift",
+   "cv": false,
+   "train_files": false,
+   "stopped": false,
+   "submissions": 32
   },
   {
    "experiment": "eeg-coggs-hc2-x",
@@ -137421,7 +137944,7 @@
   },
   {
    "experiment": "eeg-fm-validation-x",
-   "config": "/home/ajb2u23/tsml-configs/fmval/iridisx_eeg_fm_validation.toml",
+   "config": "/home/ajb2u23/Code/tsml-eval-gpu/_tsml_research_resources/slurm/experiments/iridisx_eeg_fm_validation.toml",
    "error": null,
    "cells": [
     [
@@ -230695,8 +231218,8 @@
    "results_dir": "/home/ajb2u23/Results/EEG-WS",
    "cv": false,
    "train_files": false,
-   "stopped": false,
-   "submissions": 27
+   "stopped": true,
+   "submissions": 28
   },
   {
    "experiment": "eeg-mrhydra",
@@ -237191,7 +237714,42 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "AcuteTBIVisualMemory",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultSeizures",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "AffectiveMusic",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AlcoholUseBandit",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "Alzheimers",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AlzheimersAuditory",
      0,
      "done"
     ],
@@ -237219,6 +237777,13 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "ChildhoodSeizures",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "CognitiveLoadTasks",
      0,
      "done"
@@ -237226,7 +237791,21 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "PostCovidRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "FaceStimuli",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "FamilialAlzheimersRest",
      0,
      "done"
     ],
@@ -237254,6 +237833,202 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "ImaginedAnkleRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedArmMovements",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedArmTasks",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedDominantHandRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedFeetHands",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedFingers",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedGrasps",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedGripForce",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandFeetTongue",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandFootActions",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandGestures",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandMusicTempo",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandPupils",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandSides",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandTraining",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsCrossSession",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsEmbodiment",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsFeedback",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsFeet",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsHaptics",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsOnline",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsPhysiology",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsRobot",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedHandsStroke",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedLeftRightHand",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedOpenCloseFist",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedRightHandFeet",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedSitStand",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "InternalAttention",
      0,
      "done"
@@ -237261,7 +238036,21 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "LearningDifficulties",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "MentalArithmetic",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "MigraineRest",
      0,
      "done"
     ],
@@ -237303,7 +238092,84 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "ObsessiveCompulsiveSymptoms",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsPedalling",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsReinforcement",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsRestIowa",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsRestUCSD",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsWalking",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DementiaPhotic",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PostCovidVigilance",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "ProbabilisticFeedback",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort1",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "PsychosisRestCohort2",
      0,
      "done"
     ],
@@ -237324,7 +238190,35 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "SchizophreniaConflict",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaMotion",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "SchizophreniaUltimatum",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "SentenceViolations",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ParkinsonsShortInterval",
      0,
      "done"
     ],
@@ -237359,7 +238253,21 @@
     [
      "DeepLearning",
      "REVE-FT",
+     "StrokeHandCues",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
      "StylisedFaceEmotion",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "TBIAuditoryOddball",
      0,
      "done"
     ],
@@ -237395,6 +238303,41 @@
      "DeepLearning",
      "REVE-FT",
      "WordRelatedness",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ZosterNeuralgiaSleep",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedArmGraspElbow",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "ImaginedLimbActions",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "DepressionRest",
+     0,
+     "done"
+    ],
+    [
+     "DeepLearning",
+     "REVE-FT",
+     "AdultADHDAttention",
      0,
      "done"
     ]
@@ -306344,6 +307287,12 @@
    "submissions": 0
   },
   {
+   "experiment": "eeg-mi-ws-reve-lp-x",
+   "config": null,
+   "error": "no config with this name found",
+   "cells": []
+  },
+  {
    "experiment": "eegbench-cpu",
    "config": null,
    "error": "no config with this name found",
@@ -306357,6 +307306,18 @@
   },
   {
    "experiment": "eeg-cog-cv-drcif-x",
+   "config": null,
+   "error": "no config with this name found",
+   "cells": []
+  },
+  {
+   "experiment": "eeg-fm-lp-x",
+   "config": null,
+   "error": "no config with this name found",
+   "cells": []
+  },
+  {
+   "experiment": "eeg-mi-cv-reve-lp-x",
    "config": null,
    "error": "no config with this name found",
    "cells": []

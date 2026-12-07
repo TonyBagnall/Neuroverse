@@ -3,7 +3,7 @@
 Two result layouts are supported across the repository:
 
 1. **Wide summary layout** (default in ``results/neuroverse`` for the 115-problem,
-   86-classifier study, storing all 118 registered configurations)::
+   85-classifier study, storing all 118 registered configurations)::
 
        results/neuroverse/accuracy.csv
        results/neuroverse/balacc.csv
@@ -35,6 +35,7 @@ __all__ = [
     "ingest_default",
     "export_wide_snapshot",
     "compute_default_from_predictions",
+    "write_paper_core90_summary",
     "wide_to_multiverse",
     "multiverse_to_wide",
 ]
@@ -42,6 +43,7 @@ __all__ = [
 import argparse
 import re
 import shutil
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +59,7 @@ from neuroverse.datasets import (
     neuroverse_90,
     neuroverse_114,
 )
-from neuroverse.estimators import BAKEOFF_ESTIMATORS
+from neuroverse.estimators import BAKEOFF_ESTIMATORS, HEADLINE_ESTIMATORS
 
 # metric name used in the file name -> attribute on a tsml-eval results object
 metrics = {
@@ -139,7 +141,7 @@ def _write(classifier, datasets, scores, resample, out_root=None):
 
 def _score_prediction_csv(path: Path) -> tuple[float, float, float, float]:
     """Compute ``(accuracy, balacc, logloss, auroc)`` from a tsml-eval CSV."""
-    from sklearn.metrics import roc_auc_score
+    from sklearn.metrics import log_loss, roc_auc_score
 
     lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
     match = re.search(r"Encoder dictionary: \{(.*?)\}", lines[0]) if lines else None
@@ -151,11 +153,12 @@ def _score_prediction_csv(path: Path) -> tuple[float, float, float, float]:
     y_pred = np.array([row[1] for row in rows])
     acc = float(np.mean(y_true == y_pred))
     bal = float(np.mean([np.mean(y_pred[y_true == cls] == cls) for cls in np.unique(y_true)]))
-    logloss = float("nan")
+    loss = float("nan")
     auroc = float("nan")
 
     try:
-        probs = np.array([[float(x) for x in row[3:] if x != ""] for row in rows])
+        n_classes = int(lines[2].split(",")[5])
+        probs = np.array([[float(x) for x in row[3 : 3 + n_classes]] for row in rows])
         enc = (
             {
                 key: int(val)
@@ -166,30 +169,35 @@ def _score_prediction_csv(path: Path) -> tuple[float, float, float, float]:
             if match
             else {}
         )
-        if not all(label in enc for label in y_true):
-            enc = {
-                label: idx
-                for idx, label in enumerate(sorted(set(y_true) | set(y_pred)))
-            }
-        idx = np.array([enc[label] for label in y_true])
-        logloss = float(
-            -np.mean(np.log(np.clip(probs[np.arange(len(idx)), idx], 1e-15, 1.0)))
-        )
-        present = np.unique(idx)
-        if len(present) == 2 and probs.shape[1] == 2:
-            auroc = float(roc_auc_score(idx == present[1], probs[:, present[1]]))
-        elif len(present) > 2:
-            sub = probs[:, present]
-            sub = sub / np.clip(sub.sum(axis=1, keepdims=True), 1e-15, None)
-            auroc = float(
-                roc_auc_score(
-                    idx, sub, multi_class="ovr", average="macro", labels=present
-                )
-            )
-    except Exception:  # noqa: BLE001 - missing/degenerate probability columns stay NaN
+        if all(label.isdecimal() and int(label) < n_classes for label in y_true):
+            idx = y_true.astype(int)
+        else:
+            if not all(label in enc for label in y_true):
+                enc = {
+                    label: idx
+                    for idx, label in enumerate(sorted(set(y_true) | set(y_pred)))
+                }
+            idx = np.array([enc[label] for label in y_true])
+        # Match the rounding tolerance of the paper's tsml-eval result reader.
+        probs[(probs > 1) & (probs <= 1 + 1e-9)] = 1
+        probs[(probs < 0) & (probs >= -1e-9)] = 0
+        with warnings.catch_warnings():
+            # The paper's tsml-eval reader allows rounding in stored probabilities.
+            warnings.filterwarnings("ignore", message="The y_prob values do not sum to one")
+            loss = float(log_loss(idx, probs, labels=np.arange(n_classes)))
+        present, counts = np.unique(idx, return_counts=True)
+        if len(present) == 2 and n_classes == 2:
+            auroc = float(roc_auc_score(idx, probs[:, 1]))
+        elif len(present) == n_classes and n_classes > 2:
+            auroc = float(roc_auc_score(idx, probs, multi_class="ovr", average="weighted"))
+        elif len(present) > 1:
+            auroc = float(np.average(
+                [roc_auc_score(idx == cls, probs[:, cls]) for cls in present], weights=counts
+            ))
+    except (IndexError, KeyError, ValueError):
         pass
 
-    return acc, bal, logloss, auroc
+    return acc, bal, loss, auroc
 
 
 def export_wide_snapshot(
@@ -227,7 +235,8 @@ def export_wide_snapshot(
     resample : int, default=0
         Resample index to read.
     include_default : bool, default=True
-        Whether to also compute ``Default/Default_<metric>.csv`` from test labels.
+        Whether to also compute ``Default/Default_<metric>.csv`` from training
+        class proportions and the corresponding held-out labels.
 
     Returns
     -------
@@ -364,77 +373,134 @@ def compute_default_from_predictions(
     datasets: list[str] | None = None,
     resample: int = 0,
 ) -> list[str]:
-    """Compute the constant test-majority ``Default`` baseline from prediction files.
+    """Score the paper's training-majority baseline on held-out cases.
 
-    Existing ``Default/Default_<metric>.csv`` values are preserved for any
-    requested dataset that does not yet have a prediction file in
-    ``raw_results_dir``.
+    The Arsenal files are the paper's reference for label order and class
+    encoding. Other classifiers with complete train and test results can
+    supply labels for extended problems that do not have that reference. The
+    local archive's case tables supply labels when prediction sidecars are absent.
     """
-    raw_root = Path(raw_results_dir)
-    out = Path(output_dir)
-    selected = list(neuroverse_114 if datasets is None else datasets)
-    expected_test = metadata()["test_size"].to_dict()
+    from sklearn.metrics import balanced_accuracy_score, log_loss
 
-    existing: dict[str, dict[str, float]] = {m: {} for m in WIDE_METRICS}
-    for m in WIDE_METRICS:
-        existing_path = out / "Default" / f"Default_{m}.csv"
-        if existing_path.is_file():
-            df_ex = pd.read_csv(existing_path, index_col=0)
-            if not df_ex.empty:
-                ser = df_ex.iloc[:, 0].dropna().astype(float)
-                ser.index = ser.index.astype(str).map(lambda s: LEGACY_DATASET_NAMES.get(s, s))
-                existing[m] = ser[~ser.index.duplicated(keep="first")].to_dict()
-
-    reverse_aliases: dict[str, list[str]] = {}
-    for old_name, new_name in LEGACY_DATASET_NAMES.items():
-        reverse_aliases.setdefault(new_name, []).append(old_name)
-
-    default_scores: dict[str, list[float]] = {m: [] for m in WIDE_METRICS}
-    found: list[str] = []
-
-    for dataset in selected:
-        exp_n = expected_test.get(dataset)
-        chosen_y = None
-        for cand_ds in [dataset, *reverse_aliases.get(dataset, [])]:
-            for pred_file in raw_root.glob(f"*/*/Predictions/{cand_ds}/testResample{resample}.csv"):
-                lines = pred_file.read_text(encoding="utf-8", errors="ignore").splitlines()
-                rows = [line.split(",") for line in lines[3:] if line.strip()]
-                if not rows:
-                    continue
-                if exp_n is not None and pd.notna(exp_n) and len(rows) != int(exp_n):
-                    continue
-                chosen_y = np.array([row[0] for row in rows])
-                break
-            if chosen_y is not None:
-                break
-        if chosen_y is None:
-            for data_root in (Path("D:/Data/EEG"), Path("C:/Data/EEG")):
-                cases_tsv = data_root / dataset / "cases_test.tsv"
-                if cases_tsv.is_file():
-                    tsv_df = pd.read_csv(cases_tsv, sep="\t", dtype=str)
-                    if "label" in tsv_df.columns and (exp_n is None or pd.isna(exp_n) or len(tsv_df) == int(exp_n)):
-                        chosen_y = tsv_df["label"].to_numpy()
-                        break
-        if chosen_y is None:
-            if all(dataset in existing[m] for m in WIDE_METRICS):
-                found.append(dataset)
-                for m in WIDE_METRICS:
-                    default_scores[m].append(float(existing[m][dataset]))
+    root = Path(raw_results_dir)
+    selected = neuroverse_114 if datasets is None else datasets
+    expected = metadata()
+    references = {}
+    for test in sorted(root.glob(f"*/*/Predictions/*/testResample{resample}.csv")):
+        category, classifier, _, raw_dataset = test.parts[-5:-1]
+        train = test.with_name(f"trainResample{resample}.csv")
+        if category.startswith("_") or category == "NBack" or not train.is_file():
             continue
-
-        classes, counts = np.unique(chosen_y, return_counts=True)
-        p_vec = counts / counts.sum()
-        found.append(dataset)
-        default_scores["accuracy"].append(float(counts.max() / counts.sum()))
-        default_scores["balacc"].append(float(1.0 / len(classes)))
-        default_scores["auroc"].append(0.5)
-        default_scores["logloss"].append(
-            float(-np.sum(p_vec * np.log(np.clip(p_vec, 1e-15, 1.0))))
+        dataset = LEGACY_DATASET_NAMES.get(raw_dataset, raw_dataset)
+        references.setdefault(dataset, []).append(
+            (classifier != "Arsenal", raw_dataset != dataset, train, test)
         )
 
-    if found:
-        _write("Default", found, default_scores, resample, out_root=output_dir)
+    scores = {metric: [] for metric in WIDE_METRICS}
+    found = []
+    for dataset in selected:
+        n_train, n_test, n_classes = expected.loc[
+            dataset, ["train_size", "test_size", "classes"]
+        ]
+        pairs = [(train, test) for _, _, train, test in sorted(references.get(dataset, ()))]
+        pairs.extend(
+            (data_root / dataset / "cases_train.tsv", data_root / dataset / "cases_test.tsv")
+            for data_root in (Path("D:/Data/EEG"), Path("C:/Data/EEG"))
+        )
+        for train, test in pairs:
+            labels = _baseline_label_pair(train, test, n_classes)
+            if labels is None:
+                continue
+            y_train, y_test = labels
+            if (len(y_train), len(y_test)) != (n_train, n_test):
+                continue
+            if any(y.min() < 0 or y.max() >= n_classes for y in (y_train, y_test)):
+                continue
+            prior = np.bincount(y_train, minlength=n_classes) / len(y_train)
+            predictions = np.full(len(y_test), prior.argmax())
+            probabilities = np.tile(np.clip(prior, 1e-15, 1), (len(y_test), 1))
+            scores["accuracy"].append(float(np.mean(predictions == y_test)))
+            scores["balacc"].append(float(balanced_accuracy_score(y_test, predictions)))
+            scores["logloss"].append(
+                float(log_loss(y_test, probabilities, labels=np.arange(n_classes)))
+            )
+            scores["auroc"].append(0.5)
+            found.append(dataset)
+            break
+
+    out = Path(output_dir) / "Default"
+    out.mkdir(parents=True, exist_ok=True)
+    for metric, values in scores.items():
+        pd.Series(values, index=found, name=str(resample)).rename_axis("Resamples:").to_csv(
+            out / f"Default_{metric}.csv"
+        )
     return found
+
+
+def _baseline_label_pair(train: Path, test: Path, n_classes: int):
+    if not (train.is_file() and test.is_file()):
+        return None
+    if train.suffix == ".tsv":
+        column = [
+            pd.read_csv(path, sep="\t", dtype=str).get("label") for path in (train, test)
+        ]
+        if any(labels is None or labels.isna().any() for labels in column):
+            return None
+        combined = pd.concat(column, ignore_index=True)
+        codes, labels = pd.factorize(combined, sort=True)
+        if len(labels) != n_classes:
+            return None
+        return codes[: len(column[0])], codes[len(column[0]) :]
+    try:
+        return tuple(
+            np.asarray([
+                int(row.split(",", 1)[0])
+                for row in path.read_text(encoding="utf-8").splitlines()[3:]
+                if row.strip()
+            ])
+            for path in (train, test)
+        )
+    except ValueError:
+        return None
+
+
+def write_paper_core90_summary(frame: pd.DataFrame, output_dir: Path | str) -> Path:
+    """Write the 90-problem means and ranks over the paper's 16 classifiers and baseline."""
+    from neuroverse.classification import PAPER_CLASSIFIERS
+
+    out = Path(output_dir)
+    display_names = {
+        RAW_TO_EXPORT_ESTIMATOR.get(run, run): name
+        for name, (_, run) in PAPER_CLASSIFIERS.items()
+    }
+    if set(display_names) != set(HEADLINE_ESTIMATORS):
+        raise ValueError("The classifier factory and headline registry disagree")
+
+    columns = [*HEADLINE_ESTIMATORS, "Default"]
+    summary = pd.DataFrame({
+        "classifier": [*(display_names[name] for name in HEADLINE_ESTIMATORS), "Majority"],
+        "neuroverse_id": columns,
+        "problems": len(neuroverse_90),
+    })
+    for metric in WIDE_METRICS:
+        values = frame.pivot(index="dataset", columns="classifier", values=metric).reindex(
+            index=neuroverse_90, columns=HEADLINE_ESTIMATORS
+        )
+        baseline = pd.read_csv(
+            out / "Default" / f"Default_{metric}.csv", index_col=0, float_precision="round_trip"
+        )
+        values["Default"] = baseline.iloc[:, 0]
+        missing = values.isna().stack()
+        if missing.any():
+            raise ValueError(f"Incomplete Core90 {metric} scores: {missing[missing].index.tolist()}")
+        summary[f"mean_{metric}"] = values.mean().to_numpy()
+        summary[f"rank_{metric}"] = (
+            values.rank(axis=1, ascending=metric == "logloss").mean().to_numpy()
+        )
+
+    target = out / "paper-core90.csv"
+    summary.to_csv(target, index=False, float_format="%.12g")
+    return target
 
 
 def wide_to_multiverse(
@@ -535,7 +601,7 @@ def ingest(classifier, predictions_path, datasets=None, resample=0):
 
 
 def ingest_default(reference, predictions_path, datasets=None, resample=0):
-    """Write the majority class baseline, the Default column of the paper."""
+    """Write the legacy test-majority baseline for the Multiverse archive."""
     from tsml_eval.evaluation.storage import ClassifierResults, load_classifier_results
 
     datasets = sorted(neuroverse) if datasets is None else sorted(datasets)
@@ -572,10 +638,19 @@ def sync_snapshot(snapshot_dir: Path | str, target_dir: Path | str = results_pat
     src = Path(snapshot_dir)
     dst = Path(target_dir)
     dst.mkdir(parents=True, exist_ok=True)
-    for filename in (*[f"{m}.csv" for m in WIDE_METRICS], "classifiers.csv", "datasets.csv"):
+    filenames = [
+        *(f"{metric}.csv" for metric in WIDE_METRICS),
+        "classifiers.csv",
+        "datasets.csv",
+        "paper-core90.csv",
+        *(f"Default/Default_{metric}.csv" for metric in WIDE_METRICS),
+    ]
+    for filename in filenames:
         candidate = src / filename
         if candidate.is_file():
-            shutil.copy2(candidate, dst / filename)
+            target = dst / filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(candidate, target)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -601,13 +676,22 @@ def main(argv: list[str] | None = None) -> None:
         type=Path,
         help="Convert wide CSVs in --out into Multiverse per-estimator directories at this path.",
     )
+    parser.add_argument(
+        "--paper-summary",
+        action="store_true",
+        help="Also export the complete Core90 manuscript table, including majority baseline.",
+    )
     args = parser.parse_args(argv)
+    if args.paper_summary and args.wide_from is None:
+        parser.error("--paper-summary requires --wide-from")
 
     if args.sync_from is not None:
         sync_snapshot(args.sync_from, args.out)
         print(f"Synced wide snapshot from {args.sync_from} -> {args.out}")
     elif args.wide_from is not None:
         frame = export_wide_snapshot(args.wide_from, args.out)
+        if args.paper_summary:
+            print(f"Wrote {write_paper_core90_summary(frame, args.out)}")
         print(
             f"Exported {len(frame)} results ({frame['classifier'].nunique()} classifiers, "
             f"{frame['dataset'].nunique()} datasets) -> {args.out}"

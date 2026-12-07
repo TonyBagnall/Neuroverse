@@ -459,7 +459,7 @@ def test_dataset_sources_and_core_90_exports():
 
 
 def test_bakeoff_estimators_metadata_contract():
-    """The 118 configurations partition into 86 distinct canonical classifiers (16 headline) and 32 variants."""
+    """The 118 configurations partition into 85 distinct canonical classifiers (16 headline) and 33 variants."""
     from neuroverse.estimators import (
         BAKEOFF_ESTIMATORS,
         CANONICAL_ESTIMATORS,
@@ -473,8 +473,8 @@ def test_bakeoff_estimators_metadata_contract():
     )
 
     n_headline = 16
-    n_canonical = 86
-    n_variants = 32
+    n_canonical = 85
+    n_variants = 33
     n_bakeoff = n_canonical + n_variants
 
     active_table = estimator_table(active_only=True)
@@ -489,7 +489,7 @@ def test_bakeoff_estimators_metadata_contract():
         "HC2",
         "Arsenal",
         "STC",
-        "DrCIF",
+        "MRHydra",
         "CoSpectraLR-NB",
         "XdawnTSLR-NB",
         "TSLR-NB",
