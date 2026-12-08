@@ -1,0 +1,31 @@
+{
+  "LaBraM": {
+    "repo": "braindecode/labram-pretrained",
+    "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+    "files": {
+      "model.safetensors": "53b752edb366fd6395dd3cb7d63ae3e1e16aabed040aa0901d64ef32e8f444f8"
+    }
+  },
+  "CBraMod": {
+    "repo": "braindecode/cbramod-pretrained",
+    "revision": "20102c9bf86fe1112e9d0542b33315bd0c5bbc94",
+    "files": {
+      "model.safetensors": "a939ace9aa1e229f08391ad8bb2d197b507ae2c519a50addf087f0151b2df5c3"
+    }
+  },
+  "REVE": {
+    "repo": "brain-bzh/reve-base",
+    "revision": "33841986f6cc1438d9dcdbca5a2137d60f6007d9",
+    "files": {
+      "pytorch_model.bin": "7fcbd4fa98cc3150ee9d882be6ecc69e6d518a1dfc47a0bb3756e303776453c4",
+      "reve_positions.json": "f62ca8d7dd4b88e1422ea17348440a41ed0b73b9ff7d12c3b1229492c9b448a5"
+    }
+  },
+  "LUNA": {
+    "repo": "PulpBio/LUNA",
+    "revision": "999c1af0fd6fbfb43ed47169c61fe9faa49cfe9f",
+    "files": {
+      "LUNA_base.bin": "82a46efa2f06371b4e4920b35e4285ff96191c6b99d1d2b75b34fcd14c307a90"
+    }
+  }
+}

@@ -268,10 +268,13 @@ print(load_metric("HC2", "balacc")["ImaginedFeetHands"])
 Results are generated on fixed `testResample0.csv` splits with [`tsml_eval`](https://github.com/time-series-machine-learning/tsml-eval):
 
 ```bash
-python -m neuroverse.experiments.run_benchmark                        # run tsml-eval experiments
+python -m neuroverse.experiments.reproduce --help                     # run and verify the JNE experiments
 python -m neuroverse.experiments.ingest --wide-from D:/Results/EEG    # export wide summary CSVs
 python -m neuroverse.experiments.tables                               # rebuild HTML + Markdown tables
 ```
+
+The [paper reproduction guide](docs/reproducing-paper.md) covers the fixed splits,
+dependencies, classifier runs and manuscript reports.
 
 See [`docs/evaluation.md`](docs/evaluation.md) for metric definitions, baseline rules, and Multiverse export options.
 
