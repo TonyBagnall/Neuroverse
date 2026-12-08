@@ -4,8 +4,9 @@
 used to produce the Neuroverse results for ``problem``: the fixed settings of the
 paper configuration, plus the problem's sampling rate, amplitude units, channel
 names and training subject IDs where the classifier needs them. Settings recorded
-in the results files (line 2 of each ``testResample0.csv``) are reproduced exactly;
-``neuroverse/classification/tests/test_reproducibility.py`` checks this.
+in the results files (line 2 of each ``testResample0.csv``) can be compared with
+the reproduction CLI. Historical HC2 results are assembled from component
+files, while the estimator returned here fits the components in memory.
 
 Pretrained foundation-model weights are not distributed with Neuroverse. Pass
 ``weights_dir`` (or set ``NEUROVERSE_WEIGHTS``) to a directory holding the
@@ -86,7 +87,7 @@ def _weights(name, weights_dir):
         if name in ("REVE", "LUNA"):
             raise ValueError(f"{name} needs local weights: pass weights_dir or set NEUROVERSE_WEIGHTS.")
         return None
-    path = Path(root) / _WEIGHTS[name]
+    path = Path(root).expanduser() / _WEIGHTS[name]
     if not path.exists():
         raise FileNotFoundError(f"No {name} weights at {path}.")
     return str(path)
@@ -152,7 +153,13 @@ def get_classifier(
                 **kwargs, "n_kernels": 2000, "n_estimators": 25, "time_limit_in_minutes": 0,
             }
         elif name == "STC":
-            est, kwargs = ts.STC, {**kwargs, "n_shapelet_samples": 10000, "batch_size": 100}
+            problem_name = problem.name if isinstance(problem, SourceProblem) else problem
+            est, kwargs = ts.STC, {
+                **kwargs,
+                "n_shapelet_samples": 10000,
+                "batch_size": 100,
+                "time_limit_in_minutes": 2100 if problem_name == "ImaginedHandMusicTempo" else 0,
+            }
         else:
             est, kwargs = ts.MRHydra, {**kwargs, "n_kernels": 8, "n_groups": 64}
         return est(**{**kwargs, **overrides})
@@ -192,11 +199,12 @@ def get_classifier(
 
     from neuroverse.classification import foundation_models as fm
 
+    pretrained = overrides.get("pretrained", True)
     kwargs = {
         "sfreq": info.sfreq,
         "input_units": info.input_units,
         "train_groups": groups,
-        "weights_path": _weights(name, weights_dir),
+        "weights_path": _weights(name, weights_dir) if pretrained else None,
         "device": device,
         "random_state": random_state,
     }
@@ -208,8 +216,13 @@ def get_classifier(
         est = fm.LabramMiddleCropFineTuneClassifier if long else fm.LabramFineTuneClassifier
         return est(**{**kwargs, **overrides})
     if name == "REVE":
-        positions = Path(kwargs["weights_path"]).with_name("reve_positions.json")
+        positions_root = weights_dir or os.environ.get("NEUROVERSE_WEIGHTS")
+        positions = (
+            Path(positions_root).expanduser() / "brain-bzh--reve-base" / "reve_positions.json"
+            if positions_root else None
+        )
         return fm.REVEFineTuneClassifier(
-            **{**kwargs, "batch_size": 8, "positions_path": str(positions), **overrides}
+            **{**kwargs, "batch_size": 8, "positions_path": str(positions) if positions else None,
+               **overrides}
         )
     return fm.LUNAFineTuneClassifier(**{**kwargs, "variant": "base", **overrides})

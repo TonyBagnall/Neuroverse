@@ -70,13 +70,11 @@ Pretrained weights are not distributed. The revisions used:
   tsml-eval's `build_hivecote_from_results`; `HC2` here fits the three components
   in memory with the same weighting (train accuracy to the power 4) and prior
   correction (0.5).
-- STC on ImaginedHandMusicTempo was run with a 2,100-minute time contract; the
-  default here has none.
+- STC uses the 2,100-minute time contract on ImaginedHandMusicTempo.
 - LaBraM on the three long problems was run under the separate name
   `LaBraM-FT-mid16`.
 
 ## Reproducibility checks
 
-`python -m neuroverse.experiments.reproduce` builds each classifier and compares it
-with the published results (see the module docstring). Results of the checks of
-2 December 2026 are in `docs/classifier-reproducibility.md`.
+The [paper reproduction guide](reproducing-paper.md) covers fixed data splits,
+component-based HC2, prediction comparisons and regeneration of the main results.

@@ -1,0 +1,10 @@
+# Known versions from the Core90 experiment records. Select the PyTorch build
+# for the host's CPU or CUDA environment separately.
+aeon @ git+https://github.com/aeon-toolkit/aeon.git@a507e2b86fde69086d0560b424f82b0d87a9cd36
+tsml-eval @ git+https://github.com/time-series-machine-learning/tsml-eval.git@6fbfa3963ddeb174cdc7ce7b3dd1532450b82781
+numpy==2.3.5
+scipy==1.17.1
+scikit-learn==1.8.0
+mne==1.12.1
+pyriemann==0.11
+braindecode==2.0.0

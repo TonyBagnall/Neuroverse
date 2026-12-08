@@ -80,6 +80,7 @@ include = ["neuroverse*"]
 [tool.setuptools.package-data]
 "neuroverse" = ["data/RestingEyeStateDemo/*"]
 "neuroverse.classification" = ["eeg_info.csv"]
+"neuroverse.experiments" = ["core90-data.csv", "paper-weights.json"]
 "neuroverse.loading" = ["*.json"]
 
 [project.urls]
